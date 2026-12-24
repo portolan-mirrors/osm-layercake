@@ -10,13 +10,15 @@ bands. Each cell carries:
     n          features whose bounding-box centre is in the cell
     d          n per square kilometre of cell area
     yr         mean year of the features' last edit (the OSM `timestamp`)
-    top, top_share   the most common value of the layer's class expression
-                     (tools/layers.json) and its fraction of n, or
+    top, top_share   the most common class (tools/layers.json; unlisted values
+                     pooled as `other`) and its fraction of n, or
     share      the fraction of n for which the layer's share expression holds
 
 The grid is computed once at the finest size and rolled up exactly, because
 every statistic is a sum. Values of the class expression outside the layer's
-`classes` list are counted as `other`, so `top` takes a known set of values.
+`classes` list are pooled as `other` before the most common value is chosen,
+so `top` takes a known set of values. `yr`, `top_share` and `share` are rounded
+down, so a cell never crosses a style break its exact value has not reached.
 
     python3 tools/overview.py <layer> <parquet path or URL> <out_dir> [--memory 40GB]
 
@@ -60,8 +62,12 @@ def quantiles(values: list[float]) -> dict[str, float]:
     return {str(p): float(f"{q(p):.3g}") for p in (0.2, 0.4, 0.6, 0.8, 0.95)}
 
 
-def aggregate(con: duckdb.DuckDBPyConnection, layer: str, src: str) -> None:
-    ov = LAYERS[layer]["overview"]
+def floor_to(x: float, step: float) -> float:
+    """Round down, so a value never crosses a style break it has not reached."""
+    return float(f"{math.floor(x / step + 1e-9) * step:.6g}")
+
+
+def aggregate(con: duckdb.DuckDBPyConnection, ov: dict, src: str) -> None:
     if "class" in ov:
         known = ", ".join("'" + c.replace("'", "''") + "'" for c in ov["classes"])
         cls = f"CASE WHEN ({ov['class']}) IN ({known}) THEN ({ov['class']}) ELSE 'other' END"
@@ -96,6 +102,28 @@ def band_rows(con, per_deg: float):
     """).fetchall()
 
 
+def cell_features(con, is_share: bool):
+    """Yield (band, features) for each band. Every attribute a style compares
+    is rounded down, and the density quantiles are taken over the rounded
+    values the tiles carry, so a cell sits in the class its tile value says."""
+    for per_deg, zmin, zmax in BANDS:
+        feats = []
+        for x, y, n, yr, top, top_share, share in band_rows(con, per_deg):
+            w, s = x / per_deg, y / per_deg
+            e, nn = (x + 1) / per_deg, (y + 1) / per_deg
+            d = float(f"{n / cell_area_km2(y, per_deg):.3g}")
+            props = {"n": int(n), "d": d, "yr": floor_to(yr, 0.1)}
+            if is_share:
+                props["share"] = floor_to(share, 0.001)
+            else:
+                props["top"] = top
+                props["top_share"] = floor_to(top_share, 0.001)
+            feats.append({"type": "Feature", "properties": props,
+                          "tippecanoe": {"minzoom": zmin, "maxzoom": zmax, "layer": "overview"},
+                          "geometry": {"type": "Polygon", "coordinates": [[[w, s], [e, s], [e, nn], [w, nn], [w, s]]]}})
+        yield (per_deg, zmin, zmax), feats
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("layer", choices=sorted(LAYERS))
@@ -114,43 +142,29 @@ def main() -> int:
         if a.threads:
             con.execute(f"SET threads = {a.threads}")
         con.execute("INSTALL httpfs; LOAD httpfs")
-        aggregate(con, a.layer, a.src)
+        aggregate(con, ov, a.src)
         total = con.execute("SELECT sum(n) FROM fine").fetchone()[0]
         classes = dict(con.execute("SELECT cls, sum(n)::BIGINT FROM fine GROUP BY 1 ORDER BY 2 DESC").fetchall())
 
         geojsonl = Path(tmp) / "cells.geojsonl"
         summary = {"layer": a.layer, "features_gridded": int(total), "class_totals": classes, "bands": []}
-        dens_fine: list[float] = []
         tops: dict[str, int] = {}
         with geojsonl.open("w") as fh:
-            for per_deg, zmin, zmax in BANDS:
-                rows = band_rows(con, per_deg)
+            for (per_deg, zmin, zmax), feats in cell_features(con, is_share):
                 band_tops: dict[str, int] = {}
-                for x, y, n, yr, top, top_share, share in rows:
-                    w, s = x / per_deg, y / per_deg
-                    e, nn = (x + 1) / per_deg, (y + 1) / per_deg
-                    d = n / cell_area_km2(y, per_deg)
-                    props = {"n": int(n), "d": float(f"{d:.3g}"), "yr": round(yr, 1)}
-                    if is_share:
-                        props["share"] = round(share, 3)
-                    else:
-                        props["top"] = top
-                        props["top_share"] = round(top_share, 3)
-                        band_tops[top] = band_tops.get(top, 0) + 1
-                    if per_deg == FINE:
-                        dens_fine.append(d)
-                    feat = {"type": "Feature", "properties": props,
-                            "tippecanoe": {"minzoom": zmin, "maxzoom": zmax, "layer": "overview"},
-                            "geometry": {"type": "Polygon", "coordinates": [[[w, s], [e, s], [e, nn], [w, nn], [w, s]]]}}
+                for feat in feats:
+                    if not is_share:
+                        t = feat["properties"]["top"]
+                        band_tops[t] = band_tops.get(t, 0) + 1
                     fh.write(json.dumps(feat, separators=(",", ":")) + "\n")
-                dens = sorted(r[2] / cell_area_km2(r[1], per_deg) for r in rows)
+                dens = sorted(f["properties"]["d"] for f in feats)
+                del feats
                 summary["bands"].append({"cell_degrees": 1 / per_deg, "minzoom": zmin, "maxzoom": zmax,
-                                         "cells": len(rows), "top_counts": band_tops or None,
+                                         "cells": len(dens), "top_counts": band_tops or None,
                                          "density_quantiles": quantiles(dens)})
                 for k, v in band_tops.items():
                     tops[k] = tops.get(k, 0) + v
-        dens_fine.sort()
-        summary["density_quantiles"] = quantiles(dens_fine)
+        summary["density_quantiles"] = summary["bands"][-1]["density_quantiles"]
         summary["top_cells"] = tops or None
 
         out = a.out_dir / a.layer

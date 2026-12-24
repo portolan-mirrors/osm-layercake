@@ -72,6 +72,12 @@ def frame(w: float, s: float, e: float, n: float, target=1.5, margin=0.05, max_c
     # As frame.py does: shift a frame that crosses the world edge back
     # inside, keeping its shape; only one wider than the world is clamped.
     half = math.pi * R
+    if x1 - x0 > 2 * half:
+        # Wider than the world: clamp the width first, then cut the height
+        # to match, so the frame keeps its 3:2 shape.
+        x0, x1 = -half, half
+        cy, h = (y0 + y1) / 2, 2 * half / target
+        y0, y1 = cy - h / 2, cy + h / 2
     for lo, hi, axis in ((x0, x1, "x"), (y0, y1, "y")):
         if hi - lo > 2 * half:
             lo, hi = -half, half

@@ -71,10 +71,10 @@
       "selection": "Every OSM node or area that carries at least one of twelve top-level tags: `amenity`, `attraction`, `club`, `craft`, `education`, `healthcare`, `historic` (excluding `historic=yes` and `historic=no`), `leisure`, `office`, `playground`, `shop` or `tourism`.",
       "key_tag": "amenity",
       "overview": {
-        "class": "CASE WHEN amenity IS NOT NULL THEN 'amenity' WHEN shop IS NOT NULL THEN 'shop' WHEN tourism IS NOT NULL THEN 'tourism' WHEN leisure IS NOT NULL THEN 'leisure' WHEN historic IS NOT NULL THEN 'historic' WHEN office IS NOT NULL THEN 'office' WHEN craft IS NOT NULL THEN 'craft' WHEN healthcare IS NOT NULL THEN 'healthcare' ELSE 'other' END",
+        "class": "CASE WHEN amenity IS NOT NULL THEN 'amenity' WHEN shop IS NOT NULL THEN 'shop' WHEN tourism IS NOT NULL THEN 'tourism' WHEN leisure IS NOT NULL THEN 'leisure' WHEN historic IS NOT NULL AND historic NOT IN ('yes', 'no') THEN 'historic' WHEN office IS NOT NULL THEN 'office' WHEN craft IS NOT NULL THEN 'craft' WHEN healthcare IS NOT NULL THEN 'healthcare' ELSE 'other' END",
         "class_title": "Most common POI key",
-        "class_description": "Which top-level key is most common among the cell's POIs. A POI with several keys counts once, under the first of amenity, shop, tourism, leisure, historic, office, craft, healthcare; `other` covers attraction, club, education and playground.",
-        "classes": ["amenity", "leisure", "shop", "tourism", "historic", "office"]
+        "class_description": "Which top-level key is most common among the cell's POIs. A POI with several keys counts once, under the first of amenity, shop, tourism, leisure, historic (other than `yes` or `no`), office, craft, healthcare; `other` covers attraction, club, education and playground.",
+        "classes": ["amenity", "leisure", "shop", "tourism", "historic", "office", "craft", "healthcare"]
       },
       "palette": "#a3427a"
     },
