@@ -15,7 +15,9 @@ Run: python3 tests/test_links.py
 """
 import json
 import os
+import posixpath
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -41,27 +43,37 @@ from upload_data import is_data_publishable  # noqa: E402
 DATA_DIRS = [Path(p).resolve() for p in (os.environ.get("OSM_DATA_DIR"), ROOT / config["data_dir"]) if p]
 
 
-def destination(path: Path, href: str) -> tuple[Path | None, str]:
-    """The catalog-relative path href publishes at, and how it is published:
+def destination(path: Path, href: str, base: Path = BASE) -> tuple[Path | None, str]:
+    """The catalog-relative key href publishes at, and how it is published:
     "catalog" (publish.py uploads it from catalog/), "data" (upload_data.py
-    would upload it from a staging tree), or "" (nothing publishes it)."""
-    target = (path.parent / href).resolve()
-    try:
-        rel = target.relative_to(BASE.resolve())
-    except ValueError:
-        return None, ""  # outside the published catalog
-    if target.is_file() and is_publishable(rel):
+    would upload it from a staging tree), or "" (nothing publishes it).
+
+    The href is resolved as a URL path under the published prefix, not on the
+    filesystem: a path that climbs above the catalog root is outside the
+    prefix even if it would re-enter catalog/ on disk."""
+    doc = path.relative_to(base).parent.as_posix()
+    key = posixpath.normpath(posixpath.join(doc, href.split("#")[0]))
+    if key == ".." or key.startswith("../") or key.startswith("/"):
+        return None, ""  # above the published prefix
+    rel = Path(key)
+    if (base / rel).is_file() and is_publishable(rel):
         return rel, "catalog"
     if is_data_publishable(rel):
         return rel, "data"
     return rel, ""
 
 
-def check_href(path: Path, href: str, what: str) -> None:
+def check_href(path: Path, href: str, what: str, data_ok: bool) -> None:
     """Containment and publishability always; the bytes of a staged data file
-    only without CI_LIGHT, because CI has the metadata and not the data."""
+    only without CI_LIGHT, because CI has the metadata and not the data.
+    Only assets and rel:pmtiles links may point at data (data_ok); a
+    structural link must resolve to a published catalog file."""
     global checked, skipped
     rel, how = destination(path, href)
+    if how == "data" and not data_ok:
+        checked += 1
+        errors.append(f"{path.relative_to(ROOT)}: {what} -> {href} is a data file, not a catalog document")
+        return
     if how == "data" and CI_LIGHT:
         skipped += 1
         return
@@ -107,21 +119,35 @@ for path in documents:
         href = link.get("href", "")
         if not href or is_remote(href):
             continue
-        check_href(path, href, f"rel:{link.get('rel')}")
+        check_href(path, href, f"rel:{link.get('rel')}", data_ok=link.get("rel") == "pmtiles")
 
     for key, asset in (doc.get("assets") or {}).items():
         href = asset.get("href", "")
         if not href or is_remote(href):
             continue
-        check_href(path, href, f"asset {key}")
+        check_href(path, href, f"asset {key}", data_ok=True)
 
-# The rules themselves, on paths that must fail in every mode.
-coll = BASE / "parks" / "collection.json"
-for bad in ("../scratch/overview.pmtiles", "./.portolan/state.json", "../../README.md", "./parks.parquet"):
-    if destination(coll, bad)[1]:
-        errors.append(f"self-check: {bad} from parks/collection.json counts as published")
-if destination(coll, "./overview.pmtiles")[1] != "data":
-    errors.append("self-check: ./overview.pmtiles is not admitted as staged data")
+# The rules themselves, on a throwaway catalog with a real hidden file.
+with tempfile.TemporaryDirectory() as tmp:
+    base = Path(tmp) / "catalog"
+    (base / "parks" / ".portolan").mkdir(parents=True)
+    (base / "parks" / ".portolan" / "state.json").write_text("{}")
+    (base / "parks" / "README.md").write_text("x")
+    (base / "catalog.json").write_text("{}")
+    coll = base / "parks" / "collection.json"
+    for bad in ("../scratch/overview.pmtiles", "./.portolan/state.json", "../../README.md",
+                "../../catalog/parks/overview.pmtiles", "./parks.parquet"):
+        if destination(coll, bad, base)[1]:
+            errors.append(f"self-check: {bad} from parks/collection.json counts as published")
+    for good, how in (("./README.md", "catalog"), ("../catalog.json", "catalog"), ("./overview.pmtiles", "data")):
+        if destination(coll, good, base)[1] != how:
+            errors.append(f"self-check: {good} is not admitted as {how}")
+    errors_before = len(errors)
+    check_href(BASE / "catalog.json", "./parks/items.parquet", "rel:child", data_ok=False)
+    if len(errors) == errors_before:
+        errors.append("self-check: a child link to a data file passed")
+    else:
+        errors.pop()  # the expected rejection
 
 if skipped:
     print(
