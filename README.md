@@ -126,11 +126,14 @@ gate finds the unchanged layers' overviews in `data_dir`:
 
 ```bash
 DIR=$(mktemp -d)/publish
-$PY tools/sync.py --staging "$DIR"
-~/.local/share/uv/tools/portolan-cli/bin/python tools/upload_data.py --confirm --force --data-dir "$DIR"
+PUB=~/.local/share/uv/tools/portolan-cli/bin/python
+# On a no-change run sync.py succeeds without creating $DIR; stop on failure.
+$PY tools/sync.py --staging "$DIR" && if [ -d "$DIR" ]; then
+  $PUB tools/upload_data.py --confirm --force --data-dir "$DIR" && $PUB tools/publish.py --confirm
+fi
 ```
 
-Publish by hand through data.source.coop with the `source-coop-proxy` AWS profile in
+After a full rebuild into `data_dir`, publish by hand through data.source.coop with the `source-coop-proxy` AWS profile in
 `catalog.publish.yaml`, using boto3 from the portolan-cli tool environment. Unset `AWS_ACCESS_KEY_ID`
 and the other `AWS_*` keys first: environment credentials displace the profile, and the run header
 says so. Upload the data with `--force`: a rebuilt overview can have the same byte length as

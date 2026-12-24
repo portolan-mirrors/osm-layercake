@@ -5,10 +5,11 @@ This catches the most common hand-edit mistake: adding a child link before the
 directory it points at exists. Dependency-free and offline, so it runs in
 milliseconds on a clean checkout.
 
-CI clones the metadata and not the bytes, because .gitignore keeps data out of
-git. Set CI_LIGHT=1 there. It exempts asset hrefs with a data suffix, and
-nothing else. Every structural link still resolves. Leave CI_LIGHT unset
-locally, where the bytes are on disk, and the gate checks every href.
+Every href must stay inside catalog/ and name a file that is published: a
+non-hidden file in catalog/ (tools/publish.py), or a generated data file that
+tools/upload_data.py admits, staged in OSM_DATA_DIR or data_dir. CI clones the
+metadata and not the bytes, so CI_LIGHT=1 there skips only the existence check
+of admitted data files; containment and publishability are always checked.
 
 Run: python3 tests/test_links.py
 """
@@ -20,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
-from publish import load_config  # noqa: E402
+from publish import is_publishable, load_config  # noqa: E402
 
 config = load_config()
 BASE = ROOT / config["publish_dir"]
@@ -29,13 +30,6 @@ errors: list[str] = []
 skipped = 0
 
 CI_LIGHT = os.environ.get("CI_LIGHT") == "1"
-# The exemption reads the suffix and nothing else. A directory rule or a path
-# prefix rule widens on its own as the catalog grows. This tuple does not.
-DATA_SUFFIXES = (
-    ".parquet", ".pmtiles", ".tif", ".tiff", ".copc.laz", ".laz", ".gpkg",
-    ".zarr", ".geojsonl", ".shp", ".zip",
-)
-
 
 # Data files are staged outside catalog/ at the path they are published at:
 # in OSM_DATA_DIR during a sync (only the rebuilt layers), then in data_dir
@@ -47,26 +41,40 @@ from upload_data import is_data_publishable  # noqa: E402
 DATA_DIRS = [Path(p).resolve() for p in (os.environ.get("OSM_DATA_DIR"), ROOT / config["data_dir"]) if p]
 
 
-def exists(path: Path, href: str) -> bool:
-    """True when href names a regular file that will be published: one inside
-    catalog/, or a staged data file the uploader admits."""
+def destination(path: Path, href: str) -> tuple[Path | None, str]:
+    """The catalog-relative path href publishes at, and how it is published:
+    "catalog" (publish.py uploads it from catalog/), "data" (upload_data.py
+    would upload it from a staging tree), or "" (nothing publishes it)."""
     target = (path.parent / href).resolve()
     try:
         rel = target.relative_to(BASE.resolve())
     except ValueError:
-        return False  # outside the published catalog: never published
-    if target.is_file():
-        return True
-    return is_data_publishable(rel) and any((d / rel).is_file() for d in DATA_DIRS)
+        return None, ""  # outside the published catalog
+    if target.is_file() and is_publishable(rel):
+        return rel, "catalog"
+    if is_data_publishable(rel):
+        return rel, "data"
+    return rel, ""
+
+
+def check_href(path: Path, href: str, what: str) -> None:
+    """Containment and publishability always; the bytes of a staged data file
+    only without CI_LIGHT, because CI has the metadata and not the data."""
+    global checked, skipped
+    rel, how = destination(path, href)
+    if how == "data" and CI_LIGHT:
+        skipped += 1
+        return
+    checked += 1
+    if how == "catalog" or (how == "data" and any((d / rel).is_file() for d in DATA_DIRS)):
+        return
+    errors.append(f"{path.relative_to(ROOT)}: {what} -> {href} "
+                  + ("is outside catalog/" if rel is None else "is not a published file"))
 
 
 def is_remote(href: str) -> bool:
     return "://" in href or href.startswith(("#", "mailto:"))
 
-
-def is_unpublished_data(href: str) -> bool:
-    """True when href points at a file kept out of git on purpose."""
-    return CI_LIGHT and href.lower().endswith(DATA_SUFFIXES)
 
 
 def stac_documents() -> list[Path]:
@@ -94,35 +102,26 @@ checked = 0
 
 for path in documents:
     doc = json.loads(path.read_text())
-    rel_path = path.relative_to(ROOT)
 
     for link in doc.get("links", []):
         href = link.get("href", "")
         if not href or is_remote(href):
             continue
-        # A rel:pmtiles link points at the same archive as the PMTiles asset,
-        # which lives in object storage, so it takes the same exemption. No
-        # other link does: structural links must resolve.
-        if (link.get("rel") == "pmtiles" and CI_LIGHT
-                and href.lower().endswith(".pmtiles")):
-            skipped += 1
-            continue
-        checked += 1
-        if not exists(path, href):
-            errors.append(
-                f"{rel_path}: rel:{link.get('rel')} -> {href} does not exist"
-            )
+        check_href(path, href, f"rel:{link.get('rel')}")
 
     for key, asset in (doc.get("assets") or {}).items():
         href = asset.get("href", "")
         if not href or is_remote(href):
             continue
-        if is_unpublished_data(href):
-            skipped += 1
-            continue
-        checked += 1
-        if not exists(path, href):
-            errors.append(f"{rel_path}: asset {key} -> {href} does not exist")
+        check_href(path, href, f"asset {key}")
+
+# The rules themselves, on paths that must fail in every mode.
+coll = BASE / "parks" / "collection.json"
+for bad in ("../scratch/overview.pmtiles", "./.portolan/state.json", "../../README.md", "./parks.parquet"):
+    if destination(coll, bad)[1]:
+        errors.append(f"self-check: {bad} from parks/collection.json counts as published")
+if destination(coll, "./overview.pmtiles")[1] != "data":
+    errors.append("self-check: ./overview.pmtiles is not admitted as staged data")
 
 if skipped:
     print(
