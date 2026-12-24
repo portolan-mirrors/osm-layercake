@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Measure one Layercake layer as published, and write tools/stats/<layer>.json.
+
+Layercake overwrites each file in place when it rebuilds, so every number the
+catalog states about a file (size, checksum, row count, schema, extents) is
+measured here, from the bytes, and regenerated on each upstream rebuild:
+
+* HEAD the file and its `.description.json` sidecar: ETag, Last-Modified, size.
+* sha256 of the full file, from a local copy or streamed from the URL. A
+  multipart ETag is not an MD5 of the file, so it cannot stand in for one.
+* The Parquet footer, read with DuckDB over HTTP range requests: row count,
+  row groups, schema, the GeoParquet `geo` metadata (bbox, geometry types).
+* The temporal extent from the row-group statistics of `timestamp`, with no
+  scan of the column.
+* The ETag again at the end. If it moved, the file was replaced while it was
+  being read, the measurement is thrown away, and the next run retries.
+
+    python3 tools/measure.py <layer> [--local PATH] [--overview overview.json]
+
+`--overview` merges the summary tools/overview.py printed for the same file.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+import duckdb
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE = "https://data.openstreetmap.us/layercake"
+STATS = ROOT / "tools" / "stats"
+UA = {"User-Agent": "portolan-mirrors-osm-layercake-sync (+https://github.com/portolan-mirrors/osm-layercake)"}
+
+
+class Moved(RuntimeError):
+    """The upstream file changed while it was being measured."""
+
+
+def head(url: str) -> dict:
+    req = urllib.request.Request(url, method="HEAD", headers=UA)
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                h = r.headers
+                return {
+                    "etag": h["ETag"].strip('"'),
+                    "last_modified": parsedate_to_datetime(h["Last-Modified"]).astimezone(timezone.utc)
+                    .strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "size": int(h["Content-Length"]),
+                }
+        except Exception:  # noqa: BLE001 - retried, then raised
+            if attempt == 4:
+                raise
+            time.sleep(2 ** attempt)
+    raise AssertionError("unreachable")
+
+
+def _range(url: str, start: int, end: int, etag: str) -> bytes:
+    hdr = {**UA, "Range": f"bytes={start}-{end}", "If-Match": f'"{etag}"'}
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=120) as r:
+                data = r.read()
+            if len(data) != end - start + 1:
+                raise OSError(f"short read {len(data)} for {start}-{end}")
+            return data
+        except urllib.error.HTTPError as e:
+            if e.code == 412:
+                raise Moved(f"{url}: ETag no longer {etag}") from e
+            if attempt == 5:
+                raise
+        except OSError:
+            if attempt == 5:
+                raise
+        time.sleep(2 ** attempt)
+    raise AssertionError("unreachable")
+
+
+def sha256_url(url: str, size: int, etag: str, chunk: int = 64 << 20, workers: int = 8) -> tuple[str, int]:
+    """sha256 of the whole file from parallel range requests, hashed in order.
+
+    One HTTP stream from data.openstreetmap.us ran at about 11 MB/s on
+    2026-12-24; eight ranges in flight are several times faster. Every range
+    carries If-Match on the ETag, so a file replaced mid-read fails with 412
+    instead of producing a checksum of two different files.
+    """
+    h = hashlib.sha256()
+    starts = list(range(0, size, chunk))
+    with ThreadPoolExecutor(workers) as pool:
+        pending = {}
+        nxt = 0
+        for i, s in enumerate(starts):
+            pending[i] = pool.submit(_range, url, s, min(s + chunk, size) - 1, etag)
+            while len(pending) >= workers * 2 or (i == len(starts) - 1 and pending):
+                h.update(pending.pop(nxt).result())
+                nxt += 1
+    return h.hexdigest(), size
+
+
+def sha256_file(path: Path) -> tuple[str, int]:
+    h, n = hashlib.sha256(), 0
+    with path.open("rb") as fh:
+        while chunk := fh.read(8 << 20):
+            h.update(chunk)
+            n += len(chunk)
+    return h.hexdigest(), n
+
+
+def footer(url: str) -> dict:
+    con = duckdb.connect()
+    con.execute("INSTALL httpfs; LOAD httpfs")
+    rows, groups = con.execute(
+        f"SELECT sum(num_rows)::BIGINT, count(*) FROM parquet_file_metadata('{url}')").fetchone()[0:2]
+    schema = [(r[0], r[1]) for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{url}')").fetchall()]
+    kv = {k.decode() if isinstance(k, bytes) else k: bytes(v).decode() for k, v in con.execute(f"SELECT key, value FROM parquet_kv_metadata('{url}')").fetchall()}
+    geo = json.loads(kv["geo"]) if "geo" in kv else {}
+    tmin, tmax = con.execute(f"""
+        SELECT min(TRY_CAST(stats_min AS TIMESTAMPTZ)), max(TRY_CAST(stats_max AS TIMESTAMPTZ))
+        FROM parquet_metadata('{url}') WHERE path_in_schema = 'timestamp'
+    """).fetchone()
+    return {
+        "row_count": int(rows), "row_groups": int(groups), "schema": schema, "geo": geo,
+        "edited_min": tmin.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "edited_max": tmax.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+
+
+def measure(layer: str, local: Path | None) -> dict:
+    url = f"{BASE}/{layer}.parquet"
+    durl = f"{BASE}/{layer}.description.json"
+    before = head(url)
+    if local:
+        digest, size = sha256_file(local)
+        if size != before["size"]:
+            raise Moved(f"{local} is {size} bytes, upstream is {before['size']}")
+    else:
+        digest, size = sha256_url(url, before["size"], before["etag"])
+    meta = footer(url)
+    dbefore = head(durl)
+    with urllib.request.urlopen(urllib.request.Request(durl, headers=UA), timeout=60) as r:
+        dbytes = r.read()
+    desc = json.loads(dbytes)
+    after = head(url)
+    if after["etag"] != before["etag"]:
+        raise Moved(f"{url}: ETag moved from {before['etag']} to {after['etag']} during the measurement")
+    if desc.get("rows") != meta["row_count"]:
+        # The sidecar is written with the file; a mismatch means one of them
+        # was replaced and the other not yet.
+        raise Moved(f"{durl} says {desc.get('rows')} rows, the file has {meta['row_count']}")
+    return {
+        "layer": layer,
+        "url": url,
+        "etag": before["etag"],
+        "last_modified": before["last_modified"],
+        "size": size,
+        "checksum": "1220" + digest,
+        "description_json": {"url": durl, "etag": dbefore["etag"], "size": len(dbytes),
+                             "checksum": "1220" + hashlib.sha256(dbytes).hexdigest()},
+        "measured": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        **meta,
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("layer")
+    ap.add_argument("--local", type=Path)
+    ap.add_argument("--overview", type=Path, help="summary JSON printed by tools/overview.py")
+    a = ap.parse_args()
+    stats = measure(a.layer, a.local)
+    if a.overview:
+        stats["overview"] = json.loads(a.overview.read_text())
+    else:
+        old = STATS / f"{a.layer}.json"
+        if old.exists():
+            stats["overview"] = json.loads(old.read_text()).get("overview")
+    STATS.mkdir(parents=True, exist_ok=True)
+    (STATS / f"{a.layer}.json").write_text(json.dumps(stats, indent=1) + "\n")
+    print(f"{a.layer}: {stats['row_count']} rows, {stats['size']} bytes, etag {stats['etag']}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
