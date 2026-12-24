@@ -26,7 +26,7 @@ Geometry types in the file: Point, LineString, Polygon, MultiPolygon.
 | sha256 multihash | `12203fae2890ce2d26bba41346c43f2432b3a4c70b2383d73dc3d045a05cc2941e4d` |
 
 The file is a **moving snapshot**: Layercake overwrites `highways.parquet` at the same URL when it rebuilds,
-and this table is re-measured within a day. To pin a result, download the file and record its checksum. The
+and this table is re-measured by the next successful daily sync. To pin a result, download the file and record its checksum. The
 [catalog README](../README.md#how-this-catalog-stays-current) explains the cycle.
 
 ## Quick start

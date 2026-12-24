@@ -26,7 +26,7 @@ Geometry types in the file: Point, Polygon, MultiPolygon.
 | sha256 multihash | `1220df2b266abc1981e22fdae957e41b7dc369582cb1d092938afbbd4430cc020754` |
 
 The file is a **moving snapshot**: Layercake overwrites `wetlands.parquet` at the same URL when it rebuilds,
-and this table is re-measured within a day. To pin a result, download the file and record its checksum. The
+and this table is re-measured by the next successful daily sync. To pin a result, download the file and record its checksum. The
 [catalog README](../README.md#how-this-catalog-stays-current) explains the cycle.
 
 ## Quick start

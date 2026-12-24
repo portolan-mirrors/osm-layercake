@@ -26,7 +26,7 @@ Geometry types in the file: Polygon, MultiPolygon.
 | sha256 multihash | `1220df51ede060b47d2af76df77440bc7401089e51d86f816cad05739b0f3898ace9` |
 
 The file is a **moving snapshot**: Layercake overwrites `boundaries.parquet` at the same URL when it rebuilds,
-and this table is re-measured within a day. To pin a result, download the file and record its checksum. The
+and this table is re-measured by the next successful daily sync. To pin a result, download the file and record its checksum. The
 [catalog README](../README.md#how-this-catalog-stays-current) explains the cycle.
 
 ## Quick start

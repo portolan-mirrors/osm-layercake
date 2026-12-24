@@ -507,7 +507,7 @@ Geometry types in the file: {gtypes}.
 | sha256 multihash | `{s['checksum']}` |
 
 The file is a **moving snapshot**: Layercake overwrites `{layer}.parquet` at the same URL when it rebuilds,
-and this table is re-measured within a day. To pin a result, download the file and record its checksum. The
+and this table is re-measured by the next successful daily sync. To pin a result, download the file and record its checksum. The
 [catalog README](../README.md#how-this-catalog-stays-current) explains the cycle.
 
 ## Quick start
@@ -652,7 +652,9 @@ Layercake overwrites each file in place when it rebuilds; it keeps no archive an
 GitHub Actions workflow in the [source repository]({REPO}) sends a HEAD request for each file every day. When an
 ETag changes, it re-measures that layer (sha256 of the full file, footer, schema, extents), rebuilds its overview
 tiles, regenerates its STAC and README, publishes them here and commits them to git. A day with no rebuild
-publishes nothing. So the metadata can lag a rebuild by up to a day, and a query against the URL always reads
+publishes nothing. So the metadata lags a rebuild until the next successful sync: usually under a day, longer
+if the file is replaced again mid-measurement (that layer waits for the next run) or a run fails (which
+opens an issue in the repository). A query against the URL always reads
 the newest file: between a rebuild and the next sync, a collection's size and checksum describe the previous
 file. A query run today and the same query next month can return different rows. To pin a result, download
 the file and record its checksum.

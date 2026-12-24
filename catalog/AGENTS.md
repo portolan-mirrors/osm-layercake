@@ -32,7 +32,7 @@ file, and keeps no earlier build. Two consequences:
 - The same query can return different rows next week. Record `layercake:etag` and `file:checksum`
   from the collection with any result you need to reproduce, or download the file.
 - `file:size`, `file:checksum` and `table:row_count` describe the file as this catalog last measured it.
-  The sync re-measures within a day of a rebuild. Compare `layercake:source_updated` (the file's
+  The sync re-measures a rebuilt file on its next successful daily run. Compare `layercake:source_updated` (the file's
   Last-Modified when measured) with a fresh `HEAD` if it matters.
 
 ## Keys and joins

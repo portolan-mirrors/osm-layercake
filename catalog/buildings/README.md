@@ -26,7 +26,7 @@ Geometry types in the file: Polygon, MultiPolygon.
 | sha256 multihash | `122036c9c927b1f6f02304fe1cc5ca9d3dabc6a3deda602fc6c48d54d6e4dc86b454` |
 
 The file is a **moving snapshot**: Layercake overwrites `buildings.parquet` at the same URL when it rebuilds,
-and this table is re-measured within a day. To pin a result, download the file and record its checksum. The
+and this table is re-measured by the next successful daily sync. To pin a result, download the file and record its checksum. The
 [catalog README](../README.md#how-this-catalog-stays-current) explains the cycle.
 
 ## Quick start

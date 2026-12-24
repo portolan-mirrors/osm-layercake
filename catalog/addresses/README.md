@@ -26,7 +26,7 @@ Geometry types in the file: Point.
 | sha256 multihash | `12204be885d93be047ca73b716603cee509b42404ebcb91e24e3214c84a923772dfb` |
 
 The file is a **moving snapshot**: Layercake overwrites `addresses.parquet` at the same URL when it rebuilds,
-and this table is re-measured within a day. To pin a result, download the file and record its checksum. The
+and this table is re-measured by the next successful daily sync. To pin a result, download the file and record its checksum. The
 [catalog README](../README.md#how-this-catalog-stays-current) explains the cycle.
 
 ## Quick start

@@ -26,7 +26,7 @@ Geometry types in the file: Point, Polygon, MultiPolygon.
 | sha256 multihash | `1220ba1c1679dd8e1dc8d8ffe2ee23310582600ffa65375e0c6cb2453c8a2ee96bdd` |
 
 The file is a **moving snapshot**: Layercake overwrites `pois.parquet` at the same URL when it rebuilds,
-and this table is re-measured within a day. To pin a result, download the file and record its checksum. The
+and this table is re-measured by the next successful daily sync. To pin a result, download the file and record its checksum. The
 [catalog README](../README.md#how-this-catalog-stays-current) explains the cycle.
 
 ## Quick start
