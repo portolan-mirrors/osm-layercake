@@ -171,11 +171,11 @@ def main() -> int:
     prev = json.loads(old.read_text()) if old.exists() else {}
     if not a.overview:
         # Checked before the full-file hash, which reads the whole file.
-        now = head(f"{BASE}/{a.layer}.parquet")["etag"]
         if not prev.get("overview"):
             print(f"{a.layer}: tools/stats/{a.layer}.json has no overview; build one with "
                   "tools/overview.py and pass --overview", file=sys.stderr)
             return 1
+        now = head(f"{BASE}/{a.layer}.parquet")["etag"]
         if prev.get("etag") != now:
             print(f"{a.layer}: the file changed since the last overview (ETag {prev.get('etag')} -> "
                   f"{now}); rebuild it with tools/overview.py and pass --overview", file=sys.stderr)
