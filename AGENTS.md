@@ -49,10 +49,11 @@ for the proxy. Unset `AWS_ACCESS_KEY_ID` and friends first: the scripts prefer e
 
 ```bash
 PY=~/.local/share/uv/tools/portolan-cli/bin/python
-$PY tools/upload_data.py --confirm && $PY tools/publish.py --confirm
+$PY tools/upload_data.py --confirm --force && $PY tools/publish.py --confirm
 ```
 
-Upload data before the metadata that points at it. Neither script deletes. `portolan push` is not used.
+`--force` because a rebuilt overview can keep its byte length, and a multipart ETag cannot tell the two
+apart. Upload data before the metadata that points at it. Neither script deletes. `portolan push` is not used.
 
 ### The publish boundary
 

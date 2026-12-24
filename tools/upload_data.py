@@ -20,7 +20,8 @@ a message until you set that key.
 
 Two gates decide what uploads. The path gate admits only files under
 ``data_dir``. The extension gate admits only the suffixes in
-PUBLISHABLE_SUFFIXES. Both apply. It never deletes, exactly as ``publish.py``
+PUBLISHABLE_SUFFIXES. The name gate admits only ``<collection>/items.parquet``
+and ``<collection>/overview.pmtiles``. All apply. It never deletes, exactly as ``publish.py``
 never deletes.
 
 **Change detection is weaker here than it is for the catalog.**
@@ -47,6 +48,7 @@ from publish import (  # noqa: E402
     is_publishable,
     is_unchanged,
     load_config,
+    describe_credentials,
     remote_index,
     split_s3_uri,
     unedited_sentinels,
@@ -90,14 +92,22 @@ def data_root(config: dict[str, str], root: Path = ROOT) -> Path:
     return base
 
 
-def is_data_publishable(rel: Path) -> bool:
-    """True for a staged file that both gates admit.
+# This catalog links every Layercake file in place, so the only data it
+# uploads is what its own tools generate: one overview archive and one item
+# mirror per collection, at <layer>/<name>. A downloaded upstream file
+# (buildings.parquet) staged beside them must never reach the bucket.
+GENERATED_NAMES = {"items.parquet", "overview.pmtiles"}
 
-    The path gate runs in ``collect_data_uploads``. This is the second gate.
-    It applies the dotfile rule of ``publish.py`` and then the suffix
-    allow-list.
+
+def is_data_publishable(rel: Path) -> bool:
+    """True for a staged file that every gate admits.
+
+    The path gate runs in ``collect_data_uploads``. This applies the dotfile
+    rule of ``publish.py``, the suffix allow-list, and this catalog's rule:
+    only a generated file directly under a collection directory.
     """
-    return is_publishable(rel) and rel.suffix.lower() in PUBLISHABLE_SUFFIXES
+    return (is_publishable(rel) and rel.suffix.lower() in PUBLISHABLE_SUFFIXES
+            and len(rel.parts) == 2 and rel.name in GENERATED_NAMES)
 
 
 # Years in a staged path, for ordering. A key may hold more than one number
@@ -195,7 +205,7 @@ def main() -> int:
 
     print(f"data_dir:    {base}/")
     print(f"target:      s3://{bucket}/{prefix}")
-    print(f"aws profile: {config.get('profile') or '(default session)'}")
+    print(f"aws profile: {describe_credentials(config)}")
     print(f"suffixes:    {', '.join(sorted(PUBLISHABLE_SUFFIXES))}")
     print(f"{len(uploads)} file(s) staged, {len(changed)} to upload")
     print("this never deletes; removing a file here does not unpublish it")

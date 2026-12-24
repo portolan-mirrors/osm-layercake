@@ -61,22 +61,30 @@ def exit_message(call) -> str:
 check(".parquet" in PUBLISHABLE_SUFFIXES, "parquet is publishable")
 check(".pmtiles" in PUBLISHABLE_SUFFIXES, "pmtiles is publishable")
 check(".geojson" not in PUBLISHABLE_SUFFIXES, "geojson scratch never uploads")
-check(is_data_publishable(Path("a/roads.parquet")), "parquet passes")
-check(is_data_publishable(Path("a/roads.PARQUET")), "suffix case is ignored")
-check(is_data_publishable(Path("a/tiles.pmtiles")), "pmtiles passes")
+check(is_data_publishable(Path("parks/items.parquet")), "an item mirror passes")
+check(is_data_publishable(Path("parks/overview.pmtiles")), "an overview passes")
+check(not is_data_publishable(Path("parks.parquet")), "a downloaded upstream file is barred")
+check(not is_data_publishable(Path("parks/parks.parquet")), "an upstream file in a collection dir is barred")
+check(not is_data_publishable(Path("a/b/items.parquet")), "a nested item mirror is barred")
+check(not is_data_publishable(Path("a/tile.tif")), "a tif is barred: nothing here makes one")
 check(not is_data_publishable(Path("a/scratch.geojson")), "geojson is barred")
 check(not is_data_publishable(Path("a/notes.md")), "markdown is barred")
-check(not is_data_publishable(Path("a/roads.parquet.tmp")), "tmp is barred")
-check(not is_data_publishable(Path("a/.hidden/x.parquet")), "dotdir is barred")
+check(not is_data_publishable(Path("a/items.parquet.tmp")), "tmp is barred")
+check(not is_data_publishable(Path(".hidden/items.parquet")), "dotdir is barred")
 
 # --- the path gate and the walk ----------------------------------------
 with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
 
-    # Staged data. Both gates pass for the first two.
-    write(root / "staging/roads/part-0.parquet")
-    write(root / "staging/roads/part-1.parquet")
-    write(root / "staging/tiles/roads.pmtiles")
+    # Staged data: what tools/make_catalog.py and tools/overview.py write.
+    write(root / "staging/roads/items.parquet")
+    write(root / "staging/roads/overview.pmtiles")
+    write(root / "staging/tiles/overview.pmtiles")
+    write(root / "staging/dem/items.parquet")
+
+    # A downloaded upstream file and other data. The name gate bars them.
+    write(root / "staging/buildings.parquet")
+    write(root / "staging/roads/roads.parquet")
     write(root / "staging/dem/tile.tif")
 
     # Staged scratch. The extension gate bars it.
@@ -99,10 +107,10 @@ with tempfile.TemporaryDirectory() as tmp:
     keys = {u.key for u in uploads}
 
     expected = {
-        "a/prefix/roads/part-0.parquet",
-        "a/prefix/roads/part-1.parquet",
-        "a/prefix/tiles/roads.pmtiles",
-        "a/prefix/dem/tile.tif",
+        "a/prefix/roads/items.parquet",
+        "a/prefix/roads/overview.pmtiles",
+        "a/prefix/tiles/overview.pmtiles",
+        "a/prefix/dem/items.parquet",
     }
     check(keys == expected, f"upload set wrong.\n  extra:   {keys - expected}"
                             f"\n  missing: {expected - keys}")
@@ -110,12 +118,12 @@ with tempfile.TemporaryDirectory() as tmp:
     # Content types come from publish.py, not from a second table.
     types = {u.key: u.content_type for u in uploads}
     check(
-        types["a/prefix/roads/part-0.parquet"]
+        types["a/prefix/roads/items.parquet"]
         == "application/vnd.apache.parquet",
         "parquet content type comes from publish.py",
     )
     check(
-        types["a/prefix/tiles/roads.pmtiles"] == "application/vnd.pmtiles",
+        types["a/prefix/tiles/overview.pmtiles"] == "application/vnd.pmtiles",
         "pmtiles content type comes from publish.py",
     )
 
@@ -180,7 +188,7 @@ check(
 
 with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
-    write(root / "staging/roads/part-0.parquet")
+    write(root / "staging/roads/items.parquet")
     sentinel_config = {
         "write_prefix": "s3://EXAMPLE-BUCKET/EXAMPLE-PREFIX",
         "public_base": "https://example.invalid/EXAMPLE-PREFIX",

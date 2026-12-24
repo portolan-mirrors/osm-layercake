@@ -37,19 +37,25 @@ DATA_SUFFIXES = (
 )
 
 
-# Data files are staged in data_dir (catalog.publish.yaml), or OSM_DATA_DIR
-# during a sync, at the same relative path they are published at. Without
-# CI_LIGHT, a data href that is not under catalog/ must exist there.
-DATA_DIR = Path(os.environ.get("OSM_DATA_DIR") or (ROOT / config["data_dir"])).resolve()
+# Data files are staged outside catalog/ at the path they are published at:
+# in OSM_DATA_DIR during a sync (only the rebuilt layers), then in data_dir
+# from catalog.publish.yaml (every layer). Without CI_LIGHT, a data href that
+# is not under catalog/ must be a regular file in one of them, and one that
+# tools/upload_data.py would actually upload.
+from upload_data import is_data_publishable  # noqa: E402
+
+DATA_DIRS = [Path(p).resolve() for p in (os.environ.get("OSM_DATA_DIR"), ROOT / config["data_dir"]) if p]
 
 
 def exists(path: Path, href: str) -> bool:
     target = (path.parent / href).resolve()
     if target.exists():
         return True
-    if href.lower().endswith(DATA_SUFFIXES):
-        return (DATA_DIR / target.relative_to(BASE.resolve())).exists()
-    return False
+    try:
+        rel = target.relative_to(BASE.resolve())
+    except ValueError:
+        return False
+    return is_data_publishable(rel) and any((d / rel).is_file() for d in DATA_DIRS)
 
 
 def is_remote(href: str) -> bool:

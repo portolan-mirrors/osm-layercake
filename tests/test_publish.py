@@ -379,6 +379,53 @@ with tempfile.TemporaryDirectory() as tmp:
         failed = upload_all(sess, "a-bucket", one)
     check(failed == ["p/r.json"], "a persistent 524 eventually gives up")
 
+
+
+# boto3's upload_file wraps the ClientError in S3UploadFailedError, which has
+# no response of its own; the status is only on the cause.
+class S3UploadFailedError(Exception):
+    pass
+
+
+def wrapped(code):
+    try:
+        raise Boom(code)
+    except Boom as cause:
+        try:
+            raise S3UploadFailedError("upload failed") from cause
+        except S3UploadFailedError as exc:
+            return exc
+
+
+check(status_of(wrapped(524)) == 524, "status_of reads the status off the cause")
+check(is_transient(wrapped(524)), "a wrapped 524 is transient")
+check(not is_transient(wrapped(403)), "a wrapped 403 is not transient")
+
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    one = [Upload(write(root / "r.json"), "p/r.json", "application/json")]
+    sess = FlakySession(wrapped(524), 2)
+    with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+        failed = upload_all(sess, "a-bucket", one)
+    check(failed == [] and sess.log == ["p/r.json"], "a wrapped 524 is retried until the file lands")
+    sess = FlakySession(wrapped(403), 1)
+    with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+        failed = upload_all(sess, "a-bucket", one)
+    check(failed == ["p/r.json"], "a wrapped 403 fails immediately")
+
+# The run header names the credentials actually used.
+import os  # noqa: E402
+from publish import describe_credentials, effective_profile  # noqa: E402
+
+saved = os.environ.pop("AWS_ACCESS_KEY_ID", None)
+check(effective_profile({"profile": "p"}) == "p", "the configured profile is used without env keys")
+os.environ["AWS_ACCESS_KEY_ID"] = "x"
+check(effective_profile({"profile": "p"}) is None, "env keys displace the profile")
+check("NOT used" in describe_credentials({"profile": "p"}), "the header says the profile is displaced")
+del os.environ["AWS_ACCESS_KEY_ID"]
+if saved is not None:
+    os.environ["AWS_ACCESS_KEY_ID"] = saved
+
 if errors:
     print("\n".join(f"error  {e}" for e in errors))
     raise SystemExit(1)

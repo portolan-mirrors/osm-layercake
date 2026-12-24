@@ -60,6 +60,27 @@ Each rebuilt layer is read about one and a half times from data.openstreetmap.us
 for the checksum, and a few columns for the overview. A sync that rebuilds every layer uploads under
 1 GB to Source Cooperative (the overviews total about 550 MB).
 
+## Done when: hospitals in one country
+
+The query from portolan-data#108, run against two linked files with nothing downloaded. It counts the
+`amenity=hospital` points of interest inside Kenya's national boundary:
+
+```sql
+INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;
+SET VARIABLE ke = (
+  SELECT geometry FROM read_parquet('https://data.openstreetmap.us/layercake/boundaries.parquet')
+  WHERE boundary = 'administrative' AND admin_level = '2' AND "ISO3166-1:alpha2" = 'KE');
+SELECT count(*) AS hospitals
+FROM read_parquet('https://data.openstreetmap.us/layercake/pois.parquet')
+WHERE amenity = 'hospital'
+  AND bbox.xmin <= ST_XMax(getvariable('ke')) AND bbox.xmax >= ST_XMin(getvariable('ke'))
+  AND bbox.ymin <= ST_YMax(getvariable('ke')) AND bbox.ymax >= ST_YMin(getvariable('ke'))
+  AND ST_Intersects(geometry, getvariable('ke'));
+```
+
+The [catalog agent guide](catalog/AGENTS.md#advanced-recipe-hospitals-in-one-country) explains it.
+The count changes with every rebuild, so it is not quoted here.
+
 ## Repository layout
 
 | Path | What |
@@ -74,26 +95,41 @@ for the checksum, and a few columns for the overview. A sync that rebuilds every
 
 ## Rebuild by hand
 
+Prerequisites, at the versions the workflows pin:
+
+- Python 3.12 with `duckdb==2.0.1 stac-geoparquet==0.9.1 pyarrow pyyaml pillow boto3 'rashid>=0.5.2,<0.6.0' pyflakes`
+  (a `.venv` in the checkout works).
+- [tippecanoe](https://github.com/felt/tippecanoe) 2.82.0 (commit `a888304b`), on `PATH`, for the overviews.
+- Node 24 with `npm install --global stac-node-validator@2.0.0`, for `tests/test_stac_valid.py`.
+- [chiitiler](https://github.com/Kanahiro/chiitiler) at commit `c584f55`, for the thumbnails:
+  `git clone https://github.com/Kanahiro/chiitiler && cd chiitiler && git checkout c584f55 &&
+  corepack pnpm install --frozen-lockfile`, then start it with
+  `CHIITILER_PORT=13601 CHIITILER_PROCESSES=0 CHIITILER_CACHE_METHOD=none npx tsx src/main.ts`.
+
 ```bash
-PY=.venv/bin/python   # duckdb 2.0.1, stac-geoparquet, pyarrow, boto3, pillow, rashid
-W=../osm-layercake-work/publish
+PY=.venv/bin/python
+W=../osm-layercake-work/publish   # data_dir in catalog.publish.yaml
 for l in addresses boundaries buildings highways parks pois settlements waterways wetlands; do
   $PY tools/overview.py $l https://data.openstreetmap.us/layercake/$l.parquet $W > /tmp/$l.json
   $PY tools/measure.py $l --overview /tmp/$l.json
 done
 $PY tools/make_catalog.py
-# chiitiler: CHIITILER_PORT=13601 CHIITILER_PROCESSES=0 CHIITILER_CACHE_METHOD=none npx tsx src/main.ts
 $PY tools/render_thumbnail.py $W --port 13601
 $PY tools/make_catalog.py
 $PY tests/run_all.py
 ```
 
+`tools/sync.py --staging DIR` does the same for only the layers whose ETag changed.
+
 Publish by hand through data.source.coop with the `source-coop-proxy` AWS profile in
-`catalog.publish.yaml`, using boto3 from the portolan-cli tool environment:
+`catalog.publish.yaml`, using boto3 from the portolan-cli tool environment. Unset `AWS_ACCESS_KEY_ID`
+and the other `AWS_*` keys first: environment credentials displace the profile and its endpoint, and the
+run header says so. Upload the data with `--force`: a rebuilt overview can have the same byte length as
+the old one, and a multipart object's ETag cannot tell them apart.
 
 ```bash
 PY=~/.local/share/uv/tools/portolan-cli/bin/python
-$PY tools/upload_data.py --confirm && $PY tools/publish.py --confirm
+$PY tools/upload_data.py --confirm --force && $PY tools/publish.py --confirm
 ```
 
 ## License
