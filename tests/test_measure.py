@@ -157,6 +157,9 @@ with tempfile.TemporaryDirectory() as tmp:
     (Path(tmp) / "parks.json").write_text(json.dumps({"etag": ETAG}))
     if main_with(ETAG) == 0:
         errors.append("main() accepted a stats file with no overview")
+    hashed.clear()
+    if main_with(ETAG, ["--overview", str(Path(tmp) / "no-such.json")]) == 0 or hashed:
+        errors.append("main() measured before reading a missing --overview file")
     ov = Path(tmp) / "ov.json"
     ov.write_text(json.dumps({"pmtiles_checksum": "new"}))
     if main_with("new-1", ["--overview", str(ov)]) != 0 or \

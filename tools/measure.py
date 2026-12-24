@@ -169,7 +169,15 @@ def main() -> int:
     a = ap.parse_args()
     old = STATS / f"{a.layer}.json"
     prev = json.loads(old.read_text()) if old.exists() else {}
-    if not a.overview:
+    supplied = None
+    if a.overview:
+        # Read before the measurement, so a mistyped path fails at once.
+        try:
+            supplied = json.loads(a.overview.read_text())
+        except (OSError, ValueError) as exc:
+            print(f"{a.layer}: cannot read --overview {a.overview}: {exc}", file=sys.stderr)
+            return 1
+    else:
         # Checked before the full-file hash, which reads the whole file.
         if not prev.get("overview"):
             print(f"{a.layer}: tools/stats/{a.layer}.json has no overview; build one with "
@@ -181,8 +189,8 @@ def main() -> int:
                   f"{now}); rebuild it with tools/overview.py and pass --overview", file=sys.stderr)
             return 1
     stats = measure(a.layer)
-    if a.overview:
-        stats["overview"] = json.loads(a.overview.read_text())
+    if supplied is not None:
+        stats["overview"] = supplied
     elif prev.get("etag") != stats["etag"]:
         print(f"{a.layer}: the file was replaced during the measurement; nothing written", file=sys.stderr)
         return 1
