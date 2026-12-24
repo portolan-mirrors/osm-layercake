@@ -119,8 +119,9 @@ GeoParquet.
 ## License and attribution
 
 © OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) ([OSM copyright page](https://www.openstreetmap.org/copyright)). Credit
-"© OpenStreetMap contributors" wherever you use this layer or show a map made from it, and offer any adapted
-database you publish from it (a filtered or joined copy, for example) under the ODbL. The overview tiles are
+"© OpenStreetMap contributors" wherever you use this layer or show a map made from it, and if you publicly
+use an adapted database made from it (a filtered or joined copy, for example), offer that database under the
+ODbL. The overview tiles are
 a derived database under the same licence. The [catalog README](../README.md#license) covers the remaining
 terms.
 

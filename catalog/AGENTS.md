@@ -100,4 +100,5 @@ node and a building outline counts twice, and clinics tagged `amenity=clinic` ar
 ## License
 
 ODbL 1.0. Anything you publish from these files must credit "© OpenStreetMap contributors"; an adapted
-database you publish must be under the ODbL. See a collection README for produced works.
+database you use publicly must be offered under the ODbL. The [catalog README](README.md#license) covers
+produced works such as maps and charts.

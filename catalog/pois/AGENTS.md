@@ -41,7 +41,8 @@ GROUP BY 1 ORDER BY 2 DESC;
 
 Mappers tag Lidl with `brand:wikidata=Q151954`. The query counts its outlets in a box around France, which
 also takes in parts of the neighbouring countries: those with the ID, and those tagged `brand=Lidl` (any
-case) without one. An outlet with neither tag, or with a misspelt brand, is still missed.
+case) without one. An outlet with neither tag is still missed, and so is one with no ID whose `brand` is
+spelt differently.
 
 ## Recipe: vegan options in one city
 
