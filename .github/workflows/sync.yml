@@ -61,8 +61,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      # shell: bash runs with pipefail, so a failed probe fails the step
+      # even through tee.
       - name: Probe the Layercake files
         id: probe
+        shell: bash
         env:
           FORCE_LAYERS: ${{ inputs.force_layers }}
           GH_TOKEN: ${{ github.token }}
