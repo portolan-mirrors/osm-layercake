@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Keep the catalog in step with Layercake. Run by .github/workflows/sync.yml.
+
+Layercake overwrites `<layer>.parquet` at data.openstreetmap.us in place when it
+rebuilds, so the change signal is the file's ETag. The probe is nine HEAD
+requests and one GitHub API call; most days it finds nothing and the run ends.
+
+    probe    HEAD each layer and compare its ETag with tools/stats/<layer>.json.
+             Read the head commit of osmus/layercake and compare it with
+             tools/upstream-sql/COMMIT.
+    rebuild  for each changed layer: build the density overview from the
+             remote file (tools/overview.py), then measure the file
+             (tools/measure.py: sha256 of the full bytes, footer, schema,
+             extents). The ETag is read before the overview and checked again
+             by the measurement; if it moved, the layer is dropped from this
+             run and the next run retries it.
+    sql      when the upstream SQL changed, refresh tools/upstream-sql, so the
+             column descriptions follow it.
+    catalog  regenerate every collection (tools/make_catalog.py), render the
+             changed layers' thumbnails when chiitiler is running, and run the
+             gates (tests/run_all.py).
+
+Outputs, for the workflow (GITHUB_OUTPUT):
+
+    changed      probe | true | false   (probe: --probe-only found work)
+    layers       comma-separated layers rebuilt
+    changed_dir  the staging tree to upload: rebuilt overview.pmtiles and
+                 every items.parquet
+
+    python3 tools/sync.py --probe-only
+    python3 tools/sync.py [--force-layers a,b] [--dry-run] [--staging DIR]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import measure  # noqa: E402
+
+LAYERS = list(json.loads((ROOT / "tools" / "layers.json").read_text())["layers"])
+SQL_DIR = ROOT / "tools" / "upstream-sql"
+PY = sys.executable
+
+
+def output(**kv: str) -> None:
+    path = os.environ.get("GITHUB_OUTPUT")
+    for k, v in kv.items():
+        print(f"{k}={v}")
+        if path:
+            with open(path, "a") as fh:
+                fh.write(f"{k}={v}\n")
+
+
+def upstream_commit() -> str:
+    req = urllib.request.Request("https://api.github.com/repos/osmus/layercake/commits/main",
+                                 headers={**measure.UA, "Accept": "application/vnd.github+json"})
+    if tok := os.environ.get("GH_TOKEN"):
+        req.add_header("Authorization", f"Bearer {tok}")
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)["sha"]
+
+
+def probe(force: set[str]) -> tuple[list[str], str | None]:
+    changed = []
+    for layer in LAYERS:
+        stats = ROOT / "tools" / "stats" / f"{layer}.json"
+        old = json.loads(stats.read_text())["etag"] if stats.exists() else None
+        try:
+            now = measure.head(f"{measure.BASE}/{layer}.parquet")["etag"]
+        except Exception as exc:  # noqa: BLE001 - a failed probe skips the layer
+            print(f"{layer}: probe failed ({exc}); skipped", file=sys.stderr)
+            continue
+        why = "forced" if layer in force else ("new etag" if now != old else "")
+        print(f"{layer}: {old} -> {now} {why}".rstrip(), file=sys.stderr)
+        if why:
+            changed.append(layer)
+    commit = upstream_commit()
+    have = (SQL_DIR / "COMMIT").read_text().strip()
+    sql_change = commit if commit != have else None
+    if sql_change:
+        print(f"upstream SQL: {have[:7]} -> {commit[:7]}", file=sys.stderr)
+    return changed, sql_change
+
+
+def refresh_sql(commit: str) -> bool:
+    """Fetch sql/<layer>.sql at commit. True when any layer's SQL changed."""
+    changed = False
+    for layer in LAYERS:
+        url = f"https://raw.githubusercontent.com/osmus/layercake/{commit}/sql/{layer}.sql"
+        with urllib.request.urlopen(urllib.request.Request(url, headers=measure.UA), timeout=60) as r:
+            text = r.read().decode()
+        path = SQL_DIR / f"{layer}.sql"
+        if path.read_text() != text:
+            path.write_text(text)
+            changed = True
+    (SQL_DIR / "COMMIT").write_text(commit + "\n")
+    return changed
+
+
+def rebuild(layer: str, staging: Path, memory: str) -> bool:
+    etag0 = measure.head(f"{measure.BASE}/{layer}.parquet")["etag"]
+    summary = staging / f"{layer}.overview.json"
+    with summary.open("w") as fh:
+        r = subprocess.run([PY, str(ROOT / "tools" / "overview.py"), layer,
+                            f"{measure.BASE}/{layer}.parquet", str(staging), "--memory", memory], stdout=fh)
+    if r.returncode:
+        print(f"{layer}: overview failed; skipped", file=sys.stderr)
+        return False
+    try:
+        stats = measure.measure(layer, None)
+    except measure.Moved as exc:
+        print(f"{layer}: {exc}; skipped, the next run retries", file=sys.stderr)
+        return False
+    if stats["etag"] != etag0:
+        print(f"{layer}: ETag moved during the overview build; skipped", file=sys.stderr)
+        return False
+    stats["overview"] = json.loads(summary.read_text())
+    (ROOT / "tools" / "stats" / f"{layer}.json").write_text(json.dumps(stats, indent=1) + "\n")
+    return True
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--probe-only", action="store_true")
+    ap.add_argument("--dry-run", action="store_true", help="probe and report, build nothing")
+    ap.add_argument("--force-layers", default="")
+    ap.add_argument("--staging", type=Path, default=ROOT / "staging" / "publish")
+    ap.add_argument("--memory", default=os.environ.get("OSM_DUCKDB_MEMORY", "10GB"))
+    ap.add_argument("--chiitiler-port", type=int, default=13601)
+    a = ap.parse_args()
+    force = {x.strip() for x in a.force_layers.split(",") if x.strip()}
+    if unknown := force - set(LAYERS):
+        raise SystemExit(f"unknown layers: {sorted(unknown)}")
+
+    changed, sql_commit = probe(force)
+    if a.probe_only:
+        output(changed="probe" if changed or sql_commit else "false", layers=",".join(changed))
+        return 0
+    if a.dry_run:
+        print(f"due: {changed or 'nothing'}; upstream SQL change: {sql_commit or 'none'}")
+        output(changed="false", layers=",".join(changed))
+        return 0
+    if not changed and not sql_commit:
+        output(changed="false", layers="")
+        return 0
+
+    a.staging.mkdir(parents=True, exist_ok=True)
+    if sql_commit:
+        refresh_sql(sql_commit)
+    done = [layer for layer in changed if rebuild(layer, a.staging, a.memory)]
+    if not done and not sql_commit:
+        print("every due layer was skipped; nothing to publish", file=sys.stderr)
+        output(changed="false", layers="")
+        return 1
+
+    subprocess.run([PY, str(ROOT / "tools" / "make_catalog.py"), "--data-dir", str(a.staging)], check=True)
+    if done:
+        r = subprocess.run([PY, str(ROOT / "tools" / "render_thumbnail.py"), str(a.staging),
+                            "--port", str(a.chiitiler_port), "--layers", ",".join(done)])
+        if r.returncode:
+            print("thumbnail render failed or was skipped; the previous images stay", file=sys.stderr)
+        # The thumbnails' sizes and checksums go into collection.json.
+        subprocess.run([PY, str(ROOT / "tools" / "make_catalog.py"), "--data-dir", str(a.staging)], check=True)
+    env = {**os.environ, "OSM_DATA_DIR": str(a.staging)}
+    subprocess.run([PY, str(ROOT / "tests" / "run_all.py")], check=True, env=env)
+    for f in a.staging.glob("*.overview.json"):
+        f.unlink()
+    output(changed="true", layers=",".join(done), changed_dir=str(a.staging))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
