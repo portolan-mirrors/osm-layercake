@@ -1,97 +1,102 @@
-# Portolan Catalog Template
+# OpenStreetMap Layercake: a Portolan catalog
 
-A starting point for a [Portolan](https://www.portolan-sdi.org/) catalog whose
-metadata lives in git. Click **Use this template**, work through
-[SETUP.md](SETUP.md), and you have a repository whose CI validates every change
-before it publishes.
+A git-backed [Portolan](https://www.portolan-sdi.org/) catalog of
+[Layercake](https://layercake.openstreetmap.us/), the thematic GeoParquet extracts of
+[OpenStreetMap](https://www.openstreetmap.org/copyright) built by
+[OpenStreetMap US](https://openstreetmap.us/). It answers
+[portolan-data#108](https://github.com/portolan-sdi/portolan-data/issues/108).
 
-**`catalog/` is the published catalog.** Everything in it is published.
-Everything outside it never is. That boundary is the whole publish contract,
-and `tools/publish.py` has no flag or config key that widens it.
+- Published catalog: <https://data.source.coop/portolan-mirrors/osm-layercake/catalog.json>
+- Hosting page: <https://source.coop/portolan-mirrors/osm-layercake>
+- Data browser: <https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osm-layercake/catalog.json>
+- Maintainer: Portolan Mirrors, nissim@radiant.earth
 
-## Three kinds of file
+## What is in it
 
-| Kind | Where | Example |
-|---|---|---|
-| Tracked and published | inside `catalog/` | STAC JSON, `README.md`, `AGENTS.md`, thumbnails, logos |
-| Tracked, never published | outside `catalog/` | `tools/`, `tests/`, `docs/`, this README, `catalog.publish.yaml` |
-| Neither | gitignored | GeoParquet, COGs, PMTiles, credentials |
+Nine collections, one per Layercake layer: addresses, boundaries, buildings, highways, parks,
+points of interest, settlements, waterways and wetlands. Each layer is one planet-wide GeoParquet
+file at `https://data.openstreetmap.us/layercake/<layer>.parquet`. **The catalog links those files in
+place and copies none of them.** What it hosts on Source Cooperative:
 
-The data lives in object storage next to the published metadata. The
-repository references it by URL and never stores it.
-
-## Layout
-
-| Path | What it is |
+| Per collection | What it is |
 |---|---|
-| `catalog/` | The published tree, synced 1:1 to object storage |
-| `catalog.publish.yaml` | Where it publishes, and under what public URL |
-| `tools/publish.py` | The sync. Dry run by default |
-| `tools/upload_data.py` | The data upload. Dry run by default |
-| `tests/` | The gates CI runs on every pull request |
-| `docs/conformance.md` | Any validator finding this catalog accepts, and why |
-| `SETUP.md` | The checklist. Delete it when you are done |
+| `collection.json`, one item, `items.parquet` | STAC metadata with the measured size, sha256 checksum, row count, schema and extents of the file, and a stac-geoparquet mirror of the item |
+| `overview.pmtiles` | a derived feature-density grid (2° to 1/32° cells, zoom 0 to 8), the only tiles: Layercake publishes none, and planet-scale tiles of the features are out of scope |
+| `styles/*.json` | three MapLibre styles over the overview: density, mean edit year, and the dominant class or a completeness share |
+| `README.md`, `AGENTS.md`, `thumbnail.png` | the generated README, a hand-written agent guide, and a rendered thumbnail |
 
-## Publish
+## How this mirror stays current
 
-```bash
-python3 tools/publish.py            # dry run: what would change
-python3 tools/publish.py --confirm  # upload; needs AWS credentials
-```
+Layercake overwrites each file at the same URL when it rebuilds from a newer OSM planet file. It
+keeps no archive and states no schedule. So the catalog describes a **moving snapshot**, and every
+number about a file is re-measured after each rebuild instead of being written down once.
 
-It never deletes. Removing a file from `catalog/` does not unpublish it, so
-delete the object yourself if that is what you meant.
+`.github/workflows/sync.yml` runs daily at 06:41 UTC on GitHub Actions, with no agent involved:
 
-## Upload the data
+1. **Probe.** A HEAD request for each of the nine files, compared with the ETag in
+   `tools/stats/<layer>.json`, and one GitHub API call for the head of `osmus/layercake`, compared
+   with `tools/upstream-sql/COMMIT`. Most days nothing changed and the run ends here.
+2. **Rebuild only what changed.** For each layer with a new ETag, `tools/overview.py` rebuilds the
+   density tiles from the remote file (DuckDB reads only the `bbox`, `timestamp` and class columns),
+   and `tools/measure.py` hashes the full file with parallel range requests that carry `If-Match`
+   on the ETag, then reads the footer, schema, bbox and the `timestamp` range from the row-group
+   statistics. If the ETag moves during any of this, the layer is dropped from the run and the next
+   run retries it. A new upstream SQL commit refreshes `tools/upstream-sql/`, which the column
+   descriptions are read from.
+3. **Regenerate and gate.** `tools/make_catalog.py` rewrites every collection, item, `items.parquet`
+   and README; `tools/render_thumbnail.py` re-renders the changed thumbnails with chiitiler; then
+   `tests/run_all.py` must pass.
+4. **Publish.** Data first (`tools/upload_data.py`: the rebuilt overviews and the item mirrors), then
+   metadata (`tools/publish.py`), through the org-wide OIDC role
+   `arn:aws:iam::939788573396:role/source-coop-portolan-mirrors`. No repository secret is involved.
+5. **Commit** the published metadata, `tools/stats/` and `tools/upstream-sql/` from a separate job, then
+   run the documented queries. A failed run opens or comments on one `sync-failure` issue.
 
-The data is too large for git, so it lives outside `catalog/`.
-`tools/upload_data.py` carries it to the same bucket prefix. Set `data_dir` in
-`catalog.publish.yaml` to the directory that holds it.
+`workflow_dispatch` takes `force_layers` and `dry_run`. Between a rebuild and the next sync the
+published size and checksum describe the previous file; the collection's `layercake:etag` and
+`layercake:source_updated` say which build was measured.
 
-```bash
-python3 tools/upload_data.py            # dry run: what would change
-python3 tools/upload_data.py --confirm  # upload; needs AWS credentials
-```
+Each rebuilt layer is read about one and a half times from data.openstreetmap.us: the whole file
+for the checksum, and a few columns for the overview. A sync that rebuilds every layer uploads under
+1 GB to Source Cooperative (the overviews total about 550 MB).
 
-Both scripts share one set of rules. `upload_data.py` imports the sentinel
-guard, the content types, the change detection, and the upload pool from
-`publish.py`. It changes one thing, the directory it walks. Only the suffixes
-in its allow-list upload, so staged scratch files stay out of the bucket.
+## Repository layout
 
-## Test
-
-```bash
-python3 tests/run_all.py
-```
-
-| Gate | What it checks |
+| Path | What |
 |---|---|
-| `test_setup.py` | Template placeholders are all edited, or all untouched |
-| `test_links.py` | Every relative link and asset href resolves |
-| `test_publish.py` | Nothing outside `catalog/` can be uploaded |
-| `test_upload_data.py` | Only staged files with an allowed suffix upload |
-| `test_stac_valid.py` | Valid STAC 1.1.0 and declared extensions, via `stac-node-validator` |
-| `test_conformance.py` | Portolan conformance, via `rashid` |
+| `catalog/` | The published catalog. `tools/publish.py` syncs exactly this directory. |
+| `catalog/**/AGENTS.md` | Hand-written agent guides. Every SQL block and claim check runs in `tests/test_queries.py`. |
+| `catalog/**` (everything else) | Generated by `tools/make_catalog.py`. Edit the generator, not the output. |
+| `tools/layers.json` | Hand-written layer configuration: titles, selection rules, overview classes, palettes. |
+| `tools/stats/<layer>.json` | Measurements, written by `tools/measure.py` and `tools/overview.py`. |
+| `tools/upstream-sql/` | The Layercake SQL (CC0) the column descriptions are read from, and its commit. |
+| `tools/quickstart/` | The quick-start query in each collection README. |
 
-Both validator gates fail when their tools are absent. CI installs both.
-For local runs, install them first (Node.js 22.12.0 or newer is required):
+## Rebuild by hand
 
 ```bash
-python -m pip install 'rashid>=0.5.2,<0.6.0'
-npm install --global stac-node-validator@2.0.0
+PY=.venv/bin/python   # duckdb 2.0.1, stac-geoparquet, pyarrow, boto3, pillow, rashid
+W=../osm-layercake-work/publish
+for l in addresses boundaries buildings highways parks pois settlements waterways wetlands; do
+  $PY tools/overview.py $l https://data.openstreetmap.us/layercake/$l.parquet $W > /tmp/$l.json
+  $PY tools/measure.py $l --overview /tmp/$l.json
+done
+$PY tools/make_catalog.py
+# chiitiler: CHIITILER_PORT=13601 CHIITILER_PROCESSES=0 CHIITILER_CACHE_METHOD=none npx tsx src/main.ts
+$PY tools/render_thumbnail.py $W --port 13601
+$PY tools/make_catalog.py
+$PY tests/run_all.py
 ```
 
-## What this template does not decide
+Publish by hand through data.source.coop with the `source-coop-proxy` AWS profile in
+`catalog.publish.yaml`, using boto3 from the portolan-cli tool environment:
 
-How a published catalog points back at the repository that maintains it. Three
-encodings are in use across real catalogs and none is standardized, so this
-template ships none of them rather than freezing one in by default. The
-tradeoffs are in
-[portolan-spec#145](https://github.com/portolan-sdi/portolan-spec/issues/145)
-and in the
-[git-backed catalogs guidance](https://github.com/portolan-sdi/portolan-spec/blob/main/specs/best-practices/git-backed-catalogs.md).
+```bash
+PY=~/.local/share/uv/tools/portolan-cli/bin/python
+$PY tools/upload_data.py --confirm && $PY tools/publish.py --confirm
+```
 
 ## License
 
-Apache-2.0, covering the tooling in this repository. The data you catalog
-carries its own license, which belongs in `catalog/README.md`.
+Data: ODbL 1.0, © OpenStreetMap contributors. The overview tiles are a derived database and are
+published under the ODbL too. The code in this repository: see [LICENSE](LICENSE).

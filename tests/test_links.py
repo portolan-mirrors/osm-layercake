@@ -37,6 +37,21 @@ DATA_SUFFIXES = (
 )
 
 
+# Data files are staged in data_dir (catalog.publish.yaml), or OSM_DATA_DIR
+# during a sync, at the same relative path they are published at. Without
+# CI_LIGHT, a data href that is not under catalog/ must exist there.
+DATA_DIR = Path(os.environ.get("OSM_DATA_DIR") or (ROOT / config["data_dir"])).resolve()
+
+
+def exists(path: Path, href: str) -> bool:
+    target = (path.parent / href).resolve()
+    if target.exists():
+        return True
+    if href.lower().endswith(DATA_SUFFIXES):
+        return (DATA_DIR / target.relative_to(BASE.resolve())).exists()
+    return False
+
+
 def is_remote(href: str) -> bool:
     return "://" in href or href.startswith(("#", "mailto:"))
 
@@ -77,8 +92,15 @@ for path in documents:
         href = link.get("href", "")
         if not href or is_remote(href):
             continue
+        # A rel:pmtiles link points at the same archive as the PMTiles asset,
+        # which lives in object storage, so it takes the same exemption. No
+        # other link does: structural links must resolve.
+        if (link.get("rel") == "pmtiles" and CI_LIGHT
+                and href.lower().endswith(".pmtiles")):
+            skipped += 1
+            continue
         checked += 1
-        if not (path.parent / href).resolve().exists():
+        if not exists(path, href):
             errors.append(
                 f"{rel_path}: rel:{link.get('rel')} -> {href} does not exist"
             )
@@ -91,7 +113,7 @@ for path in documents:
             skipped += 1
             continue
         checked += 1
-        if not (path.parent / href).resolve().exists():
+        if not exists(path, href):
             errors.append(f"{rel_path}: asset {key} -> {href} does not exist")
 
 if skipped:
