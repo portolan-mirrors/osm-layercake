@@ -29,6 +29,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
+import re
 import sys
 import time
 import urllib.error
@@ -162,25 +164,51 @@ def measure(layer: str) -> dict:
     }
 
 
+QUANTILE_KEYS = ("0.2", "0.4", "0.6", "0.8", "0.95")
+
+
+def _int(v) -> bool:
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
+def _num(v) -> bool:
+    return (isinstance(v, (int, float)) and not isinstance(v, bool)) and math.isfinite(v)
+
+
+def _quantiles(q) -> bool:
+    return isinstance(q, dict) and set(q) == set(QUANTILE_KEYS) and all(_num(q[k]) and q[k] >= 0 for k in q)
+
+
 def overview_problem(ov, layer: str) -> str | None:
-    """Why ov is not a usable tools/overview.py summary for layer, or None."""
+    """Why ov is not a usable tools/overview.py summary for layer, or None.
+
+    Checks every field tools/make_catalog.py reads, with its type, and that the
+    counts are consistent with each other as tools/overview.py writes them."""
     if not isinstance(ov, dict):
         return "is not a tools/overview.py summary"
     if ov.get("layer") != layer:
         return f"is the summary for {ov.get('layer')!r}, not {layer!r}"
-    checks = {
-        "pmtiles_checksum": lambda v: isinstance(v, str) and v.startswith("1220") and len(v) == 68,
-        "pmtiles_bytes": lambda v: isinstance(v, int) and v > 0,
-        "features_gridded": lambda v: isinstance(v, int) and v >= 0,
-        "class_totals": lambda v: isinstance(v, dict),
-        "density_quantiles": lambda v: isinstance(v, dict) and len(v) == 5,
-        "bands": lambda v: isinstance(v, list) and len(v) > 0 and all(
-            isinstance(b, dict) and isinstance(b.get("density_quantiles"), dict) and "cell_degrees" in b
-            for b in v),
-    }
-    for key, ok in checks.items():
-        if not ok(ov.get(key)):
-            return f"has no usable {key!r}"
+    if not (isinstance(ov.get("pmtiles_checksum"), str) and re.fullmatch(r"1220[0-9a-f]{64}", ov["pmtiles_checksum"])):
+        return "has no sha256 multihash 'pmtiles_checksum'"
+    if not (_int(ov.get("pmtiles_bytes")) and ov["pmtiles_bytes"] > 0):
+        return "has no positive integer 'pmtiles_bytes'"
+    if not (_int(ov.get("features_gridded")) and ov["features_gridded"] >= 0):
+        return "has no integer 'features_gridded'"
+    totals = ov.get("class_totals")
+    if not (isinstance(totals, dict) and totals and all(isinstance(k, str) and _int(v) and v >= 0 for k, v in totals.items())):
+        return "has no usable 'class_totals'"
+    if sum(totals.values()) != ov["features_gridded"]:
+        return "has class_totals that do not sum to features_gridded"
+    if not _quantiles(ov.get("density_quantiles")):
+        return "has no usable 'density_quantiles'"
+    bands = ov.get("bands")
+    if not (isinstance(bands, list) and bands):
+        return "has no 'bands'"
+    for i, band in enumerate(bands):
+        if not (isinstance(band, dict) and _num(band.get("cell_degrees")) and band["cell_degrees"] > 0
+                and _int(band.get("minzoom")) and _int(band.get("maxzoom")) and band["minzoom"] <= band["maxzoom"]
+                and _int(band.get("cells")) and band["cells"] >= 0 and _quantiles(band.get("density_quantiles"))):
+            return f"has an unusable band {i}"
     return None
 
 

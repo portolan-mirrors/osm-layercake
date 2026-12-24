@@ -165,17 +165,26 @@ with tempfile.TemporaryDirectory() as tmp:
     if main_with(ETAG, ["--overview", str(bad)]) == 0 or hashed:
         errors.append("main() accepted an --overview file that is not a summary")
     q = {"0.2": 1, "0.4": 2, "0.6": 3, "0.8": 4, "0.95": 5}
+    band = {"cell_degrees": 2.0, "minzoom": 0, "maxzoom": 2, "cells": 3, "density_quantiles": q}
     full = {"layer": "parks", "pmtiles_checksum": "1220" + "0" * 64, "pmtiles_bytes": 10,
-            "features_gridded": 5, "class_totals": {"park": 5}, "density_quantiles": q,
-            "bands": [{"cell_degrees": 2.0, "density_quantiles": q}]}
-    for broken in ({"pmtiles_checksum": "new"}, {**full, "layer": "highways"}, {**full, "bands": []}):
+            "features_gridded": 5, "class_totals": {"park": 4, "other": 1}, "density_quantiles": q,
+            "bands": [band]}
+    broken_cases = [
+        {"pmtiles_checksum": "new"}, {**full, "layer": "highways"}, {**full, "bands": []},
+        {**full, "pmtiles_checksum": "1220" + "z" * 64}, {**full, "pmtiles_bytes": True},
+        {**full, "class_totals": {}}, {**full, "class_totals": {"park": 4}},
+        {**full, "density_quantiles": {**q, "0.2": None}},
+        {**full, "bands": [{**band, "density_quantiles": {}}]},
+    ] + [{**full, "bands": [{k: v for k, v in band.items() if k != drop}]}
+         for drop in ("minzoom", "maxzoom", "cells", "cell_degrees")]
+    for broken in broken_cases:
         p = Path(tmp) / "partial.json"
         p.write_text(json.dumps(broken))
         before = (Path(tmp) / "parks.json").read_text()
         hashed.clear()
         if main_with(ETAG, ["--overview", str(p)]) == 0 or hashed or \
                 (Path(tmp) / "parks.json").read_text() != before:
-            errors.append(f"main() accepted an unusable --overview: {sorted(broken)} layer={broken.get('layer')}")
+            errors.append(f"main() accepted an unusable --overview: {json.dumps(broken)[:160]}")
     ov = Path(tmp) / "ov.json"
     ov.write_text(json.dumps(full))
     if main_with("new-1", ["--overview", str(ov)]) != 0 or \
