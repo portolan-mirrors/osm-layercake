@@ -77,7 +77,7 @@ say. Follow the wiki link for what a tag's values mean.
 | `disputed_by` | `VARCHAR[]` | Value of the OSM tag [`disputed_by`](https://wiki.openstreetmap.org/wiki/Key:disputed_by), split on `;` into a list of trimmed values (OSM's multi-value separator). |
 | `claimed_by` | `VARCHAR[]` | Value of the OSM tag [`claimed_by`](https://wiki.openstreetmap.org/wiki/Key:claimed_by), split on `;` into a list of trimmed values (OSM's multi-value separator). |
 | `controlled_by` | `VARCHAR[]` | Value of the OSM tag [`controlled_by`](https://wiki.openstreetmap.org/wiki/Key:controlled_by), split on `;` into a list of trimmed values (OSM's multi-value separator). |
-| `recognized_by` | `VARCHAR[]` | Value of the OSM tag [`recognized_by`](https://wiki.openstreetmap.org/wiki/Key:recognized_by), split on `;` into a list of trimmed values (OSM's multi-value separator). |
+| `recognized_by` | `VARCHAR[]` | Value of the OSM tag `recognized_by` (no OSM wiki page), split on `;` into a list of trimmed values (OSM's multi-value separator). |
 | `version` | `UINTEGER` | Version number of the OSM element in this snapshot; it goes up by one with each edit. |
 | `timestamp` | `TIMESTAMP WITH TIME ZONE` | UTC time of the last edit to the OSM element in this snapshot. |
 | `bbox` | `STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)` | Bounding box of `geometry` as float32 xmin, ymin, xmax, ymax. Layercake writes it so a reader can skip row groups with a bbox filter before it decodes any geometry. |

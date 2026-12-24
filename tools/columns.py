@@ -36,7 +36,14 @@ _PMAPS = re.compile(r"^prefix_map_split\('(?P<p>[^']+)',\s*tags\)$")
 _CAST = re.compile(r"^TRY_CAST\(tags\['(?P<k>[^']+)'\]\s+AS\s+(?P<t>\w+)\)$")
 
 
+# Keys the OSM wiki has no Key: page for (checked 2026-12-24: HTTP 404).
+# They are named without a link rather than linked to a missing page.
+NO_WIKI_PAGE = {"recognized_by"}
+
+
 def tag_link(key: str) -> str:
+    if key in NO_WIKI_PAGE:
+        return f"`{key}` (no OSM wiki page)"
     return f"[`{key}`]({WIKI}{key.replace(' ', '_')})"
 
 

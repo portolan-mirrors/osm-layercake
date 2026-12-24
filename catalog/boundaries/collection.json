@@ -207,7 +207,7 @@
     {
       "name": "recognized_by",
       "type": "VARCHAR[]",
-      "description": "Value of the OSM tag [`recognized_by`](https://wiki.openstreetmap.org/wiki/Key:recognized_by), split on `;` into a list of trimmed values (OSM's multi-value separator)."
+      "description": "Value of the OSM tag `recognized_by` (no OSM wiki page), split on `;` into a list of trimmed values (OSM's multi-value separator)."
     },
     {
       "name": "version",
