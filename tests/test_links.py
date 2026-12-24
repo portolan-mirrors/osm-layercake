@@ -54,7 +54,9 @@ def destination(path: Path, href: str, base: Path = BASE) -> tuple[Path | None, 
     prefix even if it would re-enter catalog/ on disk."""
     # Only the path names the object; a query or fragment cannot change it.
     target = urllib.parse.urlsplit(href).path
-    if not target or target.endswith("/") or posixpath.basename(target) in (".", ".."):
+    if not target:
+        target = path.name  # "?v=1": a query-only reference is the document itself
+    if target.endswith("/") or posixpath.basename(target) in (".", ".."):
         return None, ""  # a directory URL: the publisher writes no object there
     doc = path.relative_to(base).parent.as_posix()
     key = posixpath.normpath(posixpath.join(doc, target))
@@ -140,6 +142,7 @@ with tempfile.TemporaryDirectory() as tmp:
     (base / "parks" / ".portolan").mkdir(parents=True)
     (base / "parks" / ".portolan" / "state.json").write_text("{}")
     (base / "parks" / "README.md").write_text("x")
+    (base / "parks" / "collection.json").write_text("{}")
     (base / "catalog.json").write_text("{}")
     coll = base / "parks" / "collection.json"
     for bad in ("../scratch/overview.pmtiles", "./.portolan/state.json", "../../README.md",
@@ -148,6 +151,7 @@ with tempfile.TemporaryDirectory() as tmp:
             errors.append(f"self-check: {bad} from parks/collection.json counts as published")
     for good, how in (("./README.md", "catalog"), ("../catalog.json", "catalog"), ("./overview.pmtiles", "data"),
                       ("./README.md?v=1", "catalog"), ("./README.md#schema", "catalog"),
+                      ("?v=1", "catalog"),
                       ("./items.parquet?next=/../README.md", "data")):
         if destination(coll, good, base)[1] != how:
             errors.append(f"self-check: {good} is not admitted as {how}")
