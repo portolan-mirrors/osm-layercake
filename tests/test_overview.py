@@ -46,7 +46,7 @@ with tempfile.TemporaryDirectory() as tmp:
     def bands(ov: dict, is_share: bool) -> dict:
         c = duckdb.connect()
         overview.aggregate(c, ov, str(src))
-        return {band[0]: feats for band, feats in overview.cell_features(c, is_share)}
+        return {b[0]: list(overview.band_features(c, *b, is_share)) for b in overview.BANDS}
 
     got = bands({"class": "kind", "classes": ["a", "b"]}, False)
 
@@ -88,6 +88,19 @@ with tempfile.TemporaryDirectory() as tmp:
     c = cell(2, 0.031, 0.010)
     if not c or c["share"] != 0.6 or "top" in c:
         errors.append(f"share mode: {c}")
+
+# The edit year is computed in UTC whatever the session's time zone: midnight
+# 1 January UTC is still 31 December west of Greenwich.
+c = duckdb.connect()
+c.execute("SET TimeZone = 'America/Los_Angeles'")
+with tempfile.TemporaryDirectory() as tmp:
+    src = Path(tmp) / "tz.parquet"
+    c.execute(f"""COPY (SELECT {{'xmin': 1::FLOAT, 'ymin': 1::FLOAT, 'xmax': 1::FLOAT, 'ymax': 1::FLOAT}} AS bbox,
+                  'a' AS kind, TIMESTAMPTZ '2020-01-01 00:00:00+00' AS timestamp) TO '{src}' (FORMAT parquet)""")
+    overview.aggregate(c, {"class": "kind", "classes": ["a"]}, str(src))
+    yr = next(overview.band_features(c, *overview.BANDS[0], False))["properties"]["yr"]
+    if yr != 2020.0:
+        errors.append(f"edit year depends on the session time zone: {yr}")
 
 if overview.floor_to(0.19999, 0.001) != 0.199 or overview.floor_to(0.2, 0.001) != 0.2:
     errors.append("floor_to rounds across a break")

@@ -15,7 +15,9 @@ bands. Each cell carries:
     share      the fraction of n for which the layer's share expression holds
 
 The grid is computed once at the finest size and rolled up exactly, because
-every statistic is a sum. Values of the class expression outside the layer's
+every statistic is a sum. A tie for the most common class goes to the first
+in alphabetical order, and cells are written in a fixed order, so the same
+file always gives the same archive. Values of the class expression outside the layer's
 `classes` list are pooled as `other` before the most common value is chosen,
 so `top` takes a known set of values. `yr`, `top_share` and `share` are rounded
 down, so a cell never crosses a style break its exact value has not reached.
@@ -68,6 +70,8 @@ def floor_to(x: float, step: float) -> float:
 
 
 def aggregate(con: duckdb.DuckDBPyConnection, ov: dict, src: str) -> None:
+    # year() and dayofyear() of a TIMESTAMPTZ follow the session time zone.
+    con.execute("SET TimeZone = 'UTC'")
     if "class" in ov:
         known = ", ".join("'" + c.replace("'", "''") + "'" for c in ov["classes"])
         cls = f"CASE WHEN ({ov['class']}) IN ({known}) THEN ({ov['class']}) ELSE 'other' END"
@@ -96,32 +100,31 @@ def band_rows(con, per_deg: float):
             FROM fine GROUP BY ALL
         )
         SELECT x, y, sum(n)::BIGINT AS n, sum(yrsum) / sum(n) AS yr,
-               arg_max(cls, n) AS top, max(n)::DOUBLE / sum(n) AS top_share,
+               first(cls ORDER BY n DESC, cls) AS top, max(n)::DOUBLE / sum(n) AS top_share,
                coalesce(sum(n) FILTER (WHERE cls = 'yes'), 0)::DOUBLE / sum(n) AS share
         FROM c GROUP BY x, y
+        ORDER BY y, x
     """).fetchall()
 
 
-def cell_features(con, is_share: bool):
-    """Yield (band, features) for each band. Every attribute a style compares
-    is rounded down, and the density quantiles are taken over the rounded
-    values the tiles carry, so a cell sits in the class its tile value says."""
-    for per_deg, zmin, zmax in BANDS:
-        feats = []
-        for x, y, n, yr, top, top_share, share in band_rows(con, per_deg):
-            w, s = x / per_deg, y / per_deg
-            e, nn = (x + 1) / per_deg, (y + 1) / per_deg
-            d = float(f"{n / cell_area_km2(y, per_deg):.3g}")
-            props = {"n": int(n), "d": d, "yr": floor_to(yr, 0.1)}
-            if is_share:
-                props["share"] = floor_to(share, 0.001)
-            else:
-                props["top"] = top
-                props["top_share"] = floor_to(top_share, 0.001)
-            feats.append({"type": "Feature", "properties": props,
-                          "tippecanoe": {"minzoom": zmin, "maxzoom": zmax, "layer": "overview"},
-                          "geometry": {"type": "Polygon", "coordinates": [[[w, s], [e, s], [e, nn], [w, nn], [w, s]]]}})
-        yield (per_deg, zmin, zmax), feats
+def band_features(con, per_deg: float, zmin: int, zmax: int, is_share: bool):
+    """Yield one band's cell features, one at a time. Every attribute a style
+    compares is rounded down, and the density quantiles are taken over the
+    rounded values the tiles carry, so a cell sits in the class its tile value
+    says."""
+    for x, y, n, yr, top, top_share, share in band_rows(con, per_deg):
+        w, s = x / per_deg, y / per_deg
+        e, nn = (x + 1) / per_deg, (y + 1) / per_deg
+        d = float(f"{n / cell_area_km2(y, per_deg):.3g}")
+        props = {"n": int(n), "d": d, "yr": floor_to(yr, 0.1)}
+        if is_share:
+            props["share"] = floor_to(share, 0.001)
+        else:
+            props["top"] = top
+            props["top_share"] = floor_to(top_share, 0.001)
+        yield {"type": "Feature", "properties": props,
+               "tippecanoe": {"minzoom": zmin, "maxzoom": zmax, "layer": "overview"},
+               "geometry": {"type": "Polygon", "coordinates": [[[w, s], [e, s], [e, nn], [w, nn], [w, s]]]}}
 
 
 def main() -> int:
@@ -150,15 +153,16 @@ def main() -> int:
         summary = {"layer": a.layer, "features_gridded": int(total), "class_totals": classes, "bands": []}
         tops: dict[str, int] = {}
         with geojsonl.open("w") as fh:
-            for (per_deg, zmin, zmax), feats in cell_features(con, is_share):
+            for per_deg, zmin, zmax in BANDS:
                 band_tops: dict[str, int] = {}
-                for feat in feats:
+                dens: list[float] = []
+                for feat in band_features(con, per_deg, zmin, zmax, is_share):
                     if not is_share:
                         t = feat["properties"]["top"]
                         band_tops[t] = band_tops.get(t, 0) + 1
+                    dens.append(feat["properties"]["d"])
                     fh.write(json.dumps(feat, separators=(",", ":")) + "\n")
-                dens = sorted(f["properties"]["d"] for f in feats)
-                del feats
+                dens.sort()
                 summary["bands"].append({"cell_degrees": 1 / per_deg, "minzoom": zmin, "maxzoom": zmax,
                                          "cells": len(dens), "top_counts": band_tops or None,
                                          "density_quantiles": quantiles(dens)})
