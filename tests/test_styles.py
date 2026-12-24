@@ -30,6 +30,12 @@ for layer, cfg in CFG.items():
     dflt = [k for k, a in styles.items() if "default" in a["roles"]]
     if len(dflt) != 1:
         errors.append(f"{layer}: {len(dflt)} default styles")
+    # A layer with a class expression needs a categorical style on `top`.
+    if "class" in cfg["overview"]:
+        cats = [json.loads((CAT / layer / a["href"]).read_text()) for a in styles.values()]
+        if not any(lyr["paint"]["fill-color"][:2] == ["match", ["get", "top"]]
+                   for doc in cats for lyr in doc["layers"]):
+            errors.append(f"{layer}: no categorical style matches on top")
     for key, asset in styles.items():
         doc = json.loads((CAT / layer / asset["href"]).read_text())
         src = doc["sources"]["overview"]
@@ -44,7 +50,9 @@ for layer, cfg in CFG.items():
                 # different breaks or labels look the same on a map.
                 colours = fill[2::2] if fill[0] == "step" else fill[3:-1:2] + [fill[-1]]
                 defaults[layer] = json.dumps(colours)
-            if fill[0] == "match":
+            if fill[0] == "match" and fill[1] != ["get", "top"]:
+                errors.append(f"{layer}/{key}: match reads {fill[1]}, the overview's class is `top`")
+            elif fill[0] == "match":
                 values = fill[2:-1:2]
                 allowed = set(cfg["overview"].get("classes", [])) | {"other"}
                 for v in values:

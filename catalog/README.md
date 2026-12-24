@@ -6,7 +6,7 @@
 and hospitals, rivers, parks, administrative boundaries, place names and street addresses. Its native
 format, the 80 GB planet PBF file, needs specialist tools. [Layercake](https://layercake.openstreetmap.us/), a project of
 [OpenStreetMap US](https://openstreetmap.us/), cuts it into thematic layers and writes each as one
-GeoParquet file whose columns are OSM tags, so DuckDB, GeoPandas or QGIS can read it from a URL.
+GeoParquet file of OSM tags alongside element metadata, geometry and a few derived fields, so DuckDB, GeoPandas or QGIS can read it from a URL.
 
 This catalog describes those files where OpenStreetMap US hosts them. It copies no data. It adds STAC
 metadata with the measured size, checksum, row count and column meanings of each file, a stac-geoparquet item

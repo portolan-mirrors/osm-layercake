@@ -272,7 +272,7 @@ def collection_description(layer: str, s: dict) -> str:
         f"[OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at "
         f"data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, "
         f"re-measures its size, checksum, row count and schema after each rebuild, and adds a "
-        f"feature-density overview map. Most columns hold one OSM tag; the schema says which are lists, maps or derived. The current file holds edits up to "
+        f"feature-density overview map. The columns expose OSM tags alongside element metadata, geometry and a few derived fields; the schema says which is which. The current file holds edits up to "
         f"{day(s['edited_max'])}. Licensed under the [ODbL 1.0]({ODBL}): credit \"© OpenStreetMap "
         f"contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query."
     )
@@ -398,7 +398,7 @@ def make_collection(layer: str, s: dict, styles: dict, item: dict, data_dir: Pat
             "href": "./thumbnail.png", "type": "image/png", "roles": ["thumbnail"],
             "title": "Thumbnail of the default style",
             "description": (f"The default style, {default_title(styles)}, rendered over a light "
-                            "basemap for the inhabited world, 180°W to 180°E and 58°S to 78°N."),
+                            "basemap, framed at 3:2 on the inhabited world."),
             **file_info(thumb),
         }
     assets["metadata"] = {
@@ -638,7 +638,7 @@ def root_readme(colls: dict[str, dict], all_stats: dict[str, dict]) -> str:
 and hospitals, rivers, parks, administrative boundaries, place names and street addresses. Its native
 format, the 80 GB planet PBF file, needs specialist tools. [Layercake]({LAYERCAKE}), a project of
 [OpenStreetMap US](https://openstreetmap.us/), cuts it into thematic layers and writes each as one
-GeoParquet file whose columns are OSM tags, so DuckDB, GeoPandas or QGIS can read it from a URL.
+GeoParquet file of OSM tags alongside element metadata, geometry and a few derived fields, so DuckDB, GeoPandas or QGIS can read it from a URL.
 
 This catalog describes those files where OpenStreetMap US hosts them. It copies no data. It adds STAC
 metadata with the measured size, checksum, row count and column meanings of each file, a stac-geoparquet item

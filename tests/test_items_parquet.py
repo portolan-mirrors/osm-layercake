@@ -92,6 +92,10 @@ for coll_path in sorted(CAT.glob("*/collection.json")):
             "start_datetime": (iso(row.get("start_datetime")), doc["properties"]["start_datetime"]),
             "end_datetime": (iso(row.get("end_datetime")), doc["properties"]["end_datetime"]),
             "bbox": (bbox_list(row["bbox"]), [round(v, 6) for v in doc["bbox"]]),
+            "updated": (iso(row.get("updated")), doc["properties"]["updated"]),
+            "layercake:source_updated": (iso(row.get("layercake:source_updated")),
+                                         doc["properties"]["layercake:source_updated"]),
+            "table:row_count": (row.get("table:row_count"), doc["properties"]["table:row_count"]),
         }
         for what, (got, want) in checks.items():
             if got != want:

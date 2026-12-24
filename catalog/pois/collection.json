@@ -10,7 +10,7 @@
   ],
   "id": "pois",
   "title": "OpenStreetMap Points of interest",
-  "description": "Points of interest: businesses, tourist attractions, and other places people go, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 63,095,072 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Most columns hold one OSM tag; the schema says which are lists, maps or derived. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
+  "description": "Points of interest: businesses, tourist attractions, and other places people go, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 63,095,072 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. The columns expose OSM tags alongside element metadata, geometry and a few derived fields; the schema says which is which. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
   "license": "ODbL-1.0",
   "keywords": [
     "OpenStreetMap",
@@ -515,7 +515,7 @@
         "thumbnail"
       ],
       "title": "Thumbnail of the default style",
-      "description": "The default style, points of interest per square kilometre, rendered over a light basemap for the inhabited world, 180°W to 180°E and 58°S to 78°N.",
+      "description": "The default style, points of interest per square kilometre, rendered over a light basemap, framed at 3:2 on the inhabited world.",
       "file:size": 390976,
       "file:checksum": "12207876e48964a8e158ef6173112dcdb981bd0ab5fdb335b2c3dd93412028d53393"
     },

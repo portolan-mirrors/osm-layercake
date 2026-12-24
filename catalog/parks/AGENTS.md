@@ -45,7 +45,7 @@ WITH towns AS (
   WHERE place = 'town' AND bbox.xmin BETWEEN 4.0 AND 5.0 AND bbox.ymin BETWEEN 51.5 AND 52.2),
 parks AS (
   SELECT geometry FROM read_parquet('https://data.openstreetmap.us/layercake/parks.parquet')
-  WHERE leisure = 'park' AND bbox.xmin BETWEEN 3.9 AND 5.1 AND bbox.ymin BETWEEN 51.4 AND 52.3
+  WHERE leisure = 'park' AND bbox.xmax >= 3.9 AND bbox.xmin <= 5.1 AND bbox.ymax >= 51.4 AND bbox.ymin <= 52.3
     AND ST_GeometryType(geometry) IN ('POLYGON', 'MULTIPOLYGON'))
 SELECT t.name, t.id, round(sum(ST_Area_Spheroid(p.geometry)) / 1e4, 1) AS park_hectares
 FROM towns t JOIN parks p ON ST_DWithin(t.geometry, ST_Centroid(p.geometry), 0.02)
