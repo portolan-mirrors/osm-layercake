@@ -93,7 +93,7 @@
       ]
     }
   },
-  "updated": "2026-12-24T22:29:29Z",
+  "updated": "2026-12-24T22:53:38Z",
   "layercake:source_updated": "2026-12-13T15:45:20Z",
   "layercake:etag": "ef954a8af5c7c763149b47d36390ed81-8853",
   "table:row_count": 714900622,
@@ -258,7 +258,7 @@
       "title": "Item mirror (stac-geoparquet)",
       "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
       "file:size": 23536,
-      "file:checksum": "1220d12083ee45bc61aafbc1850393052d1225d513f6f010ff73935cb488730087d0"
+      "file:checksum": "1220bb19ffbd63d267e91cc1cec9e2b0a43311927c878cbc857bebb4123be05a3362"
     },
     "overview": {
       "href": "./overview.pmtiles",
@@ -271,8 +271,8 @@
       "pmtiles:layers": [
         "overview"
       ],
-      "file:size": 89752715,
-      "file:checksum": "12200484ac4c251ac0f53e49727bc89c9cc9dc387e648f4296bf1e44405d0770a555"
+      "file:size": 89755902,
+      "file:checksum": "1220d6e28b8ae8f73eaafa56581e46fdc73c54cf3f9e5e779042c6a03877b03932f0"
     },
     "style-density": {
       "href": "./styles/density.json",
@@ -316,8 +316,8 @@
       ],
       "title": "Thumbnail of the default style",
       "description": "The default style, buildings per square kilometre, rendered over a light basemap, framed at 3:2 on the inhabited world.",
-      "file:size": 393572,
-      "file:checksum": "12204841e3275003c9c8ba69abcd7c50b07415284af229af758b4f0ce3c61474083f"
+      "file:size": 393573,
+      "file:checksum": "1220042b490cb8717b1dff637a06bddf4b690938b9666f85a20c26607bdbf8f63ac7"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/buildings.description.json",

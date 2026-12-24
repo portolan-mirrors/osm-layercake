@@ -93,7 +93,7 @@
       ]
     }
   },
-  "updated": "2026-12-24T22:29:32Z",
+  "updated": "2026-12-24T22:53:42Z",
   "layercake:source_updated": "2026-12-13T15:26:17Z",
   "layercake:etag": "d8ac7cf2007a9b197bb8d4ffbeb69011-42",
   "table:row_count": 5096129,
@@ -203,7 +203,7 @@
       "title": "Item mirror (stac-geoparquet)",
       "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
       "file:size": 23608,
-      "file:checksum": "12206109a574bab2fc06af6ae6940562681946f2814f4a8ea56bbcc74a5cde228f47"
+      "file:checksum": "1220ea49502fd843c168ded31b6b7824800a23c81f3d0808dcca649ee72a043446b3"
     },
     "overview": {
       "href": "./overview.pmtiles",
@@ -216,8 +216,8 @@
       "pmtiles:layers": [
         "overview"
       ],
-      "file:size": 45157081,
-      "file:checksum": "122091270b0aad6aebfebfd53d573a3264ec4b89b871066f4aa111d0d043cbe868e3"
+      "file:size": 45051016,
+      "file:checksum": "1220f05bd8e92b24a4364946e8f97c5f9afa94483931ee70942476b365c539abfd21"
     },
     "style-density": {
       "href": "./styles/density.json",
@@ -261,8 +261,8 @@
       ],
       "title": "Thumbnail of the default style",
       "description": "The default style, settlements per square kilometre, rendered over a light basemap, framed at 3:2 on the inhabited world.",
-      "file:size": 382305,
-      "file:checksum": "1220d4df26af17fa497d9293b9538a071a25fd2df49ae3aa436be06aa11f1bd89d2b"
+      "file:size": 382304,
+      "file:checksum": "1220a1437627f6ac2f5e0c11072ff0055cae78dadde138e9717f97fbc8b8d2169b38"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/settlements.description.json",

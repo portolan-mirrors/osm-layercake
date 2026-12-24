@@ -93,7 +93,7 @@
       ]
     }
   },
-  "updated": "2026-12-24T22:22:04Z",
+  "updated": "2026-12-24T22:47:42Z",
   "layercake:source_updated": "2026-12-13T15:29:25Z",
   "layercake:etag": "98b191ae9dd385fa944adfdd4b3208b4-1548",
   "table:row_count": 39705448,
@@ -293,7 +293,7 @@
       "title": "Item mirror (stac-geoparquet)",
       "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
       "file:size": 23526,
-      "file:checksum": "1220ab6160caa64e500d2b97b61482a4934c1fe7c677d024193408358fd374d24e1a"
+      "file:checksum": "1220f63b6968b4f1cbd11a5ff45f769ba05df31e358218ed45d47df064ee0d15a4d2"
     },
     "overview": {
       "href": "./overview.pmtiles",
@@ -306,8 +306,8 @@
       "pmtiles:layers": [
         "overview"
       ],
-      "file:size": 100240753,
-      "file:checksum": "1220c25ae2c29922ef6f646649e30af3ca409d7722493fa9e2814e71a7c44834d09b"
+      "file:size": 100165287,
+      "file:checksum": "1220f0bbc6cee0c1c2f87b6baeba6277cfa6c7c077c2b878deba7d9f4abd23f34eef"
     },
     "style-density": {
       "href": "./styles/density.json",
@@ -351,8 +351,8 @@
       ],
       "title": "Thumbnail of the default style",
       "description": "The default style, waterways per square kilometre, rendered over a light basemap, framed at 3:2 on the inhabited world.",
-      "file:size": 373616,
-      "file:checksum": "122036afabe239bc552a4da271fc69c9dae13f7b122d6eb669089c78ee65d4f8ec47"
+      "file:size": 373617,
+      "file:checksum": "122077431c3ba4a2f6c6d6f614167e983875e2831496f1c4454494ab4b64e2cba6c2"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/waterways.description.json",

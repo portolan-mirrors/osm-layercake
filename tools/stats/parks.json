@@ -11,7 +11,7 @@
   "size": 9732,
   "checksum": "12201d2092b1a4958d8b66b75d46d5ae2c125a15fcb3d09b76a126cc11b52cae6f58"
  },
- "measured": "2026-12-24T22:29:31Z",
+ "measured": "2026-12-24T22:53:40Z",
  "row_count": 1514077,
  "row_groups": 13,
  "schema": [
@@ -170,10 +170,10 @@
     "maxzoom": 2,
     "cells": 3942,
     "top_counts": {
-     "park": 2881,
-     "protected_area": 786,
-     "nature_reserve": 167,
-     "national_park": 108
+     "protected_area": 745,
+     "park": 2880,
+     "nature_reserve": 185,
+     "national_park": 132
     },
     "density_quantiles": {
      "0.2": 8.09e-05,
@@ -189,10 +189,10 @@
     "maxzoom": 4,
     "cells": 28877,
     "top_counts": {
-     "park": 20884,
-     "protected_area": 5354,
-     "national_park": 813,
-     "nature_reserve": 1826
+     "protected_area": 4974,
+     "park": 20913,
+     "nature_reserve": 2035,
+     "national_park": 955
     },
     "density_quantiles": {
      "0.2": 0.000659,
@@ -208,10 +208,10 @@
     "maxzoom": 6,
     "cells": 141685,
     "top_counts": {
-     "park": 98150,
-     "nature_reserve": 11610,
-     "protected_area": 29402,
-     "national_park": 2523
+     "protected_area": 27303,
+     "park": 98574,
+     "nature_reserve": 12977,
+     "national_park": 2831
     },
     "density_quantiles": {
      "0.2": 0.00664,
@@ -227,10 +227,10 @@
     "maxzoom": 8,
     "cells": 390902,
     "top_counts": {
-     "national_park": 3844,
-     "park": 277002,
-     "protected_area": 76049,
-     "nature_reserve": 34007
+     "protected_area": 72710,
+     "park": 277573,
+     "nature_reserve": 36591,
+     "national_park": 4028
     },
     "density_quantiles": {
      "0.2": 0.103,
@@ -249,12 +249,12 @@
    "0.95": 1.59
   },
   "top_cells": {
-   "park": 398917,
-   "protected_area": 111591,
-   "nature_reserve": 47610,
-   "national_park": 7288
+   "protected_area": 105732,
+   "park": 399940,
+   "nature_reserve": 51788,
+   "national_park": 7946
   },
-  "pmtiles_bytes": 16801756,
-  "pmtiles_checksum": "122022870d76f4ba48b18277db3b1589ef8bf331436ef81ba742477d31125f625166"
+  "pmtiles_bytes": 16796699,
+  "pmtiles_checksum": "12203be492d0b861633ab22de6c5827fcde9b99800e9210412b7252191ee7aa9573c"
  }
 }

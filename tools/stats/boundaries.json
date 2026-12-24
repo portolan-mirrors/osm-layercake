@@ -11,7 +11,7 @@
   "size": 10934,
   "checksum": "122049ec5710bbe9b36550946139dea866aae90aeebfd038f95c2a6dc2bd045af010"
  },
- "measured": "2026-12-24T22:23:49Z",
+ "measured": "2026-12-24T22:49:13Z",
  "row_count": 824175,
  "row_groups": 7,
  "schema": [
@@ -162,15 +162,15 @@
     "maxzoom": 2,
     "cells": 4383,
     "top_counts": {
-     "admin_level 6": 767,
-     "admin_level 10": 429,
-     "place": 56,
-     "admin_level 7": 221,
-     "other": 584,
-     "admin_level 8": 1513,
-     "admin_level 9": 462,
-     "admin_level 4": 191,
-     "aboriginal_lands": 160
+     "other": 519,
+     "admin_level 9": 444,
+     "admin_level 8": 1494,
+     "admin_level 4": 227,
+     "admin_level 10": 448,
+     "admin_level 7": 226,
+     "admin_level 6": 796,
+     "place": 50,
+     "aboriginal_lands": 179
     },
     "density_quantiles": {
      "0.2": 6.5e-05,
@@ -186,15 +186,15 @@
     "maxzoom": 4,
     "cells": 33119,
     "top_counts": {
-     "admin_level 10": 2560,
-     "admin_level 8": 12525,
-     "admin_level 4": 885,
-     "admin_level 9": 3537,
-     "admin_level 7": 2537,
-     "other": 2760,
-     "place": 346,
-     "aboriginal_lands": 969,
-     "admin_level 6": 7000
+     "other": 2359,
+     "admin_level 6": 7526,
+     "admin_level 9": 3276,
+     "admin_level 8": 12259,
+     "admin_level 7": 2558,
+     "admin_level 4": 1058,
+     "admin_level 10": 2676,
+     "aboriginal_lands": 1113,
+     "place": 294
     },
     "density_quantiles": {
      "0.2": 0.000491,
@@ -210,15 +210,15 @@
     "maxzoom": 6,
     "cells": 167091,
     "top_counts": {
-     "admin_level 8": 73682,
-     "other": 8496,
-     "admin_level 7": 12908,
-     "admin_level 10": 15143,
-     "admin_level 9": 21992,
-     "admin_level 4": 2233,
-     "admin_level 6": 28589,
-     "aboriginal_lands": 2634,
-     "place": 1414
+     "other": 7123,
+     "admin_level 6": 31097,
+     "admin_level 10": 15882,
+     "admin_level 9": 20358,
+     "admin_level 8": 72258,
+     "admin_level 7": 13645,
+     "admin_level 4": 2533,
+     "aboriginal_lands": 2954,
+     "place": 1241
     },
     "density_quantiles": {
      "0.2": 0.00592,
@@ -234,15 +234,15 @@
     "maxzoom": 8,
     "cells": 481122,
     "top_counts": {
-     "admin_level 7": 26827,
-     "admin_level 10": 82988,
-     "admin_level 6": 43672,
-     "admin_level 8": 202085,
-     "admin_level 9": 97067,
-     "other": 16673,
-     "admin_level 4": 3320,
-     "place": 4354,
-     "aboriginal_lands": 4136
+     "other": 14938,
+     "admin_level 6": 45470,
+     "admin_level 8": 201006,
+     "admin_level 10": 86249,
+     "admin_level 9": 92962,
+     "admin_level 7": 28540,
+     "admin_level 4": 3473,
+     "aboriginal_lands": 4505,
+     "place": 3979
     },
     "density_quantiles": {
      "0.2": 0.096,
@@ -261,17 +261,17 @@
    "0.95": 0.444
   },
   "top_cells": {
-   "admin_level 6": 80028,
-   "admin_level 10": 101120,
-   "place": 6170,
-   "admin_level 7": 42493,
-   "other": 28513,
-   "admin_level 8": 289805,
-   "admin_level 9": 123058,
-   "admin_level 4": 6629,
-   "aboriginal_lands": 7899
+   "other": 24939,
+   "admin_level 9": 117040,
+   "admin_level 8": 287017,
+   "admin_level 4": 7291,
+   "admin_level 10": 105255,
+   "admin_level 7": 44969,
+   "admin_level 6": 84889,
+   "place": 5564,
+   "aboriginal_lands": 8751
   },
-  "pmtiles_bytes": 15402345,
-  "pmtiles_checksum": "1220cc30a49640e275f573f6f5d48d4af872c537879df3ccf01b6825c8efe4679e97"
+  "pmtiles_bytes": 15374825,
+  "pmtiles_checksum": "12209a2c95035a657b2a4b56da07001a0ec056ee02d00521f1f0204827e9fece6e95"
  }
 }

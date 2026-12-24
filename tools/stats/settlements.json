@@ -11,7 +11,7 @@
   "size": 5247,
   "checksum": "1220f71c70d37f86946017bf7f8edf45f400f24c2ee4aed16b05113834f38fd3bdec"
  },
- "measured": "2026-12-24T22:29:32Z",
+ "measured": "2026-12-24T22:53:42Z",
  "row_count": 5096129,
  "row_groups": 42,
  "schema": [
@@ -121,15 +121,15 @@
     "maxzoom": 2,
     "cells": 4432,
     "top_counts": {
-     "village": 1867,
-     "farm": 167,
-     "quarter": 38,
-     "hamlet": 1632,
+     "village": 1789,
+     "isolated_dwelling": 239,
+     "hamlet": 1710,
+     "suburb": 114,
      "neighbourhood": 201,
-     "suburb": 108,
-     "isolated_dwelling": 244,
-     "other": 20,
-     "town": 155
+     "quarter": 39,
+     "farm": 174,
+     "other": 18,
+     "town": 148
     },
     "density_quantiles": {
      "0.2": 0.000203,
@@ -145,15 +145,15 @@
     "maxzoom": 4,
     "cells": 42426,
     "top_counts": {
-     "village": 17996,
-     "hamlet": 15749,
-     "quarter": 353,
-     "suburb": 966,
-     "neighbourhood": 1537,
-     "isolated_dwelling": 2298,
-     "farm": 1674,
-     "town": 1721,
-     "other": 132
+     "village": 17010,
+     "isolated_dwelling": 2263,
+     "hamlet": 16612,
+     "suburb": 967,
+     "quarter": 354,
+     "neighbourhood": 1557,
+     "farm": 1792,
+     "other": 141,
+     "town": 1730
     },
     "density_quantiles": {
      "0.2": 0.0012,
@@ -169,15 +169,15 @@
     "maxzoom": 6,
     "cells": 352943,
     "top_counts": {
-     "village": 153659,
-     "town": 15862,
-     "hamlet": 129206,
-     "farm": 12493,
-     "quarter": 3745,
-     "neighbourhood": 11379,
-     "isolated_dwelling": 18341,
-     "suburb": 7237,
-     "other": 1021
+     "village": 142639,
+     "isolated_dwelling": 17784,
+     "hamlet": 139114,
+     "neighbourhood": 11702,
+     "suburb": 7344,
+     "quarter": 3801,
+     "farm": 13483,
+     "other": 1184,
+     "town": 15892
     },
     "density_quantiles": {
      "0.2": 0.00796,
@@ -193,15 +193,15 @@
     "maxzoom": 8,
     "cells": 1796830,
     "top_counts": {
-     "hamlet": 630971,
-     "village": 770829,
-     "neighbourhood": 74190,
-     "isolated_dwelling": 119970,
-     "town": 57475,
-     "farm": 63516,
-     "suburb": 42245,
-     "quarter": 32163,
-     "other": 5471
+     "village": 720991,
+     "isolated_dwelling": 114842,
+     "hamlet": 677139,
+     "town": 56881,
+     "neighbourhood": 78024,
+     "suburb": 40897,
+     "quarter": 32262,
+     "farm": 69764,
+     "other": 6030
     },
     "density_quantiles": {
      "0.2": 0.0913,
@@ -220,17 +220,17 @@
    "0.95": 1.04
   },
   "top_cells": {
-   "village": 944351,
-   "farm": 77850,
-   "quarter": 36299,
-   "hamlet": 777558,
-   "neighbourhood": 87307,
-   "suburb": 50556,
-   "isolated_dwelling": 140853,
-   "other": 6644,
-   "town": 75213
+   "village": 882429,
+   "isolated_dwelling": 135128,
+   "hamlet": 834575,
+   "suburb": 49322,
+   "neighbourhood": 91484,
+   "quarter": 36456,
+   "farm": 85213,
+   "other": 7373,
+   "town": 74651
   },
-  "pmtiles_bytes": 45157081,
-  "pmtiles_checksum": "122091270b0aad6aebfebfd53d573a3264ec4b89b871066f4aa111d0d043cbe868e3"
+  "pmtiles_bytes": 45051016,
+  "pmtiles_checksum": "1220f05bd8e92b24a4364946e8f97c5f9afa94483931ee70942476b365c539abfd21"
  }
 }

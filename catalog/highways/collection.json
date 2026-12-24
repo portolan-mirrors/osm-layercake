@@ -93,7 +93,7 @@
       ]
     }
   },
-  "updated": "2026-12-24T22:23:45Z",
+  "updated": "2026-12-24T22:49:09Z",
   "layercake:source_updated": "2026-12-13T15:41:53Z",
   "layercake:etag": "483d544a0ff4217d1812dc305597633b-5565",
   "table:row_count": 305671237,
@@ -313,7 +313,7 @@
       "title": "Item mirror (stac-geoparquet)",
       "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
       "file:size": 23507,
-      "file:checksum": "1220cccf8ca189419303ab836fc06b9bb189cf2fc1b4cdac2037e17c984c313fd9d4"
+      "file:checksum": "122003ff8ec6ac7f0ff57465b57670e05d466bd7a38cc1357f817cc8d6d5a1d025e9"
     },
     "overview": {
       "href": "./overview.pmtiles",
@@ -326,8 +326,8 @@
       "pmtiles:layers": [
         "overview"
       ],
-      "file:size": 160006893,
-      "file:checksum": "1220346528e4d7fdfeba70f20c68ba7c242db1c25ab2cf8d2752ee2ae8e56a568044"
+      "file:size": 159947010,
+      "file:checksum": "12202a561eba8c262117ce4a2ee9239fc7ce68c37893a37e3c2dce973b23a2da23be"
     },
     "style-density": {
       "href": "./styles/density.json",
@@ -371,8 +371,8 @@
       ],
       "title": "Thumbnail of the default style",
       "description": "The default style, highways per square kilometre, rendered over a light basemap, framed at 3:2 on the inhabited world.",
-      "file:size": 384931,
-      "file:checksum": "12203798b2462f3d4b9f65e041d278a1df4bdfcfdb0308b202c665ece3447221d699"
+      "file:size": 384927,
+      "file:checksum": "1220fe86d89304c5f007fc00fede0286a98f9460aa1078fa0f22b4f1baf1c4dbdec6"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/highways.description.json",

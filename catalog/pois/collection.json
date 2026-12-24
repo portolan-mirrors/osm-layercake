@@ -93,7 +93,7 @@
       ]
     }
   },
-  "updated": "2026-12-24T22:22:45Z",
+  "updated": "2026-12-24T22:48:18Z",
   "layercake:source_updated": "2026-12-13T15:28:56Z",
   "layercake:etag": "c3da88e566ea3ea2b06210109b2cf0eb-909",
   "table:row_count": 63095072,
@@ -458,7 +458,7 @@
       "title": "Item mirror (stac-geoparquet)",
       "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
       "file:size": 23430,
-      "file:checksum": "1220611d6a23e993ecf5c3578b18927af101cdedca1edf7e70e93a3b26bfc62349a1"
+      "file:checksum": "1220ac06ca5200c9ca9e2437ecdc3030f7e0c3d177e525da328e17757feda9c89f0f"
     },
     "overview": {
       "href": "./overview.pmtiles",
@@ -471,8 +471,8 @@
       "pmtiles:layers": [
         "overview"
       ],
-      "file:size": 63302942,
-      "file:checksum": "122083a6a85f05b4a8e869b5b40f77bd26b9c5cc5b8589c2ddf797ad8493588c6873"
+      "file:size": 63135959,
+      "file:checksum": "12203c45ad8ed238d18b5cb170fab669bd45a62be7abbef9c47b5f6311d895878152"
     },
     "style-density": {
       "href": "./styles/density.json",
@@ -516,8 +516,8 @@
       ],
       "title": "Thumbnail of the default style",
       "description": "The default style, points of interest per square kilometre, rendered over a light basemap, framed at 3:2 on the inhabited world.",
-      "file:size": 390976,
-      "file:checksum": "12207876e48964a8e158ef6173112dcdb981bd0ab5fdb335b2c3dd93412028d53393"
+      "file:size": 390974,
+      "file:checksum": "1220125e4cac1f1d1745725d4902c6540c24c49845a688623c0cba48ac5f7e55d444"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/pois.description.json",

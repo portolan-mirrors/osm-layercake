@@ -22,7 +22,7 @@ Geometry types in the file: Point, Polygon, MultiPolygon.
 | Newest edit in the file | 2026-12-03T12:53:31Z |
 | Oldest last-edit in the file | 2008-12-06T16:59:35Z |
 | File written by Layercake (Last-Modified) | 2026-12-13T15:29:58Z |
-| Measured by this catalog | 2026-12-24T22:23:54Z |
+| Measured by this catalog | 2026-12-24T22:49:18Z |
 | sha256 multihash | `1220df2b266abc1981e22fdae957e41b7dc369582cb1d092938afbbd4430cc020754` |
 
 The file is a **moving snapshot**. OpenStreetMap US rebuilds Layercake from a newer planet file and

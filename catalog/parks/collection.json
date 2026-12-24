@@ -93,7 +93,7 @@
       ]
     }
   },
-  "updated": "2026-12-24T22:29:31Z",
+  "updated": "2026-12-24T22:53:40Z",
   "layercake:source_updated": "2026-12-13T15:24:22Z",
   "layercake:etag": "4ed78acfb5ecf04ea5184747b63ae3f3-137",
   "table:row_count": 1514077,
@@ -268,7 +268,7 @@
       "title": "Item mirror (stac-geoparquet)",
       "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
       "file:size": 23360,
-      "file:checksum": "1220e22286e6214a9fec22b79722cb98966b7cfef979a7e0b32e285a8e5abaa3b70f"
+      "file:checksum": "1220e8b01e81275fa679645e1b3767fc0b1e0e8fc9608185dc7808f56fe83235eb2c"
     },
     "overview": {
       "href": "./overview.pmtiles",
@@ -281,8 +281,8 @@
       "pmtiles:layers": [
         "overview"
       ],
-      "file:size": 16801756,
-      "file:checksum": "122022870d76f4ba48b18277db3b1589ef8bf331436ef81ba742477d31125f625166"
+      "file:size": 16796699,
+      "file:checksum": "12203be492d0b861633ab22de6c5827fcde9b99800e9210412b7252191ee7aa9573c"
     },
     "style-density": {
       "href": "./styles/density.json",
@@ -327,7 +327,7 @@
       "title": "Thumbnail of the default style",
       "description": "The default style, parks per square kilometre, rendered over a light basemap, framed at 3:2 on the inhabited world.",
       "file:size": 376123,
-      "file:checksum": "1220ab8ac07040c81a7a928aec2111986ed976ffacc203520964c073ff503d7ea7e4"
+      "file:checksum": "1220acd85cdc2827e710cb47062e767c2ac4b2eea1bbaef1252cff5779a403ea7c04"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/parks.description.json",

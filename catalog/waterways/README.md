@@ -22,7 +22,7 @@ Geometry types in the file: LineString.
 | Newest edit in the file | 2026-12-03T12:57:46Z |
 | Oldest last-edit in the file | 2006-09-10T11:21:45Z |
 | File written by Layercake (Last-Modified) | 2026-12-13T15:29:25Z |
-| Measured by this catalog | 2026-12-24T22:22:04Z |
+| Measured by this catalog | 2026-12-24T22:47:42Z |
 | sha256 multihash | `1220c6f832eaac382f825cd33240c8b1ac9cc9aa0db6904bf8be6aaaae0c6e2a4d65` |
 
 The file is a **moving snapshot**. OpenStreetMap US rebuilds Layercake from a newer planet file and

@@ -93,7 +93,7 @@
       ]
     }
   },
-  "updated": "2026-12-24T22:23:54Z",
+  "updated": "2026-12-24T22:49:18Z",
   "layercake:source_updated": "2026-12-13T15:29:58Z",
   "layercake:etag": "844f82a3df05ae4c749758007437209b-503",
   "table:row_count": 5200610,
@@ -213,7 +213,7 @@
       "title": "Item mirror (stac-geoparquet)",
       "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
       "file:size": 23491,
-      "file:checksum": "12200f81eda61022bdfddb3d06857d69423de13bd920e6daa493066f0537dcf370ee"
+      "file:checksum": "122048087b84e6dd1f5b1ff2d1f9f2068b2f6bfa4c095cdf043d84457534f8c22a5f"
     },
     "overview": {
       "href": "./overview.pmtiles",
@@ -226,8 +226,8 @@
       "pmtiles:layers": [
         "overview"
       ],
-      "file:size": 29217641,
-      "file:checksum": "122086a1cf22887bf20134fdd51c58291299c6fbb02a264553d2b3430fa24d6e107c"
+      "file:size": 29188408,
+      "file:checksum": "122009248f0b925129199d62d0df3d3844d46c045477735eb6b19963e9733cfc8dcf"
     },
     "style-density": {
       "href": "./styles/density.json",
@@ -272,7 +272,7 @@
       "title": "Thumbnail of the default style",
       "description": "The default style, wetlands per square kilometre, rendered over a light basemap, framed at 3:2 on the inhabited world.",
       "file:size": 373305,
-      "file:checksum": "1220db2553fef588026a67ac8e5d4b69b0dd7593c7718947ac40680c1b5c4d220f66"
+      "file:checksum": "122060c1d87ed1f8bf1703c69789874b9215e7112ccae481359a74408e22b021f5cd"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/wetlands.description.json",

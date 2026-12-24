@@ -11,7 +11,7 @@
   "size": 8113,
   "checksum": "1220db701bda879cd49df6df6f7e42c1018bf3e13a01f7549e23fdb09606357f5f93"
  },
- "measured": "2026-12-24T22:22:04Z",
+ "measured": "2026-12-24T22:47:42Z",
  "row_count": 39705448,
  "row_groups": 324,
  "schema": [
@@ -190,11 +190,11 @@
     "maxzoom": 2,
     "cells": 5006,
     "top_counts": {
-     "stream": 3353,
-     "drain": 138,
-     "river": 1136,
-     "ditch": 163,
-     "canal": 215,
+     "stream": 3342,
+     "river": 1141,
+     "ditch": 164,
+     "canal": 218,
+     "drain": 140,
      "other": 1
     },
     "density_quantiles": {
@@ -211,12 +211,12 @@
     "maxzoom": 4,
     "cells": 58288,
     "top_counts": {
-     "stream": 34689,
-     "river": 17753,
-     "ditch": 1963,
-     "canal": 2287,
-     "drain": 1467,
-     "other": 129
+     "stream": 34098,
+     "other": 152,
+     "river": 18239,
+     "ditch": 1980,
+     "canal": 2339,
+     "drain": 1480
     },
     "density_quantiles": {
      "0.2": 0.00401,
@@ -232,12 +232,12 @@
     "maxzoom": 6,
     "cells": 565500,
     "top_counts": {
-     "stream": 354444,
-     "ditch": 21728,
-     "drain": 14772,
-     "river": 151254,
-     "canal": 21446,
-     "other": 1856
+     "stream": 344210,
+     "other": 2106,
+     "river": 158884,
+     "ditch": 22338,
+     "drain": 15069,
+     "canal": 22893
     },
     "density_quantiles": {
      "0.2": 0.0134,
@@ -253,12 +253,12 @@
     "maxzoom": 8,
     "cells": 3890185,
     "top_counts": {
-     "stream": 2871408,
-     "other": 14702,
-     "drain": 109862,
-     "river": 592988,
-     "ditch": 182191,
-     "canal": 119034
+     "stream": 2826097,
+     "other": 16655,
+     "river": 619780,
+     "ditch": 188915,
+     "canal": 126657,
+     "drain": 112081
     },
     "density_quantiles": {
      "0.2": 0.131,
@@ -277,14 +277,14 @@
    "0.95": 5.42
   },
   "top_cells": {
-   "stream": 3263894,
-   "drain": 126239,
-   "river": 763131,
-   "ditch": 206045,
-   "canal": 142982,
-   "other": 16688
+   "stream": 3207747,
+   "river": 798044,
+   "ditch": 213397,
+   "canal": 152107,
+   "drain": 128770,
+   "other": 18914
   },
-  "pmtiles_bytes": 100240753,
-  "pmtiles_checksum": "1220c25ae2c29922ef6f646649e30af3ca409d7722493fa9e2814e71a7c44834d09b"
+  "pmtiles_bytes": 100165287,
+  "pmtiles_checksum": "1220f0bbc6cee0c1c2f87b6baeba6277cfa6c7c077c2b878deba7d9f4abd23f34eef"
  }
 }

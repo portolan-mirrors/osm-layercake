@@ -93,7 +93,7 @@
       ]
     }
   },
-  "updated": "2026-12-24T22:23:49Z",
+  "updated": "2026-12-24T22:49:13Z",
   "layercake:source_updated": "2026-12-13T15:23:35Z",
   "layercake:etag": "fbc666224f3dbf8d634d5a2e12c8b788-395",
   "table:row_count": 824175,
@@ -253,7 +253,7 @@
       "title": "Item mirror (stac-geoparquet)",
       "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
       "file:size": 23573,
-      "file:checksum": "12204c29318049e673a3fe8ee9597def1bed671fcb70a181d5f9808940560711c1fb"
+      "file:checksum": "122027cde7df0dada3efa4ee7f0cc1f944537a625ccc667be64630774ba34c6568c2"
     },
     "overview": {
       "href": "./overview.pmtiles",
@@ -266,8 +266,8 @@
       "pmtiles:layers": [
         "overview"
       ],
-      "file:size": 15402345,
-      "file:checksum": "1220cc30a49640e275f573f6f5d48d4af872c537879df3ccf01b6825c8efe4679e97"
+      "file:size": 15374825,
+      "file:checksum": "12209a2c95035a657b2a4b56da07001a0ec056ee02d00521f1f0204827e9fece6e95"
     },
     "style-density": {
       "href": "./styles/density.json",
@@ -311,8 +311,8 @@
       ],
       "title": "Thumbnail of the default style",
       "description": "The default style, most common boundary kind, rendered over a light basemap, framed at 3:2 on the inhabited world.",
-      "file:size": 387824,
-      "file:checksum": "1220b10cb99b55086b497ea4b94f49baf69c81ae00e7cd6f295daa89978c27675984"
+      "file:size": 387919,
+      "file:checksum": "1220645f76c9e2ebc5aefc9b7a5f862342611003816eef315be1236f9b9364dc296e"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/boundaries.description.json",
