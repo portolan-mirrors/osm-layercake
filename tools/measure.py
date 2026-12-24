@@ -162,6 +162,28 @@ def measure(layer: str) -> dict:
     }
 
 
+def overview_problem(ov, layer: str) -> str | None:
+    """Why ov is not a usable tools/overview.py summary for layer, or None."""
+    if not isinstance(ov, dict):
+        return "is not a tools/overview.py summary"
+    if ov.get("layer") != layer:
+        return f"is the summary for {ov.get('layer')!r}, not {layer!r}"
+    checks = {
+        "pmtiles_checksum": lambda v: isinstance(v, str) and v.startswith("1220") and len(v) == 68,
+        "pmtiles_bytes": lambda v: isinstance(v, int) and v > 0,
+        "features_gridded": lambda v: isinstance(v, int) and v >= 0,
+        "class_totals": lambda v: isinstance(v, dict),
+        "density_quantiles": lambda v: isinstance(v, dict) and len(v) == 5,
+        "bands": lambda v: isinstance(v, list) and len(v) > 0 and all(
+            isinstance(b, dict) and isinstance(b.get("density_quantiles"), dict) and "cell_degrees" in b
+            for b in v),
+    }
+    for key, ok in checks.items():
+        if not ok(ov.get(key)):
+            return f"has no usable {key!r}"
+    return None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("layer")
@@ -177,8 +199,8 @@ def main() -> int:
         except (OSError, ValueError) as exc:
             print(f"{a.layer}: cannot read --overview {a.overview}: {exc}", file=sys.stderr)
             return 1
-        if not isinstance(supplied, dict) or "pmtiles_checksum" not in supplied:
-            print(f"{a.layer}: --overview {a.overview} is not a tools/overview.py summary", file=sys.stderr)
+        if problem := overview_problem(supplied, a.layer):
+            print(f"{a.layer}: --overview {a.overview} {problem}", file=sys.stderr)
             return 1
     else:
         # Checked before the full-file hash, which reads the whole file.

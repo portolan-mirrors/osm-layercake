@@ -164,10 +164,22 @@ with tempfile.TemporaryDirectory() as tmp:
     bad.write_text("null")
     if main_with(ETAG, ["--overview", str(bad)]) == 0 or hashed:
         errors.append("main() accepted an --overview file that is not a summary")
+    q = {"0.2": 1, "0.4": 2, "0.6": 3, "0.8": 4, "0.95": 5}
+    full = {"layer": "parks", "pmtiles_checksum": "1220" + "0" * 64, "pmtiles_bytes": 10,
+            "features_gridded": 5, "class_totals": {"park": 5}, "density_quantiles": q,
+            "bands": [{"cell_degrees": 2.0, "density_quantiles": q}]}
+    for broken in ({"pmtiles_checksum": "new"}, {**full, "layer": "highways"}, {**full, "bands": []}):
+        p = Path(tmp) / "partial.json"
+        p.write_text(json.dumps(broken))
+        before = (Path(tmp) / "parks.json").read_text()
+        hashed.clear()
+        if main_with(ETAG, ["--overview", str(p)]) == 0 or hashed or \
+                (Path(tmp) / "parks.json").read_text() != before:
+            errors.append(f"main() accepted an unusable --overview: {sorted(broken)} layer={broken.get('layer')}")
     ov = Path(tmp) / "ov.json"
-    ov.write_text(json.dumps({"pmtiles_checksum": "new"}))
+    ov.write_text(json.dumps(full))
     if main_with("new-1", ["--overview", str(ov)]) != 0 or \
-            json.loads((Path(tmp) / "parks.json").read_text())["overview"] != {"pmtiles_checksum": "new"}:
+            json.loads((Path(tmp) / "parks.json").read_text())["overview"] != full:
         errors.append("main() did not take the overview passed with --overview")
 
 for e in errors:
