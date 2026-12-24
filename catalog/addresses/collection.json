@@ -1,0 +1,511 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/contacts/v1.0.0/schema.json"
+  ],
+  "id": "addresses",
+  "title": "OpenStreetMap Addresses",
+  "description": "Address information for buildings, businesses, and other facilities, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 187,177,911 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Columns map one to one to OSM tags. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
+  "license": "ODbL-1.0",
+  "keywords": [
+    "OpenStreetMap",
+    "OSM",
+    "Layercake",
+    "addresses",
+    "GeoParquet",
+    "global",
+    "ODbL",
+    "license:share-alike"
+  ],
+  "providers": [
+    {
+      "name": "OpenStreetMap contributors",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.openstreetmap.org/copyright",
+      "description": "The volunteers who map OpenStreetMap. The OpenStreetMap Foundation publishes the database under the Open Database License 1.0."
+    },
+    {
+      "name": "OpenStreetMap US",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://layercake.openstreetmap.us/",
+      "description": "Builds Layercake: extracts the thematic layers from the OSM planet file with DuckDB and duckdb-osmium, writes them as GeoParquet and serves them at data.openstreetmap.us."
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/osm-layercake",
+      "email": "nissim@radiant.earth",
+      "description": "Maintains this catalog: the STAC metadata, the measured sizes and checksums, the density overview tiles and styles, and the documentation. It hosts none of the Layercake files."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Portolan Mirrors",
+      "organization": "Portolan Mirrors",
+      "emails": [
+        {
+          "value": "nissim@radiant.earth"
+        }
+      ],
+      "links": [
+        {
+          "rel": "about",
+          "href": "https://source.coop/portolan-mirrors/osm-layercake",
+          "type": "text/html"
+        }
+      ],
+      "roles": [
+        "host",
+        "maintainer"
+      ]
+    }
+  ],
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0. Layercake by OpenStreetMap US.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.4881390457204,
+          -77.8497003,
+          179.76139249379892,
+          78.9425388
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2008-05-05T15:21:18Z",
+          "2026-12-03T12:59:17Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-24T21:53:09Z",
+  "layercake:source_updated": "2026-12-13T15:26:03Z",
+  "layercake:etag": "71d3a40b0105e8cba578d9c7976a3144-1023",
+  "table:row_count": 187177911,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "type",
+      "type": "VARCHAR",
+      "description": "OSM element type the feature was built from: `node`, `way` or `relation`."
+    },
+    {
+      "name": "id",
+      "type": "BIGINT",
+      "description": "OSM element id. Unique only together with `type`: way 5 and node 5 are different elements. The element is at `https://www.openstreetmap.org/<type>/<id>`."
+    },
+    {
+      "name": "addr:housenumber",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:housenumber`](https://wiki.openstreetmap.org/wiki/Key:addr:housenumber), copied verbatim."
+    },
+    {
+      "name": "addr:housename",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:housename`](https://wiki.openstreetmap.org/wiki/Key:addr:housename), copied verbatim."
+    },
+    {
+      "name": "addr:conscriptionnumber",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:conscriptionnumber`](https://wiki.openstreetmap.org/wiki/Key:addr:conscriptionnumber), copied verbatim."
+    },
+    {
+      "name": "addr:streetnumber",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:streetnumber`](https://wiki.openstreetmap.org/wiki/Key:addr:streetnumber), copied verbatim."
+    },
+    {
+      "name": "addr:provisionalnumber",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:provisionalnumber`](https://wiki.openstreetmap.org/wiki/Key:addr:provisionalnumber), copied verbatim."
+    },
+    {
+      "name": "addr:flats",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:flats`](https://wiki.openstreetmap.org/wiki/Key:addr:flats), copied verbatim."
+    },
+    {
+      "name": "addr:unit",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:unit`](https://wiki.openstreetmap.org/wiki/Key:addr:unit), copied verbatim."
+    },
+    {
+      "name": "addr:floor",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:floor`](https://wiki.openstreetmap.org/wiki/Key:addr:floor), copied verbatim."
+    },
+    {
+      "name": "addr:door",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:door`](https://wiki.openstreetmap.org/wiki/Key:addr:door), copied verbatim."
+    },
+    {
+      "name": "addr:street",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:street`](https://wiki.openstreetmap.org/wiki/Key:addr:street), copied verbatim."
+    },
+    {
+      "name": "addr:place",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:place`](https://wiki.openstreetmap.org/wiki/Key:addr:place), copied verbatim."
+    },
+    {
+      "name": "addr:city",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:city`](https://wiki.openstreetmap.org/wiki/Key:addr:city), copied verbatim."
+    },
+    {
+      "name": "addr:postcode",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:postcode`](https://wiki.openstreetmap.org/wiki/Key:addr:postcode), copied verbatim."
+    },
+    {
+      "name": "addr:hamlet",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:hamlet`](https://wiki.openstreetmap.org/wiki/Key:addr:hamlet), copied verbatim."
+    },
+    {
+      "name": "addr:district",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:district`](https://wiki.openstreetmap.org/wiki/Key:addr:district), copied verbatim."
+    },
+    {
+      "name": "addr:suburb",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:suburb`](https://wiki.openstreetmap.org/wiki/Key:addr:suburb), copied verbatim."
+    },
+    {
+      "name": "addr:neighbourhood",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:neighbourhood`](https://wiki.openstreetmap.org/wiki/Key:addr:neighbourhood), copied verbatim."
+    },
+    {
+      "name": "addr:quarter",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:quarter`](https://wiki.openstreetmap.org/wiki/Key:addr:quarter), copied verbatim."
+    },
+    {
+      "name": "addr:block_number",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:block_number`](https://wiki.openstreetmap.org/wiki/Key:addr:block_number), copied verbatim."
+    },
+    {
+      "name": "addr:block",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:block`](https://wiki.openstreetmap.org/wiki/Key:addr:block), copied verbatim."
+    },
+    {
+      "name": "addr:village",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:village`](https://wiki.openstreetmap.org/wiki/Key:addr:village), copied verbatim."
+    },
+    {
+      "name": "addr:town",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:town`](https://wiki.openstreetmap.org/wiki/Key:addr:town), copied verbatim."
+    },
+    {
+      "name": "addr:subdistrict",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:subdistrict`](https://wiki.openstreetmap.org/wiki/Key:addr:subdistrict), copied verbatim."
+    },
+    {
+      "name": "addr:county",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:county`](https://wiki.openstreetmap.org/wiki/Key:addr:county), copied verbatim."
+    },
+    {
+      "name": "addr:province",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:province`](https://wiki.openstreetmap.org/wiki/Key:addr:province), copied verbatim."
+    },
+    {
+      "name": "addr:state",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:state`](https://wiki.openstreetmap.org/wiki/Key:addr:state), copied verbatim."
+    },
+    {
+      "name": "addr:country",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:country`](https://wiki.openstreetmap.org/wiki/Key:addr:country), copied verbatim."
+    },
+    {
+      "name": "addr:full",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`addr:full`](https://wiki.openstreetmap.org/wiki/Key:addr:full), copied verbatim."
+    },
+    {
+      "name": "version",
+      "type": "UINTEGER",
+      "description": "Version number of the OSM element in this snapshot; it goes up by one with each edit."
+    },
+    {
+      "name": "timestamp",
+      "type": "TIMESTAMP WITH TIME ZONE",
+      "description": "UTC time of the last edit to the OSM element in this snapshot."
+    },
+    {
+      "name": "bbox",
+      "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)",
+      "description": "Bounding box of `geometry` as float32 xmin, ymin, xmax, ymax. Layercake writes it so a reader can skip row groups with a bbox filter before it decodes any geometry."
+    },
+    {
+      "name": "geometry",
+      "type": "GEOMETRY('OGC:CRS84')",
+      "description": "Point in OGC:CRS84, WKB. For an address on a building or other area, Layercake keeps `ST_PointOnSurface` of the area, not its outline. Can be NULL when geometry construction failed."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.openstreetmap.us/layercake/addresses.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Layercake addresses.parquet (GeoParquet 1.0, at data.openstreetmap.us)",
+      "description": "The whole layer, linked in place at OpenStreetMap US. Layercake replaces the file when it rebuilds; `file:size` and `file:checksum` are the values measured on the date in `updated`.",
+      "file:size": 5359058294,
+      "file:checksum": "12204be885d93be047ca73b716603cee509b42404ebcb91e24e3214c84a923772dfb",
+      "table:row_count": 187177911,
+      "table:primary_geometry": "geometry"
+    },
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "title": "Item mirror (stac-geoparquet)",
+      "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
+      "file:size": 23535,
+      "file:checksum": "12202af2e40378bdcde5d3208ff2635b301b5539064396375bbbc30251a9287bffcb"
+    },
+    "overview": {
+      "href": "./overview.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Feature-density overview (PMTiles, derived)",
+      "description": "Square grid cells with feature counts, built by this catalog from the GeoParquet: 2.0° / 0.5° / 0.125° / 0.03125° cells for zooms 0–2, 3–4, 5–6, 7–8. Layer `overview`, attributes `n`, `d`, `yr` and `top`/`top_share` or `share`. Not the features themselves.",
+      "pmtiles:layers": [
+        "overview"
+      ],
+      "file:size": 32445178,
+      "file:checksum": "12207a1d69140cecb0c39efc7636ef5372273f7b57f5390ccf5322df588a147c85ec"
+    },
+    "style-density": {
+      "href": "./styles/density.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "title": "Addresses per square kilometre",
+      "description": "Features per km² in each grid cell, in 6 classes cut near the 20th, 40th, 60th, 80th and 95th percentiles of the coarsest (2°) grid, so cells read darker as you zoom in to the finer grids. A feature counts in the cell that holds the centre of its bounding box. Density reflects mapping effort as much as the world: see the known limitations.",
+      "file:size": 946,
+      "file:checksum": "1220464a4e286ac446192e133cdd50090e69d7d74eed1ed8092f5d474b0306ef5050"
+    },
+    "style-edit-recency": {
+      "href": "./styles/edit-recency.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Mean year of last edit",
+      "description": "The mean `timestamp` of the cell's features, as a year: red where the features were last touched before 2012, blue where they were edited since 2024. Old does not mean wrong, but it marks where nobody has checked the map in a long time.",
+      "file:size": 920,
+      "file:checksum": "1220490a0a352cbf1b88914b1012b52b33b1ac4c9b1465bce1d1a15bb038bc2a773e"
+    },
+    "style-share": {
+      "href": "./styles/share.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Share of addresses with a postcode",
+      "description": "The fraction of the cell's addresses that carry `addr:postcode`. A completeness reading: where mappers import addresses from an official register the postcode usually comes with them, and where they map by hand it often does not.",
+      "file:size": 888,
+      "file:checksum": "1220aade86014fe9fc539e7bb23d3e9f3a1411a88f835862fde958dc638c270b7674"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Thumbnail of the default style",
+      "description": "The density style rendered over a light basemap at full extent.",
+      "file:size": 382378,
+      "file:checksum": "1220a314e6575c0d7b3f45cb0de72a320a7bc9eb1440f0b9228d7154969d37d1cde0"
+    },
+    "metadata": {
+      "href": "https://data.openstreetmap.us/layercake/addresses.description.json",
+      "type": "application/json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Layercake addresses.description.json",
+      "description": "The Parquet schema, GeoParquet metadata and row count Layercake writes beside the file.",
+      "file:size": 6680,
+      "file:checksum": "1220709aad094fd5ef0df24706c25949fc5ade294c3a6029e2a36fef85c3f513e214"
+    },
+    "source-sql": {
+      "href": "https://raw.githubusercontent.com/osmus/layercake/613790e2de2cfd071511cd91655f5b103681c9a6/sql/addresses.sql",
+      "type": "text/plain",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Layercake sql/addresses.sql at 613790e",
+      "description": "The DuckDB query that selects the features and builds each column, at the upstream commit this catalog last read. The column descriptions here are read from it.",
+      "file:size": 2519,
+      "file:checksum": "12206abb4eb90ab8cf89b275c198b1ec40b553a0162fa248285a0a0ac4fe63941233"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Layercake"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Layercake"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osm-layercake/addresses/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Addresses"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://layercake.openstreetmap.us/layers/addresses/",
+      "type": "text/html",
+      "title": "Layercake Addresses layer page (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "type": "text/html",
+      "title": "Open Data Commons Open Database License (ODbL) 1.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./overview.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Feature-density overview",
+      "pmtiles:layers": [
+        "overview"
+      ]
+    },
+    {
+      "rel": "related",
+      "href": "../boundaries/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Boundaries"
+    },
+    {
+      "rel": "related",
+      "href": "../buildings/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Buildings"
+    },
+    {
+      "rel": "related",
+      "href": "../highways/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Highways"
+    },
+    {
+      "rel": "related",
+      "href": "../parks/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Parks"
+    },
+    {
+      "rel": "related",
+      "href": "../pois/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Points of interest"
+    },
+    {
+      "rel": "related",
+      "href": "../settlements/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Settlements"
+    },
+    {
+      "rel": "related",
+      "href": "../waterways/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Waterways"
+    },
+    {
+      "rel": "related",
+      "href": "../wetlands/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Wetlands"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osm-layercake/addresses/collection.json",
+      "type": "text/html",
+      "title": "OpenStreetMap Addresses in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osm-layercake",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osm-layercake/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osm-layercake",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "item",
+      "href": "./addresses-current/addresses-current.json",
+      "type": "application/geo+json",
+      "title": "Addresses: the current Layercake file"
+    }
+  ]
+}

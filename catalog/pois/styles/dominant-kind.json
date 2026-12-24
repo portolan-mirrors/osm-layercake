@@ -1,0 +1,48 @@
+{
+  "version": 8,
+  "name": "Most common POI key",
+  "metadata": {
+    "portolan:note": "One colour per value of `top`."
+  },
+  "sources": {
+    "overview": {
+      "type": "vector",
+      "url": "pmtiles://../overview.pmtiles",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0. Layercake by OpenStreetMap US."
+    }
+  },
+  "layers": [
+    {
+      "id": "pois-cells",
+      "type": "fill",
+      "source": "overview",
+      "source-layer": "overview",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "top"
+          ],
+          "amenity",
+          "#4e79a7",
+          "leisure",
+          "#f28e2b",
+          "shop",
+          "#e15759",
+          "tourism",
+          "#76b7b2",
+          "historic",
+          "#59a14f",
+          "office",
+          "#edc948",
+          "other",
+          "#b07aa1",
+          "#cccccc"
+        ],
+        "fill-opacity": 0.82,
+        "fill-outline-color": "rgba(0,0,0,0.08)"
+      }
+    }
+  ]
+}

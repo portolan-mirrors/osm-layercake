@@ -1,0 +1,118 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "pois-current",
+  "collection": "pois",
+  "bbox": [
+    -180.0,
+    -89.9990959,
+    180.0,
+    90.0
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -180.0,
+          -89.9990959
+        ],
+        [
+          180.0,
+          -89.9990959
+        ],
+        [
+          180.0,
+          90.0
+        ],
+        [
+          -180.0,
+          90.0
+        ],
+        [
+          -180.0,
+          -89.9990959
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "title": "Points of interest: the current Layercake file",
+    "description": "The file at its fixed URL as measured on the date in `updated`. Layercake overwrites it in place, so this item describes a moving snapshot.",
+    "datetime": null,
+    "start_datetime": "2006-06-03T23:38:56Z",
+    "end_datetime": "2026-12-03T12:59:17Z",
+    "created": "2026-12-13T15:28:56Z",
+    "updated": "2026-12-24T21:53:05Z",
+    "layercake:source_updated": "2026-12-13T15:28:56Z",
+    "layercake:etag": "c3da88e566ea3ea2b06210109b2cf0eb-909",
+    "table:row_count": 63095072
+  },
+  "assets": {
+    "data": {
+      "href": "https://data.openstreetmap.us/layercake/pois.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Layercake pois.parquet (GeoParquet, at data.openstreetmap.us)",
+      "description": "The current file, linked in place. Its bytes change when Layercake rebuilds.",
+      "file:size": 4764650109,
+      "file:checksum": "1220ba1c1679dd8e1dc8d8ffe2ee23310582600ffa65375e0c6cb2453c8a2ee96bdd",
+      "table:row_count": 63095072,
+      "table:primary_geometry": "geometry"
+    },
+    "metadata": {
+      "href": "https://data.openstreetmap.us/layercake/pois.description.json",
+      "type": "application/json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Layercake pois.description.json",
+      "description": "The Parquet schema, GeoParquet metadata and row count Layercake writes beside the file.",
+      "file:size": 20816,
+      "file:checksum": "12201bec297872efd265c0c998b7fa365e822ce2c94edadf066e25c8dd23bea1a4a7"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Layercake"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Points of interest"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Points of interest"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osm-layercake/pois/pois-current/pois-current.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "via",
+      "href": "https://layercake.openstreetmap.us/layers/pois/",
+      "type": "text/html",
+      "title": "Layercake pois layer page"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "type": "text/html",
+      "title": "Open Data Commons Open Database License (ODbL) 1.0"
+    }
+  ]
+}

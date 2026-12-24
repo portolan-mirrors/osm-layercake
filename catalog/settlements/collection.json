@@ -1,0 +1,421 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/contacts/v1.0.0/schema.json"
+  ],
+  "id": "settlements",
+  "title": "OpenStreetMap Settlements",
+  "description": "Populated places: cities, towns, neighborhoods, villages, etc, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 5,096,129 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Columns map one to one to OSM tags. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
+  "license": "ODbL-1.0",
+  "keywords": [
+    "OpenStreetMap",
+    "OSM",
+    "Layercake",
+    "settlements",
+    "GeoParquet",
+    "global",
+    "ODbL",
+    "license:share-alike"
+  ],
+  "providers": [
+    {
+      "name": "OpenStreetMap contributors",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.openstreetmap.org/copyright",
+      "description": "The volunteers who map OpenStreetMap. The OpenStreetMap Foundation publishes the database under the Open Database License 1.0."
+    },
+    {
+      "name": "OpenStreetMap US",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://layercake.openstreetmap.us/",
+      "description": "Builds Layercake: extracts the thematic layers from the OSM planet file with DuckDB and duckdb-osmium, writes them as GeoParquet and serves them at data.openstreetmap.us."
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/osm-layercake",
+      "email": "nissim@radiant.earth",
+      "description": "Maintains this catalog: the STAC metadata, the measured sizes and checksums, the density overview tiles and styles, and the documentation. It hosts none of the Layercake files."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Portolan Mirrors",
+      "organization": "Portolan Mirrors",
+      "emails": [
+        {
+          "value": "nissim@radiant.earth"
+        }
+      ],
+      "links": [
+        {
+          "rel": "about",
+          "href": "https://source.coop/portolan-mirrors/osm-layercake",
+          "type": "text/html"
+        }
+      ],
+      "roles": [
+        "host",
+        "maintainer"
+      ]
+    }
+  ],
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0. Layercake by OpenStreetMap US.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.9411131,
+          -89.998,
+          179.990617,
+          82.4989872
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2006-06-16T20:33:29Z",
+          "2026-12-03T12:58:20Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-24T21:52:58Z",
+  "layercake:source_updated": "2026-12-13T15:26:17Z",
+  "layercake:etag": "d8ac7cf2007a9b197bb8d4ffbeb69011-42",
+  "table:row_count": 5096129,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "type",
+      "type": "VARCHAR",
+      "description": "OSM element type the feature was built from: `node`, `way` or `relation`."
+    },
+    {
+      "name": "id",
+      "type": "BIGINT",
+      "description": "OSM element id. Unique only together with `type`: way 5 and node 5 are different elements. The element is at `https://www.openstreetmap.org/<type>/<id>`."
+    },
+    {
+      "name": "place",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`place`](https://wiki.openstreetmap.org/wiki/Key:place), copied verbatim."
+    },
+    {
+      "name": "name",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`name`](https://wiki.openstreetmap.org/wiki/Key:name), copied verbatim."
+    },
+    {
+      "name": "names",
+      "type": "MAP(VARCHAR, VARCHAR)",
+      "description": "Every `name:*` tag as a map from the key suffix to the raw value: `name:x` becomes key `x`. See [`name`](https://wiki.openstreetmap.org/wiki/Key:name)."
+    },
+    {
+      "name": "alt_name",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`alt_name`](https://wiki.openstreetmap.org/wiki/Key:alt_name), copied verbatim."
+    },
+    {
+      "name": "alt_names",
+      "type": "MAP(VARCHAR, VARCHAR)",
+      "description": "Every `alt_name:*` tag as a map from the key suffix to the raw value: `alt_name:x` becomes key `x`. See [`alt_name`](https://wiki.openstreetmap.org/wiki/Key:alt_name)."
+    },
+    {
+      "name": "official_name",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`official_name`](https://wiki.openstreetmap.org/wiki/Key:official_name), copied verbatim."
+    },
+    {
+      "name": "official_names",
+      "type": "MAP(VARCHAR, VARCHAR)",
+      "description": "Every `official_name:*` tag as a map from the key suffix to the raw value: `official_name:x` becomes key `x`. See [`official_name`](https://wiki.openstreetmap.org/wiki/Key:official_name)."
+    },
+    {
+      "name": "wikidata",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`wikidata`](https://wiki.openstreetmap.org/wiki/Key:wikidata), copied verbatim."
+    },
+    {
+      "name": "wikipedia",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`wikipedia`](https://wiki.openstreetmap.org/wiki/Key:wikipedia), copied verbatim."
+    },
+    {
+      "name": "population",
+      "type": "UBIGINT",
+      "description": "The OSM tag [`population`](https://wiki.openstreetmap.org/wiki/Key:population) cast to UBIGINT; NULL when the value is not a plain number (for example `ca. 5000` or `5,000`)."
+    },
+    {
+      "name": "version",
+      "type": "UINTEGER",
+      "description": "Version number of the OSM element in this snapshot; it goes up by one with each edit."
+    },
+    {
+      "name": "timestamp",
+      "type": "TIMESTAMP WITH TIME ZONE",
+      "description": "UTC time of the last edit to the OSM element in this snapshot."
+    },
+    {
+      "name": "bbox",
+      "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)",
+      "description": "Bounding box of `geometry` as float32 xmin, ymin, xmax, ymax. Layercake writes it so a reader can skip row groups with a bbox filter before it decodes any geometry."
+    },
+    {
+      "name": "geometry",
+      "type": "GEOMETRY('OGC:CRS84')",
+      "description": "Feature geometry, WKB, in OGC:CRS84 (longitude, latitude). Built by duckdb-osmium from the OSM element: a node is a Point, a way a LineString or a (Multi)Polygon, a multipolygon relation a (Multi)Polygon. Can be NULL when geometry construction failed (Layercake v0.4.0)."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.openstreetmap.us/layercake/settlements.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Layercake settlements.parquet (GeoParquet 1.0, at data.openstreetmap.us)",
+      "description": "The whole layer, linked in place at OpenStreetMap US. Layercake replaces the file when it rebuilds; `file:size` and `file:checksum` are the values measured on the date in `updated`.",
+      "file:size": 217181241,
+      "file:checksum": "122012bd9879ef41443312db7626e9f9a8b0b37176fe4d176a5b93a04bf7727fa8a1",
+      "table:row_count": 5096129,
+      "table:primary_geometry": "geometry"
+    },
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "title": "Item mirror (stac-geoparquet)",
+      "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
+      "file:size": 23608,
+      "file:checksum": "12207df1f0a6b63b45a6363ec0f84c5deebc24daad17c3d9f162a28e11eabbe4ba78"
+    },
+    "overview": {
+      "href": "./overview.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Feature-density overview (PMTiles, derived)",
+      "description": "Square grid cells with feature counts, built by this catalog from the GeoParquet: 2.0° / 0.5° / 0.125° / 0.03125° cells for zooms 0–2, 3–4, 5–6, 7–8. Layer `overview`, attributes `n`, `d`, `yr` and `top`/`top_share` or `share`. Not the features themselves.",
+      "pmtiles:layers": [
+        "overview"
+      ],
+      "file:size": 45170999,
+      "file:checksum": "1220179dc6a58a116d5df81aa5388ad9c94b3bce614329c678700c9df851e086777a"
+    },
+    "style-density": {
+      "href": "./styles/density.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "title": "Settlements per square kilometre",
+      "description": "Features per km² in each grid cell, in 6 classes cut near the 20th, 40th, 60th, 80th and 95th percentiles of the coarsest (2°) grid, so cells read darker as you zoom in to the finer grids. A feature counts in the cell that holds the centre of its bounding box. Density reflects mapping effort as much as the world: see the known limitations.",
+      "file:size": 952,
+      "file:checksum": "1220cf10ca8d87b69f2b1d06f3e405f37a35aef458dbd57163c7c39489b432764367"
+    },
+    "style-edit-recency": {
+      "href": "./styles/edit-recency.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Mean year of last edit",
+      "description": "The mean `timestamp` of the cell's features, as a year: red where the features were last touched before 2012, blue where they were edited since 2024. Old does not mean wrong, but it marks where nobody has checked the map in a long time.",
+      "file:size": 922,
+      "file:checksum": "1220252d41423a6e098484e655d689ad330989ff459072c862ae75365a8eae2bbb29"
+    },
+    "style-dominant-type": {
+      "href": "./styles/dominant-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Most common place type",
+      "description": "The `place` value most common among the cell's settlement nodes.",
+      "file:size": 1111,
+      "file:checksum": "1220f0ffd2dda00afd5f18cce098476272911499a23254ea3e4405ddfcf9358d7f2c"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Thumbnail of the default style",
+      "description": "The density style rendered over a light basemap at full extent.",
+      "file:size": 401694,
+      "file:checksum": "1220f425d1d0f47597b9fbac036ffd7681d3641af7c8fa814bcebbbd7a77800d6faf"
+    },
+    "metadata": {
+      "href": "https://data.openstreetmap.us/layercake/settlements.description.json",
+      "type": "application/json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Layercake settlements.description.json",
+      "description": "The Parquet schema, GeoParquet metadata and row count Layercake writes beside the file.",
+      "file:size": 5247,
+      "file:checksum": "1220f71c70d37f86946017bf7f8edf45f400f24c2ee4aed16b05113834f38fd3bdec"
+    },
+    "source-sql": {
+      "href": "https://raw.githubusercontent.com/osmus/layercake/613790e2de2cfd071511cd91655f5b103681c9a6/sql/settlements.sql",
+      "type": "text/plain",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Layercake sql/settlements.sql at 613790e",
+      "description": "The DuckDB query that selects the features and builds each column, at the upstream commit this catalog last read. The column descriptions here are read from it.",
+      "file:size": 1243,
+      "file:checksum": "1220dca27074d7109466d6be89d32b9b6d64fb9b148908d00919c6534cb7c678e69d"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Layercake"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Layercake"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osm-layercake/settlements/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Settlements"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://layercake.openstreetmap.us/layers/settlements/",
+      "type": "text/html",
+      "title": "Layercake Settlements layer page (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "type": "text/html",
+      "title": "Open Data Commons Open Database License (ODbL) 1.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./overview.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Feature-density overview",
+      "pmtiles:layers": [
+        "overview"
+      ]
+    },
+    {
+      "rel": "related",
+      "href": "../addresses/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Addresses"
+    },
+    {
+      "rel": "related",
+      "href": "../boundaries/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Boundaries"
+    },
+    {
+      "rel": "related",
+      "href": "../buildings/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Buildings"
+    },
+    {
+      "rel": "related",
+      "href": "../highways/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Highways"
+    },
+    {
+      "rel": "related",
+      "href": "../parks/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Parks"
+    },
+    {
+      "rel": "related",
+      "href": "../pois/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Points of interest"
+    },
+    {
+      "rel": "related",
+      "href": "../waterways/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Waterways"
+    },
+    {
+      "rel": "related",
+      "href": "../wetlands/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Wetlands"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osm-layercake/settlements/collection.json",
+      "type": "text/html",
+      "title": "OpenStreetMap Settlements in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osm-layercake",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osm-layercake/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osm-layercake",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "item",
+      "href": "./settlements-current/settlements-current.json",
+      "type": "application/geo+json",
+      "title": "Settlements: the current Layercake file"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "version": 8,
+  "name": "Highways per km²",
+  "metadata": {
+    "portolan:note": "Breaks at the 20/40/60/80/95th percentiles of the 2° grid's density."
+  },
+  "sources": {
+    "overview": {
+      "type": "vector",
+      "url": "pmtiles://../overview.pmtiles",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0. Layercake by OpenStreetMap US."
+    }
+  },
+  "layers": [
+    {
+      "id": "highways-cells",
+      "type": "fill",
+      "source": "overview",
+      "source-layer": "overview",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "d"
+          ],
+          "#f4f1ea",
+          0.0056,
+          "#cfd3d8",
+          0.047,
+          "#aab5c6",
+          0.29,
+          "#8597b3",
+          1.4,
+          "#6079a1",
+          8.2,
+          "#263b5d"
+        ],
+        "fill-opacity": 0.82,
+        "fill-outline-color": "rgba(0,0,0,0.08)"
+      }
+    }
+  ]
+}

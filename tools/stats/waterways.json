@@ -1,0 +1,290 @@
+{
+ "layer": "waterways",
+ "url": "https://data.openstreetmap.us/layercake/waterways.parquet",
+ "etag": "98b191ae9dd385fa944adfdd4b3208b4-1548",
+ "last_modified": "2026-12-13T15:29:25Z",
+ "size": 8112976402,
+ "checksum": "1220c6f832eaac382f825cd33240c8b1ac9cc9aa0db6904bf8be6aaaae0c6e2a4d65",
+ "description_json": {
+  "url": "https://data.openstreetmap.us/layercake/waterways.description.json",
+  "etag": "43c5ef19ed659578eff5d71f41805c28",
+  "size": 8113,
+  "checksum": "1220db701bda879cd49df6df6f7e42c1018bf3e13a01f7549e23fdb09606357f5f93"
+ },
+ "measured": "2026-12-24T21:53:16Z",
+ "row_count": 39705448,
+ "row_groups": 1,
+ "schema": [
+  [
+   "type",
+   "VARCHAR"
+  ],
+  [
+   "id",
+   "BIGINT"
+  ],
+  [
+   "waterway",
+   "VARCHAR"
+  ],
+  [
+   "name",
+   "VARCHAR[]"
+  ],
+  [
+   "names",
+   "MAP(VARCHAR, VARCHAR[])"
+  ],
+  [
+   "ref",
+   "VARCHAR"
+  ],
+  [
+   "intermittent",
+   "VARCHAR"
+  ],
+  [
+   "layer",
+   "VARCHAR"
+  ],
+  [
+   "bridge",
+   "VARCHAR"
+  ],
+  [
+   "tunnel",
+   "VARCHAR"
+  ],
+  [
+   "access",
+   "VARCHAR"
+  ],
+  [
+   "usage",
+   "VARCHAR"
+  ],
+  [
+   "seasonal",
+   "VARCHAR[]"
+  ],
+  [
+   "tidal",
+   "VARCHAR"
+  ],
+  [
+   "width",
+   "VARCHAR"
+  ],
+  [
+   "depth",
+   "VARCHAR"
+  ],
+  [
+   "oneway",
+   "VARCHAR"
+  ],
+  [
+   "lock",
+   "VARCHAR"
+  ],
+  [
+   "lock_1",
+   "VARCHAR"
+  ],
+  [
+   "lock_2",
+   "VARCHAR"
+  ],
+  [
+   "motorboat",
+   "VARCHAR"
+  ],
+  [
+   "ship",
+   "VARCHAR"
+  ],
+  [
+   "sailboat",
+   "VARCHAR"
+  ],
+  [
+   "boat",
+   "VARCHAR"
+  ],
+  [
+   "canoe",
+   "VARCHAR"
+  ],
+  [
+   "open_water",
+   "VARCHAR"
+  ],
+  [
+   "narrow",
+   "VARCHAR"
+  ],
+  [
+   "rapids",
+   "VARCHAR"
+  ],
+  [
+   "rapids:name",
+   "VARCHAR"
+  ],
+  [
+   "hazard",
+   "VARCHAR"
+  ],
+  [
+   "version",
+   "UINTEGER"
+  ],
+  [
+   "timestamp",
+   "TIMESTAMP WITH TIME ZONE"
+  ],
+  [
+   "bbox",
+   "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+  ],
+  [
+   "geometry",
+   "GEOMETRY('OGC:CRS84')"
+  ]
+ ],
+ "geo": {
+  "version": "1.0.0",
+  "primary_column": "geometry",
+  "columns": {
+   "geometry": {
+    "encoding": "WKB",
+    "geometry_types": [
+     "LineString"
+    ],
+    "bbox": [
+     -180.0,
+     -84.9994638,
+     180.0,
+     90.0
+    ]
+   }
+  }
+ },
+ "edited_min": "2006-09-10T11:21:45Z",
+ "edited_max": "2026-12-03T12:57:46Z",
+ "overview": {
+  "layer": "waterways",
+  "features_gridded": 39705443,
+  "class_totals": {
+   "stream": 29795977,
+   "ditch": 5053109,
+   "river": 2027467,
+   "drain": 1918648,
+   "canal": 812987,
+   "other": 97255
+  },
+  "bands": [
+   {
+    "cell_degrees": 2.0,
+    "minzoom": 0,
+    "maxzoom": 2,
+    "cells": 5006,
+    "top_counts": {
+     "stream": 3358,
+     "canal": 215,
+     "drain": 138,
+     "ditch": 163,
+     "river": 1131,
+     "other": 1
+    },
+    "density_quantiles": {
+     "0.2": 0.00332,
+     "0.4": 0.0135,
+     "0.6": 0.0482,
+     "0.8": 0.23,
+     "0.95": 1.47
+    }
+   },
+   {
+    "cell_degrees": 0.5,
+    "minzoom": 3,
+    "maxzoom": 4,
+    "cells": 58288,
+    "top_counts": {
+     "river": 17744,
+     "stream": 34697,
+     "ditch": 1964,
+     "drain": 1462,
+     "canal": 2290,
+     "other": 131
+    },
+    "density_quantiles": {
+     "0.2": 0.00401,
+     "0.4": 0.0151,
+     "0.6": 0.0542,
+     "0.8": 0.309,
+     "0.95": 2.06
+    }
+   },
+   {
+    "cell_degrees": 0.125,
+    "minzoom": 5,
+    "maxzoom": 6,
+    "cells": 565500,
+    "top_counts": {
+     "ditch": 21745,
+     "stream": 354653,
+     "river": 151044,
+     "drain": 14776,
+     "other": 1864,
+     "canal": 21418
+    },
+    "density_quantiles": {
+     "0.2": 0.0134,
+     "0.4": 0.0394,
+     "0.6": 0.133,
+     "0.8": 0.724,
+     "0.95": 3.0
+    }
+   },
+   {
+    "cell_degrees": 0.03125,
+    "minzoom": 7,
+    "maxzoom": 8,
+    "cells": 3890185,
+    "top_counts": {
+     "drain": 109834,
+     "stream": 2871528,
+     "ditch": 182089,
+     "canal": 118866,
+     "river": 593167,
+     "other": 14701
+    },
+    "density_quantiles": {
+     "0.2": 0.131,
+     "0.4": 0.308,
+     "0.6": 0.78,
+     "0.8": 2.0,
+     "0.95": 5.42
+    }
+   }
+  ],
+  "density_quantiles": {
+   "0.2": 0.131,
+   "0.4": 0.308,
+   "0.6": 0.78,
+   "0.8": 2.0,
+   "0.95": 5.42
+  },
+  "top_cells": {
+   "stream": 3264236,
+   "canal": 142789,
+   "drain": 126210,
+   "ditch": 205961,
+   "river": 763086,
+   "other": 16697
+  },
+  "pmtiles_bytes": 100187231,
+  "pmtiles_checksum": "122021d677b6673638cac678d8acc078321b1be294eba32257760ec84bac3cd44c30"
+ }
+}

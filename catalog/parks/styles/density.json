@@ -1,0 +1,44 @@
+{
+  "version": 8,
+  "name": "Parks per km²",
+  "metadata": {
+    "portolan:note": "Breaks at the 20/40/60/80/95th percentiles of the 2° grid's density."
+  },
+  "sources": {
+    "overview": {
+      "type": "vector",
+      "url": "pmtiles://../overview.pmtiles",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0. Layercake by OpenStreetMap US."
+    }
+  },
+  "layers": [
+    {
+      "id": "parks-cells",
+      "type": "fill",
+      "source": "overview",
+      "source-layer": "overview",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "d"
+          ],
+          "#f4f1ea",
+          8.1e-05,
+          "#cdd9c7",
+          0.00036,
+          "#a5c1a4",
+          0.0018,
+          "#7eaa81",
+          0.009,
+          "#56925e",
+          0.05,
+          "#1f4f26"
+        ],
+        "fill-opacity": 0.82,
+        "fill-outline-color": "rgba(0,0,0,0.08)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+ "layer": "addresses",
+ "url": "https://data.openstreetmap.us/layercake/addresses.parquet",
+ "etag": "71d3a40b0105e8cba578d9c7976a3144-1023",
+ "last_modified": "2026-12-13T15:26:03Z",
+ "size": 5359058294,
+ "checksum": "12204be885d93be047ca73b716603cee509b42404ebcb91e24e3214c84a923772dfb",
+ "description_json": {
+  "url": "https://data.openstreetmap.us/layercake/addresses.description.json",
+  "etag": "2289f57241892aa7f76a4396e555173a",
+  "size": 6680,
+  "checksum": "1220709aad094fd5ef0df24706c25949fc5ade294c3a6029e2a36fef85c3f513e214"
+ },
+ "measured": "2026-12-24T21:53:09Z",
+ "row_count": 187177911,
+ "row_groups": 1,
+ "schema": [
+  [
+   "type",
+   "VARCHAR"
+  ],
+  [
+   "id",
+   "BIGINT"
+  ],
+  [
+   "addr:housenumber",
+   "VARCHAR"
+  ],
+  [
+   "addr:housename",
+   "VARCHAR"
+  ],
+  [
+   "addr:conscriptionnumber",
+   "VARCHAR"
+  ],
+  [
+   "addr:streetnumber",
+   "VARCHAR"
+  ],
+  [
+   "addr:provisionalnumber",
+   "VARCHAR"
+  ],
+  [
+   "addr:flats",
+   "VARCHAR"
+  ],
+  [
+   "addr:unit",
+   "VARCHAR"
+  ],
+  [
+   "addr:floor",
+   "VARCHAR"
+  ],
+  [
+   "addr:door",
+   "VARCHAR"
+  ],
+  [
+   "addr:street",
+   "VARCHAR"
+  ],
+  [
+   "addr:place",
+   "VARCHAR"
+  ],
+  [
+   "addr:city",
+   "VARCHAR"
+  ],
+  [
+   "addr:postcode",
+   "VARCHAR"
+  ],
+  [
+   "addr:hamlet",
+   "VARCHAR"
+  ],
+  [
+   "addr:district",
+   "VARCHAR"
+  ],
+  [
+   "addr:suburb",
+   "VARCHAR"
+  ],
+  [
+   "addr:neighbourhood",
+   "VARCHAR"
+  ],
+  [
+   "addr:quarter",
+   "VARCHAR"
+  ],
+  [
+   "addr:block_number",
+   "VARCHAR"
+  ],
+  [
+   "addr:block",
+   "VARCHAR"
+  ],
+  [
+   "addr:village",
+   "VARCHAR"
+  ],
+  [
+   "addr:town",
+   "VARCHAR"
+  ],
+  [
+   "addr:subdistrict",
+   "VARCHAR"
+  ],
+  [
+   "addr:county",
+   "VARCHAR"
+  ],
+  [
+   "addr:province",
+   "VARCHAR"
+  ],
+  [
+   "addr:state",
+   "VARCHAR"
+  ],
+  [
+   "addr:country",
+   "VARCHAR"
+  ],
+  [
+   "addr:full",
+   "VARCHAR"
+  ],
+  [
+   "version",
+   "UINTEGER"
+  ],
+  [
+   "timestamp",
+   "TIMESTAMP WITH TIME ZONE"
+  ],
+  [
+   "bbox",
+   "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+  ],
+  [
+   "geometry",
+   "GEOMETRY('OGC:CRS84')"
+  ]
+ ],
+ "geo": {
+  "version": "1.0.0",
+  "primary_column": "geometry",
+  "columns": {
+   "geometry": {
+    "encoding": "WKB",
+    "geometry_types": [
+     "Point"
+    ],
+    "bbox": [
+     -179.4881390457204,
+     -77.8497003,
+     179.76139249379892,
+     78.9425388
+    ]
+   }
+  }
+ },
+ "edited_min": "2008-05-05T15:21:18Z",
+ "edited_max": "2026-12-03T12:59:17Z",
+ "overview": {
+  "layer": "addresses",
+  "features_gridded": 187177764,
+  "class_totals": {
+   "yes": 111989411,
+   "no": 75188353
+  },
+  "bands": [
+   {
+    "cell_degrees": 2.0,
+    "minzoom": 0,
+    "maxzoom": 2,
+    "cells": 3527,
+    "top_counts": null,
+    "density_quantiles": {
+     "0.2": 0.000217,
+     "0.4": 0.00266,
+     "0.6": 0.0324,
+     "0.8": 0.497,
+     "0.95": 6.49
+    }
+   },
+   {
+    "cell_degrees": 0.5,
+    "minzoom": 3,
+    "maxzoom": 4,
+    "cells": 24831,
+    "top_counts": null,
+    "density_quantiles": {
+     "0.2": 0.00139,
+     "0.4": 0.00971,
+     "0.6": 0.0931,
+     "0.8": 1.31,
+     "0.95": 16.2
+    }
+   },
+   {
+    "cell_degrees": 0.125,
+    "minzoom": 5,
+    "maxzoom": 6,
+    "cells": 150930,
+    "top_counts": null,
+    "density_quantiles": {
+     "0.2": 0.0144,
+     "0.4": 0.0688,
+     "0.6": 0.546,
+     "0.8": 5.31,
+     "0.95": 40.5
+    }
+   },
+   {
+    "cell_degrees": 0.03125,
+    "minzoom": 7,
+    "maxzoom": 8,
+    "cells": 824137,
+    "top_counts": null,
+    "density_quantiles": {
+     "0.2": 0.219,
+     "0.4": 1.04,
+     "0.6": 4.81,
+     "0.8": 20.1,
+     "0.95": 124.0
+    }
+   }
+  ],
+  "density_quantiles": {
+   "0.2": 0.219,
+   "0.4": 1.04,
+   "0.6": 4.81,
+   "0.8": 20.1,
+   "0.95": 124.0
+  },
+  "top_cells": null,
+  "pmtiles_bytes": 32445178,
+  "pmtiles_checksum": "12207a1d69140cecb0c39efc7636ef5372273f7b57f5390ccf5322df588a147c85ec"
+ }
+}

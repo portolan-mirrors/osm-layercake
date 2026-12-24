@@ -1,0 +1,44 @@
+{
+  "version": 8,
+  "name": "Wetlands per km²",
+  "metadata": {
+    "portolan:note": "Breaks at the 20/40/60/80/95th percentiles of the 2° grid's density."
+  },
+  "sources": {
+    "overview": {
+      "type": "vector",
+      "url": "pmtiles://../overview.pmtiles",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0. Layercake by OpenStreetMap US."
+    }
+  },
+  "layers": [
+    {
+      "id": "wetlands-cells",
+      "type": "fill",
+      "source": "overview",
+      "source-layer": "overview",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "d"
+          ],
+          "#f4f1ea",
+          0.00018,
+          "#cfddd4",
+          0.00078,
+          "#aacabd",
+          0.0031,
+          "#85b6a7",
+          0.019,
+          "#60a390",
+          0.18,
+          "#265d4f"
+        ],
+        "fill-opacity": 0.82,
+        "fill-outline-color": "rgba(0,0,0,0.08)"
+      }
+    }
+  ]
+}

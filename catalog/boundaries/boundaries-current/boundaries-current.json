@@ -1,0 +1,118 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "boundaries-current",
+  "collection": "boundaries",
+  "bbox": [
+    -180.0,
+    -59.858,
+    180.0,
+    84.145777
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -180.0,
+          -59.858
+        ],
+        [
+          180.0,
+          -59.858
+        ],
+        [
+          180.0,
+          84.145777
+        ],
+        [
+          -180.0,
+          84.145777
+        ],
+        [
+          -180.0,
+          -59.858
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "title": "Boundaries: the current Layercake file",
+    "description": "The file at its fixed URL as measured on the date in `updated`. Layercake overwrites it in place, so this item describes a moving snapshot.",
+    "datetime": null,
+    "start_datetime": "2008-04-29T18:06:24Z",
+    "end_datetime": "2026-12-03T12:57:05Z",
+    "created": "2026-12-13T15:23:35Z",
+    "updated": "2026-12-24T21:53:01Z",
+    "layercake:source_updated": "2026-12-13T15:23:35Z",
+    "layercake:etag": "fbc666224f3dbf8d634d5a2e12c8b788-395",
+    "table:row_count": 824175
+  },
+  "assets": {
+    "data": {
+      "href": "https://data.openstreetmap.us/layercake/boundaries.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Layercake boundaries.parquet (GeoParquet, at data.openstreetmap.us)",
+      "description": "The current file, linked in place. Its bytes change when Layercake rebuilds.",
+      "file:size": 2066487821,
+      "file:checksum": "1220df51ede060b47d2af76df77440bc7401089e51d86f816cad05739b0f3898ace9",
+      "table:row_count": 824175,
+      "table:primary_geometry": "geometry"
+    },
+    "metadata": {
+      "href": "https://data.openstreetmap.us/layercake/boundaries.description.json",
+      "type": "application/json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Layercake boundaries.description.json",
+      "description": "The Parquet schema, GeoParquet metadata and row count Layercake writes beside the file.",
+      "file:size": 10934,
+      "file:checksum": "122049ec5710bbe9b36550946139dea866aae90aeebfd038f95c2a6dc2bd045af010"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Layercake"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Boundaries"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Boundaries"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osm-layercake/boundaries/boundaries-current/boundaries-current.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "via",
+      "href": "https://layercake.openstreetmap.us/layers/boundaries/",
+      "type": "text/html",
+      "title": "Layercake boundaries layer page"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "type": "text/html",
+      "title": "Open Data Commons Open Database License (ODbL) 1.0"
+    }
+  ]
+}

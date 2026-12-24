@@ -1,0 +1,42 @@
+{
+  "version": 8,
+  "name": "Most common park kind",
+  "metadata": {
+    "portolan:note": "One colour per value of `top`."
+  },
+  "sources": {
+    "overview": {
+      "type": "vector",
+      "url": "pmtiles://../overview.pmtiles",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0. Layercake by OpenStreetMap US."
+    }
+  },
+  "layers": [
+    {
+      "id": "parks-cells",
+      "type": "fill",
+      "source": "overview",
+      "source-layer": "overview",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "top"
+          ],
+          "park",
+          "#4e79a7",
+          "protected_area",
+          "#f28e2b",
+          "nature_reserve",
+          "#e15759",
+          "national_park",
+          "#76b7b2",
+          "#cccccc"
+        ],
+        "fill-opacity": 0.82,
+        "fill-outline-color": "rgba(0,0,0,0.08)"
+      }
+    }
+  ]
+}

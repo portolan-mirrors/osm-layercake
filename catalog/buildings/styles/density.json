@@ -1,0 +1,44 @@
+{
+  "version": 8,
+  "name": "Buildings per km²",
+  "metadata": {
+    "portolan:note": "Breaks at the 20/40/60/80/95th percentiles of the 2° grid's density."
+  },
+  "sources": {
+    "overview": {
+      "type": "vector",
+      "url": "pmtiles://../overview.pmtiles",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0. Layercake by OpenStreetMap US."
+    }
+  },
+  "layers": [
+    {
+      "id": "buildings-cells",
+      "type": "fill",
+      "source": "overview",
+      "source-layer": "overview",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "d"
+          ],
+          "#f4f1ea",
+          0.006,
+          "#e7d2c4",
+          0.056,
+          "#dbb39e",
+          0.41,
+          "#ce9477",
+          2.8,
+          "#c27551",
+          18.0,
+          "#76381c"
+        ],
+        "fill-opacity": 0.82,
+        "fill-outline-color": "rgba(0,0,0,0.08)"
+      }
+    }
+  ]
+}

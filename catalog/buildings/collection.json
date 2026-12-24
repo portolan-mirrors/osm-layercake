@@ -1,0 +1,476 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/contacts/v1.0.0/schema.json"
+  ],
+  "id": "buildings",
+  "title": "OpenStreetMap Buildings",
+  "description": "Permanent, human-made structures with a roof, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 714,900,622 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Columns map one to one to OSM tags. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
+  "license": "ODbL-1.0",
+  "keywords": [
+    "OpenStreetMap",
+    "OSM",
+    "Layercake",
+    "buildings",
+    "GeoParquet",
+    "global",
+    "ODbL",
+    "license:share-alike"
+  ],
+  "providers": [
+    {
+      "name": "OpenStreetMap contributors",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.openstreetmap.org/copyright",
+      "description": "The volunteers who map OpenStreetMap. The OpenStreetMap Foundation publishes the database under the Open Database License 1.0."
+    },
+    {
+      "name": "OpenStreetMap US",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://layercake.openstreetmap.us/",
+      "description": "Builds Layercake: extracts the thematic layers from the OSM planet file with DuckDB and duckdb-osmium, writes them as GeoParquet and serves them at data.openstreetmap.us."
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/osm-layercake",
+      "email": "nissim@radiant.earth",
+      "description": "Maintains this catalog: the STAC metadata, the measured sizes and checksums, the density overview tiles and styles, and the documentation. It hosts none of the Layercake files."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Portolan Mirrors",
+      "organization": "Portolan Mirrors",
+      "emails": [
+        {
+          "value": "nissim@radiant.earth"
+        }
+      ],
+      "links": [
+        {
+          "rel": "about",
+          "href": "https://source.coop/portolan-mirrors/osm-layercake",
+          "type": "text/html"
+        }
+      ],
+      "roles": [
+        "host",
+        "maintainer"
+      ]
+    }
+  ],
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0. Layercake by OpenStreetMap US.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.9999966,
+          -84.2945957,
+          179.9996527,
+          83.0940018
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2006-12-15T21:59:13Z",
+          "2026-12-03T12:59:17Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-24T21:59:58Z",
+  "layercake:source_updated": "2026-12-13T15:45:20Z",
+  "layercake:etag": "ef954a8af5c7c763149b47d36390ed81-8853",
+  "table:row_count": 714900622,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "type",
+      "type": "VARCHAR",
+      "description": "OSM element type the feature was built from: `node`, `way` or `relation`."
+    },
+    {
+      "name": "id",
+      "type": "BIGINT",
+      "description": "OSM element id. Unique only together with `type`: way 5 and node 5 are different elements. The element is at `https://www.openstreetmap.org/<type>/<id>`."
+    },
+    {
+      "name": "building",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`building`](https://wiki.openstreetmap.org/wiki/Key:building), copied verbatim."
+    },
+    {
+      "name": "building:levels",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`building:levels`](https://wiki.openstreetmap.org/wiki/Key:building:levels), copied verbatim."
+    },
+    {
+      "name": "building:flats",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`building:flats`](https://wiki.openstreetmap.org/wiki/Key:building:flats), copied verbatim."
+    },
+    {
+      "name": "building:material",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`building:material`](https://wiki.openstreetmap.org/wiki/Key:building:material), copied verbatim."
+    },
+    {
+      "name": "building:colour",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`building:colour`](https://wiki.openstreetmap.org/wiki/Key:building:colour), copied verbatim."
+    },
+    {
+      "name": "building:part",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`building:part`](https://wiki.openstreetmap.org/wiki/Key:building:part), copied verbatim."
+    },
+    {
+      "name": "building:use",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`building:use`](https://wiki.openstreetmap.org/wiki/Key:building:use), copied verbatim."
+    },
+    {
+      "name": "name",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`name`](https://wiki.openstreetmap.org/wiki/Key:name), copied verbatim."
+    },
+    {
+      "name": "website",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`website`](https://wiki.openstreetmap.org/wiki/Key:website), copied verbatim."
+    },
+    {
+      "name": "wikipedia",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`wikipedia`](https://wiki.openstreetmap.org/wiki/Key:wikipedia), copied verbatim."
+    },
+    {
+      "name": "wikidata",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`wikidata`](https://wiki.openstreetmap.org/wiki/Key:wikidata), copied verbatim."
+    },
+    {
+      "name": "height",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`height`](https://wiki.openstreetmap.org/wiki/Key:height), copied verbatim."
+    },
+    {
+      "name": "roof:shape",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`roof:shape`](https://wiki.openstreetmap.org/wiki/Key:roof:shape), copied verbatim."
+    },
+    {
+      "name": "roof:levels",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`roof:levels`](https://wiki.openstreetmap.org/wiki/Key:roof:levels), copied verbatim."
+    },
+    {
+      "name": "roof:colour",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`roof:colour`](https://wiki.openstreetmap.org/wiki/Key:roof:colour), copied verbatim."
+    },
+    {
+      "name": "roof:material",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`roof:material`](https://wiki.openstreetmap.org/wiki/Key:roof:material), copied verbatim."
+    },
+    {
+      "name": "roof:orientation",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`roof:orientation`](https://wiki.openstreetmap.org/wiki/Key:roof:orientation), copied verbatim."
+    },
+    {
+      "name": "roof:height",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`roof:height`](https://wiki.openstreetmap.org/wiki/Key:roof:height), copied verbatim."
+    },
+    {
+      "name": "start_date",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`start_date`](https://wiki.openstreetmap.org/wiki/Key:start_date), copied verbatim."
+    },
+    {
+      "name": "access",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`access`](https://wiki.openstreetmap.org/wiki/Key:access), copied verbatim."
+    },
+    {
+      "name": "wheelchair",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`wheelchair`](https://wiki.openstreetmap.org/wiki/Key:wheelchair), copied verbatim."
+    },
+    {
+      "name": "version",
+      "type": "UINTEGER",
+      "description": "Version number of the OSM element in this snapshot; it goes up by one with each edit."
+    },
+    {
+      "name": "timestamp",
+      "type": "TIMESTAMP WITH TIME ZONE",
+      "description": "UTC time of the last edit to the OSM element in this snapshot."
+    },
+    {
+      "name": "bbox",
+      "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)",
+      "description": "Bounding box of `geometry` as float32 xmin, ymin, xmax, ymax. Layercake writes it so a reader can skip row groups with a bbox filter before it decodes any geometry."
+    },
+    {
+      "name": "geometry",
+      "type": "GEOMETRY('OGC:CRS84')",
+      "description": "Feature geometry, WKB, in OGC:CRS84 (longitude, latitude). Built by duckdb-osmium from the OSM element: a node is a Point, a way a LineString or a (Multi)Polygon, a multipolygon relation a (Multi)Polygon. Can be NULL when geometry construction failed (Layercake v0.4.0)."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.openstreetmap.us/layercake/buildings.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Layercake buildings.parquet (GeoParquet 1.0, at data.openstreetmap.us)",
+      "description": "The whole layer, linked in place at OpenStreetMap US. Layercake replaces the file when it rebuilds; `file:size` and `file:checksum` are the values measured on the date in `updated`.",
+      "file:size": 46411220380,
+      "file:checksum": "122036c9c927b1f6f02304fe1cc5ca9d3dabc6a3deda602fc6c48d54d6e4dc86b454",
+      "table:row_count": 714900622,
+      "table:primary_geometry": "geometry"
+    },
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "title": "Item mirror (stac-geoparquet)",
+      "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
+      "file:size": 23536,
+      "file:checksum": "1220bc1d781a48d89eb617934b290d6abade3170f20ecdef53463dc7e321b27e6c14"
+    },
+    "overview": {
+      "href": "./overview.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Feature-density overview (PMTiles, derived)",
+      "description": "Square grid cells with feature counts, built by this catalog from the GeoParquet: 2.0° / 0.5° / 0.125° / 0.03125° cells for zooms 0–2, 3–4, 5–6, 7–8. Layer `overview`, attributes `n`, `d`, `yr` and `top`/`top_share` or `share`. Not the features themselves.",
+      "pmtiles:layers": [
+        "overview"
+      ],
+      "file:size": 89816738,
+      "file:checksum": "12202228e2fec6ec0e2342a0e1fc621f0078098c9637b74af074e1a9a283cd71670f"
+    },
+    "style-density": {
+      "href": "./styles/density.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "title": "Buildings per square kilometre",
+      "description": "Features per km² in each grid cell, in 6 classes cut near the 20th, 40th, 60th, 80th and 95th percentiles of the coarsest (2°) grid, so cells read darker as you zoom in to the finer grids. A feature counts in the cell that holds the centre of its bounding box. Density reflects mapping effort as much as the world: see the known limitations.",
+      "file:size": 943,
+      "file:checksum": "12201470dc9f05ab18d1ddebc58c22012cabf453e7b586411e5e6995da908953b5ce"
+    },
+    "style-edit-recency": {
+      "href": "./styles/edit-recency.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Mean year of last edit",
+      "description": "The mean `timestamp` of the cell's features, as a year: red where the features were last touched before 2012, blue where they were edited since 2024. Old does not mean wrong, but it marks where nobody has checked the map in a long time.",
+      "file:size": 920,
+      "file:checksum": "122064c51d8a8ad533f45c8c5adae627a80c5141bbc9e869fc1a9a5790beeb97beff"
+    },
+    "style-share": {
+      "href": "./styles/share.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Share of buildings with a specific type",
+      "description": "The fraction of the cell's buildings whose `building` tag names a type (`house`, `apartments`, `industrial` and so on) instead of the generic `building=yes`. Traced and imported footprints are mostly `yes`; a high share marks places where mappers surveyed what the buildings are.",
+      "file:size": 893,
+      "file:checksum": "1220f26636c6324e6ef1d41be85f48fb88d253c4fe4f657884b223672fefddd5619a"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Thumbnail of the default style",
+      "description": "The density style rendered over a light basemap at full extent.",
+      "file:size": 413420,
+      "file:checksum": "1220508ab9329127e430454c8a88ef3802b4ff68c8618229abe632291d4ae70be106"
+    },
+    "metadata": {
+      "href": "https://data.openstreetmap.us/layercake/buildings.description.json",
+      "type": "application/json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Layercake buildings.description.json",
+      "description": "The Parquet schema, GeoParquet metadata and row count Layercake writes beside the file.",
+      "file:size": 5507,
+      "file:checksum": "12200bee3b89c52d1e7d285993f14e8dc1a7401e79391486fe6b5bf7dd8becf16f1e"
+    },
+    "source-sql": {
+      "href": "https://raw.githubusercontent.com/osmus/layercake/613790e2de2cfd071511cd91655f5b103681c9a6/sql/buildings.sql",
+      "type": "text/plain",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Layercake sql/buildings.sql at 613790e",
+      "description": "The DuckDB query that selects the features and builds each column, at the upstream commit this catalog last read. The column descriptions here are read from it.",
+      "file:size": 1504,
+      "file:checksum": "1220b997ea24b177263219d60af717dab02e4d60cc75edb7997cabcb5c64b4fadaaf"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Layercake"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Layercake"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osm-layercake/buildings/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Buildings"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://layercake.openstreetmap.us/layers/buildings/",
+      "type": "text/html",
+      "title": "Layercake Buildings layer page (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "type": "text/html",
+      "title": "Open Data Commons Open Database License (ODbL) 1.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./overview.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Feature-density overview",
+      "pmtiles:layers": [
+        "overview"
+      ]
+    },
+    {
+      "rel": "related",
+      "href": "../addresses/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Addresses"
+    },
+    {
+      "rel": "related",
+      "href": "../boundaries/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Boundaries"
+    },
+    {
+      "rel": "related",
+      "href": "../highways/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Highways"
+    },
+    {
+      "rel": "related",
+      "href": "../parks/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Parks"
+    },
+    {
+      "rel": "related",
+      "href": "../pois/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Points of interest"
+    },
+    {
+      "rel": "related",
+      "href": "../settlements/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Settlements"
+    },
+    {
+      "rel": "related",
+      "href": "../waterways/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Waterways"
+    },
+    {
+      "rel": "related",
+      "href": "../wetlands/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Wetlands"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osm-layercake/buildings/collection.json",
+      "type": "text/html",
+      "title": "OpenStreetMap Buildings in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osm-layercake",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osm-layercake/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osm-layercake",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "item",
+      "href": "./buildings-current/buildings-current.json",
+      "type": "application/geo+json",
+      "title": "Buildings: the current Layercake file"
+    }
+  ]
+}

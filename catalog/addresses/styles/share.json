@@ -1,0 +1,42 @@
+{
+  "version": 8,
+  "name": "Share of addresses with a postcode",
+  "metadata": {
+    "portolan:note": "Breaks at 20, 40, 60 and 80 percent."
+  },
+  "sources": {
+    "overview": {
+      "type": "vector",
+      "url": "pmtiles://../overview.pmtiles",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0. Layercake by OpenStreetMap US."
+    }
+  },
+  "layers": [
+    {
+      "id": "addresses-cells",
+      "type": "fill",
+      "source": "overview",
+      "source-layer": "overview",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "share"
+          ],
+          "#f1eef6",
+          0.2,
+          "#bdc9e1",
+          0.4,
+          "#74a9cf",
+          0.6,
+          "#2b8cbe",
+          0.8,
+          "#045a8d"
+        ],
+        "fill-opacity": 0.82,
+        "fill-outline-color": "rgba(0,0,0,0.08)"
+      }
+    }
+  ]
+}

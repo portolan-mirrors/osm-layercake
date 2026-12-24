@@ -1,0 +1,236 @@
+{
+ "layer": "settlements",
+ "url": "https://data.openstreetmap.us/layercake/settlements.parquet",
+ "etag": "d8ac7cf2007a9b197bb8d4ffbeb69011-42",
+ "last_modified": "2026-12-13T15:26:17Z",
+ "size": 217181241,
+ "checksum": "122012bd9879ef41443312db7626e9f9a8b0b37176fe4d176a5b93a04bf7727fa8a1",
+ "description_json": {
+  "url": "https://data.openstreetmap.us/layercake/settlements.description.json",
+  "etag": "5d6d6853f1ccd3fe5d5c1636f2863d92",
+  "size": 5247,
+  "checksum": "1220f71c70d37f86946017bf7f8edf45f400f24c2ee4aed16b05113834f38fd3bdec"
+ },
+ "measured": "2026-12-24T21:52:58Z",
+ "row_count": 5096129,
+ "row_groups": 1,
+ "schema": [
+  [
+   "type",
+   "VARCHAR"
+  ],
+  [
+   "id",
+   "BIGINT"
+  ],
+  [
+   "place",
+   "VARCHAR"
+  ],
+  [
+   "name",
+   "VARCHAR"
+  ],
+  [
+   "names",
+   "MAP(VARCHAR, VARCHAR)"
+  ],
+  [
+   "alt_name",
+   "VARCHAR"
+  ],
+  [
+   "alt_names",
+   "MAP(VARCHAR, VARCHAR)"
+  ],
+  [
+   "official_name",
+   "VARCHAR"
+  ],
+  [
+   "official_names",
+   "MAP(VARCHAR, VARCHAR)"
+  ],
+  [
+   "wikidata",
+   "VARCHAR"
+  ],
+  [
+   "wikipedia",
+   "VARCHAR"
+  ],
+  [
+   "population",
+   "UBIGINT"
+  ],
+  [
+   "version",
+   "UINTEGER"
+  ],
+  [
+   "timestamp",
+   "TIMESTAMP WITH TIME ZONE"
+  ],
+  [
+   "bbox",
+   "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+  ],
+  [
+   "geometry",
+   "GEOMETRY('OGC:CRS84')"
+  ]
+ ],
+ "geo": {
+  "version": "1.0.0",
+  "primary_column": "geometry",
+  "columns": {
+   "geometry": {
+    "encoding": "WKB",
+    "geometry_types": [
+     "Point"
+    ],
+    "bbox": [
+     -179.9411131,
+     -89.998,
+     179.990617,
+     82.4989872
+    ]
+   }
+  }
+ },
+ "edited_min": "2006-06-16T20:33:29Z",
+ "edited_max": "2026-12-03T12:58:20Z",
+ "overview": {
+  "layer": "settlements",
+  "features_gridded": 5096129,
+  "class_totals": {
+   "hamlet": 1713139,
+   "village": 1555877,
+   "isolated_dwelling": 658538,
+   "neighbourhood": 462211,
+   "farm": 245645,
+   "quarter": 154770,
+   "suburb": 142402,
+   "town": 102698,
+   "other": 60849
+  },
+  "bands": [
+   {
+    "cell_degrees": 2.0,
+    "minzoom": 0,
+    "maxzoom": 2,
+    "cells": 4432,
+    "top_counts": {
+     "village": 1856,
+     "hamlet": 1640,
+     "town": 158,
+     "suburb": 114,
+     "neighbourhood": 202,
+     "farm": 169,
+     "other": 18,
+     "isolated_dwelling": 236,
+     "quarter": 39
+    },
+    "density_quantiles": {
+     "0.2": 0.000203,
+     "0.4": 0.00136,
+     "0.6": 0.00624,
+     "0.8": 0.0301,
+     "0.95": 0.137
+    }
+   },
+   {
+    "cell_degrees": 0.5,
+    "minzoom": 3,
+    "maxzoom": 4,
+    "cells": 42426,
+    "top_counts": {
+     "hamlet": 15760,
+     "neighbourhood": 1545,
+     "isolated_dwelling": 2292,
+     "village": 17966,
+     "farm": 1693,
+     "suburb": 955,
+     "quarter": 355,
+     "town": 1736,
+     "other": 124
+    },
+    "density_quantiles": {
+     "0.2": 0.0012,
+     "0.4": 0.00434,
+     "0.6": 0.0142,
+     "0.8": 0.0507,
+     "0.95": 0.218
+    }
+   },
+   {
+    "cell_degrees": 0.125,
+    "minzoom": 5,
+    "maxzoom": 6,
+    "cells": 352943,
+    "top_counts": {
+     "hamlet": 129348,
+     "village": 153583,
+     "isolated_dwelling": 18364,
+     "neighbourhood": 11335,
+     "suburb": 7245,
+     "farm": 12488,
+     "town": 15793,
+     "other": 1033,
+     "quarter": 3754
+    },
+    "density_quantiles": {
+     "0.2": 0.00796,
+     "0.4": 0.0174,
+     "0.6": 0.0392,
+     "0.8": 0.106,
+     "0.95": 0.392
+    }
+   },
+   {
+    "cell_degrees": 0.03125,
+    "minzoom": 7,
+    "maxzoom": 8,
+    "cells": 1796830,
+    "top_counts": {
+     "farm": 63527,
+     "hamlet": 631134,
+     "village": 770738,
+     "suburb": 42412,
+     "town": 57293,
+     "neighbourhood": 74053,
+     "isolated_dwelling": 119977,
+     "quarter": 32226,
+     "other": 5470
+    },
+    "density_quantiles": {
+     "0.2": 0.0913,
+     "0.4": 0.117,
+     "0.6": 0.181,
+     "0.8": 0.352,
+     "0.95": 1.04
+    }
+   }
+  ],
+  "density_quantiles": {
+   "0.2": 0.0913,
+   "0.4": 0.117,
+   "0.6": 0.181,
+   "0.8": 0.352,
+   "0.95": 1.04
+  },
+  "top_cells": {
+   "village": 944143,
+   "hamlet": 777882,
+   "town": 74980,
+   "suburb": 50726,
+   "neighbourhood": 87135,
+   "farm": 77877,
+   "other": 6645,
+   "isolated_dwelling": 140869,
+   "quarter": 36374
+  },
+  "pmtiles_bytes": 45170999,
+  "pmtiles_checksum": "1220179dc6a58a116d5df81aa5388ad9c94b3bce614329c678700c9df851e086777a"
+ }
+}

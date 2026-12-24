@@ -1,0 +1,430 @@
+{
+ "layer": "pois",
+ "url": "https://data.openstreetmap.us/layercake/pois.parquet",
+ "etag": "c3da88e566ea3ea2b06210109b2cf0eb-909",
+ "last_modified": "2026-12-13T15:28:56Z",
+ "size": 4764650109,
+ "checksum": "1220ba1c1679dd8e1dc8d8ffe2ee23310582600ffa65375e0c6cb2453c8a2ee96bdd",
+ "description_json": {
+  "url": "https://data.openstreetmap.us/layercake/pois.description.json",
+  "etag": "fd63a906526fa756c0dad8e23bf485e8",
+  "size": 20816,
+  "checksum": "12201bec297872efd265c0c998b7fa365e822ce2c94edadf066e25c8dd23bea1a4a7"
+ },
+ "measured": "2026-12-24T21:53:05Z",
+ "row_count": 63095072,
+ "row_groups": 1,
+ "schema": [
+  [
+   "type",
+   "VARCHAR"
+  ],
+  [
+   "id",
+   "BIGINT"
+  ],
+  [
+   "amenity",
+   "VARCHAR"
+  ],
+  [
+   "attraction",
+   "VARCHAR"
+  ],
+  [
+   "club",
+   "VARCHAR"
+  ],
+  [
+   "craft",
+   "VARCHAR"
+  ],
+  [
+   "education",
+   "VARCHAR"
+  ],
+  [
+   "healthcare",
+   "VARCHAR"
+  ],
+  [
+   "historic",
+   "VARCHAR"
+  ],
+  [
+   "leisure",
+   "VARCHAR"
+  ],
+  [
+   "office",
+   "VARCHAR"
+  ],
+  [
+   "playground",
+   "VARCHAR"
+  ],
+  [
+   "shop",
+   "VARCHAR"
+  ],
+  [
+   "tourism",
+   "VARCHAR"
+  ],
+  [
+   "landuse",
+   "VARCHAR"
+  ],
+  [
+   "natural",
+   "VARCHAR"
+  ],
+  [
+   "name",
+   "VARCHAR[]"
+  ],
+  [
+   "names",
+   "MAP(VARCHAR, VARCHAR[])"
+  ],
+  [
+   "official_name",
+   "VARCHAR[]"
+  ],
+  [
+   "official_names",
+   "MAP(VARCHAR, VARCHAR[])"
+  ],
+  [
+   "old_name",
+   "VARCHAR[]"
+  ],
+  [
+   "old_names",
+   "MAP(VARCHAR, VARCHAR[])"
+  ],
+  [
+   "alt_name",
+   "VARCHAR[]"
+  ],
+  [
+   "alt_names",
+   "MAP(VARCHAR, VARCHAR[])"
+  ],
+  [
+   "short_name",
+   "VARCHAR[]"
+  ],
+  [
+   "short_names",
+   "MAP(VARCHAR, VARCHAR[])"
+  ],
+  [
+   "brand",
+   "VARCHAR"
+  ],
+  [
+   "brand:wikidata",
+   "VARCHAR"
+  ],
+  [
+   "operator",
+   "VARCHAR"
+  ],
+  [
+   "operator:wikidata",
+   "VARCHAR"
+  ],
+  [
+   "phone",
+   "VARCHAR"
+  ],
+  [
+   "email",
+   "VARCHAR"
+  ],
+  [
+   "website",
+   "VARCHAR"
+  ],
+  [
+   "wikidata",
+   "VARCHAR"
+  ],
+  [
+   "wikipedia",
+   "VARCHAR"
+  ],
+  [
+   "access",
+   "VARCHAR"
+  ],
+  [
+   "bar",
+   "VARCHAR"
+  ],
+  [
+   "bicycle_parking",
+   "VARCHAR"
+  ],
+  [
+   "building",
+   "VARCHAR"
+  ],
+  [
+   "check_date",
+   "VARCHAR"
+  ],
+  [
+   "check_dates",
+   "MAP(VARCHAR, VARCHAR)"
+  ],
+  [
+   "cuisine",
+   "VARCHAR[]"
+  ],
+  [
+   "foods",
+   "MAP(VARCHAR, VARCHAR)"
+  ],
+  [
+   "drinks",
+   "MAP(VARCHAR, VARCHAR)"
+  ],
+  [
+   "diets",
+   "MAP(VARCHAR, VARCHAR)"
+  ],
+  [
+   "denomination",
+   "VARCHAR"
+  ],
+  [
+   "description",
+   "VARCHAR"
+  ],
+  [
+   "emergency",
+   "VARCHAR"
+  ],
+  [
+   "fountain",
+   "VARCHAR"
+  ],
+  [
+   "healthcare:speciality",
+   "VARCHAR"
+  ],
+  [
+   "heritage",
+   "VARCHAR"
+  ],
+  [
+   "nursery",
+   "VARCHAR"
+  ],
+  [
+   "opening_hours",
+   "VARCHAR"
+  ],
+  [
+   "preschool",
+   "VARCHAR"
+  ],
+  [
+   "recycling_type",
+   "VARCHAR"
+  ],
+  [
+   "religion",
+   "VARCHAR"
+  ],
+  [
+   "self_service",
+   "VARCHAR"
+  ],
+  [
+   "shelter",
+   "VARCHAR"
+  ],
+  [
+   "social_facility",
+   "VARCHAR"
+  ],
+  [
+   "social_facility:for",
+   "VARCHAR"
+  ],
+  [
+   "source",
+   "VARCHAR"
+  ],
+  [
+   "sport",
+   "VARCHAR"
+  ],
+  [
+   "wheelchair",
+   "VARCHAR"
+  ],
+  [
+   "version",
+   "UINTEGER"
+  ],
+  [
+   "timestamp",
+   "TIMESTAMP WITH TIME ZONE"
+  ],
+  [
+   "bbox",
+   "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+  ],
+  [
+   "geometry",
+   "GEOMETRY('OGC:CRS84')"
+  ]
+ ],
+ "geo": {
+  "version": "1.0.0",
+  "primary_column": "geometry",
+  "columns": {
+   "geometry": {
+    "encoding": "WKB",
+    "geometry_types": [
+     "Point",
+     "Polygon",
+     "MultiPolygon"
+    ],
+    "bbox": [
+     -180.0,
+     -89.9990959,
+     180.0,
+     90.0
+    ]
+   }
+  }
+ },
+ "edited_min": "2006-06-03T23:38:56Z",
+ "edited_max": "2026-12-03T12:59:17Z",
+ "overview": {
+  "layer": "pois",
+  "features_gridded": 63094640,
+  "class_totals": {
+   "amenity": 35457518,
+   "leisure": 11946893,
+   "shop": 7237046,
+   "tourism": 4062216,
+   "historic": 1979326,
+   "office": 1413272,
+   "other": 998369
+  },
+  "bands": [
+   {
+    "cell_degrees": 2.0,
+    "minzoom": 0,
+    "maxzoom": 2,
+    "cells": 4879,
+    "top_counts": {
+     "amenity": 3690,
+     "leisure": 432,
+     "shop": 48,
+     "tourism": 336,
+     "historic": 288,
+     "office": 67,
+     "other": 18
+    },
+    "density_quantiles": {
+     "0.2": 0.000548,
+     "0.4": 0.00487,
+     "0.6": 0.0304,
+     "0.8": 0.178,
+     "0.95": 1.4
+    }
+   },
+   {
+    "cell_degrees": 0.5,
+    "minzoom": 3,
+    "maxzoom": 4,
+    "cells": 45621,
+    "top_counts": {
+     "amenity": 32117,
+     "leisure": 5179,
+     "shop": 752,
+     "tourism": 4541,
+     "other": 479,
+     "historic": 2134,
+     "office": 419
+    },
+    "density_quantiles": {
+     "0.2": 0.00198,
+     "0.4": 0.0107,
+     "0.6": 0.0472,
+     "0.8": 0.232,
+     "0.95": 2.26
+    }
+   },
+   {
+    "cell_degrees": 0.125,
+    "minzoom": 5,
+    "maxzoom": 6,
+    "cells": 351071,
+    "top_counts": {
+     "amenity": 231155,
+     "tourism": 35638,
+     "shop": 7613,
+     "leisure": 48529,
+     "other": 8155,
+     "historic": 17486,
+     "office": 2495
+    },
+    "density_quantiles": {
+     "0.2": 0.0114,
+     "0.4": 0.0335,
+     "0.6": 0.104,
+     "0.8": 0.451,
+     "0.95": 4.56
+    }
+   },
+   {
+    "cell_degrees": 0.03125,
+    "minzoom": 7,
+    "maxzoom": 8,
+    "cells": 1750279,
+    "top_counts": {
+     "amenity": 1082735,
+     "leisure": 281053,
+     "shop": 47633,
+     "tourism": 176532,
+     "historic": 108620,
+     "office": 13539,
+     "other": 40167
+    },
+    "density_quantiles": {
+     "0.2": 0.108,
+     "0.4": 0.222,
+     "0.6": 0.55,
+     "0.8": 2.14,
+     "0.95": 14.9
+    }
+   }
+  ],
+  "density_quantiles": {
+   "0.2": 0.108,
+   "0.4": 0.222,
+   "0.6": 0.55,
+   "0.8": 2.14,
+   "0.95": 14.9
+  },
+  "top_cells": {
+   "amenity": 1349697,
+   "leisure": 335193,
+   "shop": 56046,
+   "tourism": 217047,
+   "historic": 128528,
+   "office": 16520,
+   "other": 48819
+  },
+  "pmtiles_bytes": 63299598,
+  "pmtiles_checksum": "1220e165fbe2f20c81717272356747c3aa0cbc48cb1c1ea293d82a67597422e0e3fd"
+ }
+}

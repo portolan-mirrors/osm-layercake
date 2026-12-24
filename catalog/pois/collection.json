@@ -1,0 +1,676 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/contacts/v1.0.0/schema.json"
+  ],
+  "id": "pois",
+  "title": "OpenStreetMap Points of interest",
+  "description": "Points of interest: businesses, tourist attractions, and other places people go, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 63,095,072 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Columns map one to one to OSM tags. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
+  "license": "ODbL-1.0",
+  "keywords": [
+    "OpenStreetMap",
+    "OSM",
+    "Layercake",
+    "points of interest",
+    "GeoParquet",
+    "global",
+    "ODbL",
+    "license:share-alike"
+  ],
+  "providers": [
+    {
+      "name": "OpenStreetMap contributors",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.openstreetmap.org/copyright",
+      "description": "The volunteers who map OpenStreetMap. The OpenStreetMap Foundation publishes the database under the Open Database License 1.0."
+    },
+    {
+      "name": "OpenStreetMap US",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://layercake.openstreetmap.us/",
+      "description": "Builds Layercake: extracts the thematic layers from the OSM planet file with DuckDB and duckdb-osmium, writes them as GeoParquet and serves them at data.openstreetmap.us."
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/osm-layercake",
+      "email": "nissim@radiant.earth",
+      "description": "Maintains this catalog: the STAC metadata, the measured sizes and checksums, the density overview tiles and styles, and the documentation. It hosts none of the Layercake files."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Portolan Mirrors",
+      "organization": "Portolan Mirrors",
+      "emails": [
+        {
+          "value": "nissim@radiant.earth"
+        }
+      ],
+      "links": [
+        {
+          "rel": "about",
+          "href": "https://source.coop/portolan-mirrors/osm-layercake",
+          "type": "text/html"
+        }
+      ],
+      "roles": [
+        "host",
+        "maintainer"
+      ]
+    }
+  ],
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0. Layercake by OpenStreetMap US.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -89.9990959,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2006-06-03T23:38:56Z",
+          "2026-12-03T12:59:17Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-24T21:53:05Z",
+  "layercake:source_updated": "2026-12-13T15:28:56Z",
+  "layercake:etag": "c3da88e566ea3ea2b06210109b2cf0eb-909",
+  "table:row_count": 63095072,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "type",
+      "type": "VARCHAR",
+      "description": "OSM element type the feature was built from: `node`, `way` or `relation`."
+    },
+    {
+      "name": "id",
+      "type": "BIGINT",
+      "description": "OSM element id. Unique only together with `type`: way 5 and node 5 are different elements. The element is at `https://www.openstreetmap.org/<type>/<id>`."
+    },
+    {
+      "name": "amenity",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`amenity`](https://wiki.openstreetmap.org/wiki/Key:amenity), copied verbatim."
+    },
+    {
+      "name": "attraction",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`attraction`](https://wiki.openstreetmap.org/wiki/Key:attraction), copied verbatim."
+    },
+    {
+      "name": "club",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`club`](https://wiki.openstreetmap.org/wiki/Key:club), copied verbatim."
+    },
+    {
+      "name": "craft",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`craft`](https://wiki.openstreetmap.org/wiki/Key:craft), copied verbatim."
+    },
+    {
+      "name": "education",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`education`](https://wiki.openstreetmap.org/wiki/Key:education), copied verbatim."
+    },
+    {
+      "name": "healthcare",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`healthcare`](https://wiki.openstreetmap.org/wiki/Key:healthcare), copied verbatim."
+    },
+    {
+      "name": "historic",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`historic`](https://wiki.openstreetmap.org/wiki/Key:historic), copied verbatim."
+    },
+    {
+      "name": "leisure",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`leisure`](https://wiki.openstreetmap.org/wiki/Key:leisure), copied verbatim."
+    },
+    {
+      "name": "office",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`office`](https://wiki.openstreetmap.org/wiki/Key:office), copied verbatim."
+    },
+    {
+      "name": "playground",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`playground`](https://wiki.openstreetmap.org/wiki/Key:playground), copied verbatim."
+    },
+    {
+      "name": "shop",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`shop`](https://wiki.openstreetmap.org/wiki/Key:shop), copied verbatim."
+    },
+    {
+      "name": "tourism",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`tourism`](https://wiki.openstreetmap.org/wiki/Key:tourism), copied verbatim."
+    },
+    {
+      "name": "landuse",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`landuse`](https://wiki.openstreetmap.org/wiki/Key:landuse), copied verbatim."
+    },
+    {
+      "name": "natural",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`natural`](https://wiki.openstreetmap.org/wiki/Key:natural), copied verbatim."
+    },
+    {
+      "name": "name",
+      "type": "VARCHAR[]",
+      "description": "Value of the OSM tag [`name`](https://wiki.openstreetmap.org/wiki/Key:name), split on `;` into a list of trimmed values (OSM's multi-value separator)."
+    },
+    {
+      "name": "names",
+      "type": "MAP(VARCHAR, VARCHAR[])",
+      "description": "Every `name:*` tag as a map from the key suffix to the value split on `;`. For `name:*` name tags the suffix is usually a language code: `name:fr` becomes key `fr`. See [`name`](https://wiki.openstreetmap.org/wiki/Key:name)."
+    },
+    {
+      "name": "official_name",
+      "type": "VARCHAR[]",
+      "description": "Value of the OSM tag [`official_name`](https://wiki.openstreetmap.org/wiki/Key:official_name), split on `;` into a list of trimmed values (OSM's multi-value separator)."
+    },
+    {
+      "name": "official_names",
+      "type": "MAP(VARCHAR, VARCHAR[])",
+      "description": "Every `official_name:*` tag as a map from the key suffix to the value split on `;`. For `official_name:*` name tags the suffix is usually a language code: `official_name:fr` becomes key `fr`. See [`official_name`](https://wiki.openstreetmap.org/wiki/Key:official_name)."
+    },
+    {
+      "name": "old_name",
+      "type": "VARCHAR[]",
+      "description": "Value of the OSM tag [`old_name`](https://wiki.openstreetmap.org/wiki/Key:old_name), split on `;` into a list of trimmed values (OSM's multi-value separator)."
+    },
+    {
+      "name": "old_names",
+      "type": "MAP(VARCHAR, VARCHAR[])",
+      "description": "Every `old_name:*` tag as a map from the key suffix to the value split on `;`. For `old_name:*` name tags the suffix is usually a language code: `old_name:fr` becomes key `fr`. See [`old_name`](https://wiki.openstreetmap.org/wiki/Key:old_name)."
+    },
+    {
+      "name": "alt_name",
+      "type": "VARCHAR[]",
+      "description": "Value of the OSM tag [`alt_name`](https://wiki.openstreetmap.org/wiki/Key:alt_name), split on `;` into a list of trimmed values (OSM's multi-value separator)."
+    },
+    {
+      "name": "alt_names",
+      "type": "MAP(VARCHAR, VARCHAR[])",
+      "description": "Every `alt_name:*` tag as a map from the key suffix to the value split on `;`. For `alt_name:*` name tags the suffix is usually a language code: `alt_name:fr` becomes key `fr`. See [`alt_name`](https://wiki.openstreetmap.org/wiki/Key:alt_name)."
+    },
+    {
+      "name": "short_name",
+      "type": "VARCHAR[]",
+      "description": "Value of the OSM tag [`short_name`](https://wiki.openstreetmap.org/wiki/Key:short_name), split on `;` into a list of trimmed values (OSM's multi-value separator)."
+    },
+    {
+      "name": "short_names",
+      "type": "MAP(VARCHAR, VARCHAR[])",
+      "description": "Every `short_name:*` tag as a map from the key suffix to the value split on `;`. For `short_name:*` name tags the suffix is usually a language code: `short_name:fr` becomes key `fr`. See [`short_name`](https://wiki.openstreetmap.org/wiki/Key:short_name)."
+    },
+    {
+      "name": "brand",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`brand`](https://wiki.openstreetmap.org/wiki/Key:brand), copied verbatim."
+    },
+    {
+      "name": "brand:wikidata",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`brand:wikidata`](https://wiki.openstreetmap.org/wiki/Key:brand:wikidata), copied verbatim."
+    },
+    {
+      "name": "operator",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`operator`](https://wiki.openstreetmap.org/wiki/Key:operator), copied verbatim."
+    },
+    {
+      "name": "operator:wikidata",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`operator:wikidata`](https://wiki.openstreetmap.org/wiki/Key:operator:wikidata), copied verbatim."
+    },
+    {
+      "name": "phone",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`phone`](https://wiki.openstreetmap.org/wiki/Key:phone), copied verbatim."
+    },
+    {
+      "name": "email",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`email`](https://wiki.openstreetmap.org/wiki/Key:email), copied verbatim."
+    },
+    {
+      "name": "website",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`website`](https://wiki.openstreetmap.org/wiki/Key:website), copied verbatim."
+    },
+    {
+      "name": "wikidata",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`wikidata`](https://wiki.openstreetmap.org/wiki/Key:wikidata), copied verbatim."
+    },
+    {
+      "name": "wikipedia",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`wikipedia`](https://wiki.openstreetmap.org/wiki/Key:wikipedia), copied verbatim."
+    },
+    {
+      "name": "access",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`access`](https://wiki.openstreetmap.org/wiki/Key:access), copied verbatim."
+    },
+    {
+      "name": "bar",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`bar`](https://wiki.openstreetmap.org/wiki/Key:bar), copied verbatim."
+    },
+    {
+      "name": "bicycle_parking",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`bicycle_parking`](https://wiki.openstreetmap.org/wiki/Key:bicycle_parking), copied verbatim."
+    },
+    {
+      "name": "building",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`building`](https://wiki.openstreetmap.org/wiki/Key:building), copied verbatim."
+    },
+    {
+      "name": "check_date",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`check_date`](https://wiki.openstreetmap.org/wiki/Key:check_date), copied verbatim."
+    },
+    {
+      "name": "check_dates",
+      "type": "MAP(VARCHAR, VARCHAR)",
+      "description": "Every `check_date:*` tag as a map from the key suffix to the raw value: `check_date:x` becomes key `x`. See [`check_date`](https://wiki.openstreetmap.org/wiki/Key:check_date)."
+    },
+    {
+      "name": "cuisine",
+      "type": "VARCHAR[]",
+      "description": "Value of the OSM tag [`cuisine`](https://wiki.openstreetmap.org/wiki/Key:cuisine), split on `;` into a list of trimmed values (OSM's multi-value separator)."
+    },
+    {
+      "name": "foods",
+      "type": "MAP(VARCHAR, VARCHAR)",
+      "description": "Every `food:*` tag as a map from the key suffix to the raw value: `food:x` becomes key `x`. See [`food`](https://wiki.openstreetmap.org/wiki/Key:food)."
+    },
+    {
+      "name": "drinks",
+      "type": "MAP(VARCHAR, VARCHAR)",
+      "description": "Every `drink:*` tag as a map from the key suffix to the raw value: `drink:x` becomes key `x`. See [`drink`](https://wiki.openstreetmap.org/wiki/Key:drink)."
+    },
+    {
+      "name": "diets",
+      "type": "MAP(VARCHAR, VARCHAR)",
+      "description": "Every `diet:*` tag as a map from the key suffix to the raw value: `diet:x` becomes key `x`. See [`diet`](https://wiki.openstreetmap.org/wiki/Key:diet)."
+    },
+    {
+      "name": "denomination",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`denomination`](https://wiki.openstreetmap.org/wiki/Key:denomination), copied verbatim."
+    },
+    {
+      "name": "description",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`description`](https://wiki.openstreetmap.org/wiki/Key:description), copied verbatim."
+    },
+    {
+      "name": "emergency",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`emergency`](https://wiki.openstreetmap.org/wiki/Key:emergency), copied verbatim."
+    },
+    {
+      "name": "fountain",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`fountain`](https://wiki.openstreetmap.org/wiki/Key:fountain), copied verbatim."
+    },
+    {
+      "name": "healthcare:speciality",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`healthcare:speciality`](https://wiki.openstreetmap.org/wiki/Key:healthcare:speciality), copied verbatim."
+    },
+    {
+      "name": "heritage",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`heritage`](https://wiki.openstreetmap.org/wiki/Key:heritage), copied verbatim."
+    },
+    {
+      "name": "nursery",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`nursery`](https://wiki.openstreetmap.org/wiki/Key:nursery), copied verbatim."
+    },
+    {
+      "name": "opening_hours",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`opening_hours`](https://wiki.openstreetmap.org/wiki/Key:opening_hours), copied verbatim."
+    },
+    {
+      "name": "preschool",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`preschool`](https://wiki.openstreetmap.org/wiki/Key:preschool), copied verbatim."
+    },
+    {
+      "name": "recycling_type",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`recycling_type`](https://wiki.openstreetmap.org/wiki/Key:recycling_type), copied verbatim."
+    },
+    {
+      "name": "religion",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`religion`](https://wiki.openstreetmap.org/wiki/Key:religion), copied verbatim."
+    },
+    {
+      "name": "self_service",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`self_service`](https://wiki.openstreetmap.org/wiki/Key:self_service), copied verbatim."
+    },
+    {
+      "name": "shelter",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`shelter`](https://wiki.openstreetmap.org/wiki/Key:shelter), copied verbatim."
+    },
+    {
+      "name": "social_facility",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`social_facility`](https://wiki.openstreetmap.org/wiki/Key:social_facility), copied verbatim."
+    },
+    {
+      "name": "social_facility:for",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`social_facility:for`](https://wiki.openstreetmap.org/wiki/Key:social_facility:for), copied verbatim."
+    },
+    {
+      "name": "source",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`source`](https://wiki.openstreetmap.org/wiki/Key:source), copied verbatim."
+    },
+    {
+      "name": "sport",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`sport`](https://wiki.openstreetmap.org/wiki/Key:sport), copied verbatim."
+    },
+    {
+      "name": "wheelchair",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`wheelchair`](https://wiki.openstreetmap.org/wiki/Key:wheelchair), copied verbatim."
+    },
+    {
+      "name": "version",
+      "type": "UINTEGER",
+      "description": "Version number of the OSM element in this snapshot; it goes up by one with each edit."
+    },
+    {
+      "name": "timestamp",
+      "type": "TIMESTAMP WITH TIME ZONE",
+      "description": "UTC time of the last edit to the OSM element in this snapshot."
+    },
+    {
+      "name": "bbox",
+      "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)",
+      "description": "Bounding box of `geometry` as float32 xmin, ymin, xmax, ymax. Layercake writes it so a reader can skip row groups with a bbox filter before it decodes any geometry."
+    },
+    {
+      "name": "geometry",
+      "type": "GEOMETRY('OGC:CRS84')",
+      "description": "Feature geometry, WKB, in OGC:CRS84 (longitude, latitude). Built by duckdb-osmium from the OSM element: a node is a Point, a way a LineString or a (Multi)Polygon, a multipolygon relation a (Multi)Polygon. Can be NULL when geometry construction failed (Layercake v0.4.0)."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.openstreetmap.us/layercake/pois.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Layercake pois.parquet (GeoParquet 1.0, at data.openstreetmap.us)",
+      "description": "The whole layer, linked in place at OpenStreetMap US. Layercake replaces the file when it rebuilds; `file:size` and `file:checksum` are the values measured on the date in `updated`.",
+      "file:size": 4764650109,
+      "file:checksum": "1220ba1c1679dd8e1dc8d8ffe2ee23310582600ffa65375e0c6cb2453c8a2ee96bdd",
+      "table:row_count": 63095072,
+      "table:primary_geometry": "geometry"
+    },
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "title": "Item mirror (stac-geoparquet)",
+      "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
+      "file:size": 23430,
+      "file:checksum": "1220e6910634426d46c4f9c73576f1d517d32a93bebc30fb48c5c5c71dfd4e69db21"
+    },
+    "overview": {
+      "href": "./overview.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Feature-density overview (PMTiles, derived)",
+      "description": "Square grid cells with feature counts, built by this catalog from the GeoParquet: 2.0° / 0.5° / 0.125° / 0.03125° cells for zooms 0–2, 3–4, 5–6, 7–8. Layer `overview`, attributes `n`, `d`, `yr` and `top`/`top_share` or `share`. Not the features themselves.",
+      "pmtiles:layers": [
+        "overview"
+      ],
+      "file:size": 63299598,
+      "file:checksum": "1220e165fbe2f20c81717272356747c3aa0cbc48cb1c1ea293d82a67597422e0e3fd"
+    },
+    "style-density": {
+      "href": "./styles/density.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "title": "Points of interest per square kilometre",
+      "description": "Features per km² in each grid cell, in 6 classes cut near the 20th, 40th, 60th, 80th and 95th percentiles of the coarsest (2°) grid, so cells read darker as you zoom in to the finer grids. A feature counts in the cell that holds the centre of its bounding box. Density reflects mapping effort as much as the world: see the known limitations.",
+      "file:size": 950,
+      "file:checksum": "12203dced2d14b8c3779af06b16c72bcca188be9b5088b6302e3eb8506d365cbc396"
+    },
+    "style-edit-recency": {
+      "href": "./styles/edit-recency.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Mean year of last edit",
+      "description": "The mean `timestamp` of the cell's features, as a year: red where the features were last touched before 2012, blue where they were edited since 2024. Old does not mean wrong, but it marks where nobody has checked the map in a long time.",
+      "file:size": 915,
+      "file:checksum": "1220c5200a4f13f0919bd3f442f0ac2df9551edee344371c1cd0f897c608d3a34afb"
+    },
+    "style-dominant-kind": {
+      "href": "./styles/dominant-kind.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Most common POI key",
+      "description": "Which top-level key is most common among the cell's POIs. A POI with several keys counts once, under the first of amenity, shop, tourism, leisure, historic, office, craft, healthcare; `other` covers attraction, club, education and playground.",
+      "file:size": 1006,
+      "file:checksum": "1220521d8d48fa4d70efb4d1d8331a320e61bcbf30b9d821e9328316ad935b42bd3f"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Thumbnail of the default style",
+      "description": "The density style rendered over a light basemap at full extent.",
+      "file:size": 410762,
+      "file:checksum": "12202bb37c4ed4c7cbe455e25d8f1d709ee10f4c5036bff20c647787734961a5a170"
+    },
+    "metadata": {
+      "href": "https://data.openstreetmap.us/layercake/pois.description.json",
+      "type": "application/json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Layercake pois.description.json",
+      "description": "The Parquet schema, GeoParquet metadata and row count Layercake writes beside the file.",
+      "file:size": 20816,
+      "file:checksum": "12201bec297872efd265c0c998b7fa365e822ce2c94edadf066e25c8dd23bea1a4a7"
+    },
+    "source-sql": {
+      "href": "https://raw.githubusercontent.com/osmus/layercake/613790e2de2cfd071511cd91655f5b103681c9a6/sql/pois.sql",
+      "type": "text/plain",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Layercake sql/pois.sql at 613790e",
+      "description": "The DuckDB query that selects the features and builds each column, at the upstream commit this catalog last read. The column descriptions here are read from it.",
+      "file:size": 4677,
+      "file:checksum": "1220f4eb54684182910e03a4f275e24ee4f6828e3905bd58900a5583baddbb18536f"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Layercake"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Layercake"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osm-layercake/pois/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Points of interest"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://layercake.openstreetmap.us/layers/pois/",
+      "type": "text/html",
+      "title": "Layercake Points of interest layer page (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "type": "text/html",
+      "title": "Open Data Commons Open Database License (ODbL) 1.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./overview.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Feature-density overview",
+      "pmtiles:layers": [
+        "overview"
+      ]
+    },
+    {
+      "rel": "related",
+      "href": "../addresses/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Addresses"
+    },
+    {
+      "rel": "related",
+      "href": "../boundaries/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Boundaries"
+    },
+    {
+      "rel": "related",
+      "href": "../buildings/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Buildings"
+    },
+    {
+      "rel": "related",
+      "href": "../highways/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Highways"
+    },
+    {
+      "rel": "related",
+      "href": "../parks/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Parks"
+    },
+    {
+      "rel": "related",
+      "href": "../settlements/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Settlements"
+    },
+    {
+      "rel": "related",
+      "href": "../waterways/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Waterways"
+    },
+    {
+      "rel": "related",
+      "href": "../wetlands/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Wetlands"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osm-layercake/pois/collection.json",
+      "type": "text/html",
+      "title": "OpenStreetMap Points of interest in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osm-layercake",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osm-layercake/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osm-layercake",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "item",
+      "href": "./pois-current/pois-current.json",
+      "type": "application/geo+json",
+      "title": "Points of interest: the current Layercake file"
+    }
+  ]
+}

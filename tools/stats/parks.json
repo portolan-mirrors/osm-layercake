@@ -1,0 +1,260 @@
+{
+ "layer": "parks",
+ "url": "https://data.openstreetmap.us/layercake/parks.parquet",
+ "etag": "4ed78acfb5ecf04ea5184747b63ae3f3-137",
+ "last_modified": "2026-12-13T15:24:22Z",
+ "size": 714111244,
+ "checksum": "1220d5ff3c22aba53eb4dc0404a34b732e1bc703e5157fd04536c4032ba826b21000",
+ "description_json": {
+  "url": "https://data.openstreetmap.us/layercake/parks.description.json",
+  "etag": "8df1ff2f52af13df2d86ca799c2685e1",
+  "size": 9732,
+  "checksum": "12201d2092b1a4958d8b66b75d46d5ae2c125a15fcb3d09b76a126cc11b52cae6f58"
+ },
+ "measured": "2026-12-24T21:52:59Z",
+ "row_count": 1514077,
+ "row_groups": 1,
+ "schema": [
+  [
+   "type",
+   "VARCHAR"
+  ],
+  [
+   "id",
+   "BIGINT"
+  ],
+  [
+   "boundary",
+   "VARCHAR"
+  ],
+  [
+   "protected_area",
+   "VARCHAR"
+  ],
+  [
+   "leisure",
+   "VARCHAR"
+  ],
+  [
+   "name",
+   "VARCHAR[]"
+  ],
+  [
+   "names",
+   "MAP(VARCHAR, VARCHAR[])"
+  ],
+  [
+   "short_name",
+   "VARCHAR[]"
+  ],
+  [
+   "short_names",
+   "MAP(VARCHAR, VARCHAR[])"
+  ],
+  [
+   "official_name",
+   "VARCHAR[]"
+  ],
+  [
+   "official_names",
+   "MAP(VARCHAR, VARCHAR[])"
+  ],
+  [
+   "protect_class",
+   "VARCHAR"
+  ],
+  [
+   "protection_title",
+   "VARCHAR"
+  ],
+  [
+   "protected",
+   "VARCHAR"
+  ],
+  [
+   "iucn_level",
+   "VARCHAR"
+  ],
+  [
+   "access",
+   "VARCHAR"
+  ],
+  [
+   "operator",
+   "VARCHAR"
+  ],
+  [
+   "operator:type",
+   "VARCHAR"
+  ],
+  [
+   "owner",
+   "VARCHAR"
+  ],
+  [
+   "ownership",
+   "VARCHAR"
+  ],
+  [
+   "start_date",
+   "VARCHAR"
+  ],
+  [
+   "related_law",
+   "VARCHAR"
+  ],
+  [
+   "website",
+   "VARCHAR"
+  ],
+  [
+   "wikidata",
+   "VARCHAR"
+  ],
+  [
+   "wikipedia",
+   "VARCHAR"
+  ],
+  [
+   "version",
+   "UINTEGER"
+  ],
+  [
+   "timestamp",
+   "TIMESTAMP WITH TIME ZONE"
+  ],
+  [
+   "bbox",
+   "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+  ],
+  [
+   "geometry",
+   "GEOMETRY('OGC:CRS84')"
+  ]
+ ],
+ "geo": {
+  "version": "1.0.0",
+  "primary_column": "geometry",
+  "columns": {
+   "geometry": {
+    "encoding": "WKB",
+    "geometry_types": [
+     "Point",
+     "Polygon",
+     "MultiPolygon"
+    ],
+    "bbox": [
+     -180.0,
+     -77.8458972,
+     180.0,
+     86.3402692
+    ]
+   }
+  }
+ },
+ "edited_min": "2006-09-19T00:38:19Z",
+ "edited_max": "2026-12-03T12:57:49Z",
+ "overview": {
+  "layer": "parks",
+  "features_gridded": 1513883,
+  "class_totals": {
+   "park": 1307136,
+   "protected_area": 130201,
+   "nature_reserve": 71921,
+   "national_park": 4625
+  },
+  "bands": [
+   {
+    "cell_degrees": 2.0,
+    "minzoom": 0,
+    "maxzoom": 2,
+    "cells": 3942,
+    "top_counts": {
+     "park": 2899,
+     "protected_area": 783,
+     "nature_reserve": 158,
+     "national_park": 102
+    },
+    "density_quantiles": {
+     "0.2": 8.09e-05,
+     "0.4": 0.000364,
+     "0.6": 0.00178,
+     "0.8": 0.00896,
+     "0.95": 0.0497
+    }
+   },
+   {
+    "cell_degrees": 0.5,
+    "minzoom": 3,
+    "maxzoom": 4,
+    "cells": 28877,
+    "top_counts": {
+     "park": 20842,
+     "protected_area": 5387,
+     "nature_reserve": 1848,
+     "national_park": 800
+    },
+    "density_quantiles": {
+     "0.2": 0.000659,
+     "0.4": 0.00179,
+     "0.6": 0.00537,
+     "0.8": 0.0182,
+     "0.95": 0.092
+    }
+   },
+   {
+    "cell_degrees": 0.125,
+    "minzoom": 5,
+    "maxzoom": 6,
+    "cells": 141685,
+    "top_counts": {
+     "park": 98101,
+     "nature_reserve": 11655,
+     "protected_area": 29413,
+     "national_park": 2516
+    },
+    "density_quantiles": {
+     "0.2": 0.00664,
+     "0.4": 0.0119,
+     "0.6": 0.0234,
+     "0.8": 0.0612,
+     "0.95": 0.273
+    }
+   },
+   {
+    "cell_degrees": 0.03125,
+    "minzoom": 7,
+    "maxzoom": 8,
+    "cells": 390902,
+    "top_counts": {
+     "nature_reserve": 34012,
+     "park": 277046,
+     "protected_area": 76004,
+     "national_park": 3840
+    },
+    "density_quantiles": {
+     "0.2": 0.103,
+     "0.4": 0.125,
+     "0.6": 0.21,
+     "0.8": 0.446,
+     "0.95": 1.59
+    }
+   }
+  ],
+  "density_quantiles": {
+   "0.2": 0.103,
+   "0.4": 0.125,
+   "0.6": 0.21,
+   "0.8": 0.446,
+   "0.95": 1.59
+  },
+  "top_cells": {
+   "park": 398888,
+   "protected_area": 111587,
+   "nature_reserve": 47673,
+   "national_park": 7258
+  },
+  "pmtiles_bytes": 16789286,
+  "pmtiles_checksum": "1220c9485ca601b297595965e542c92ce3d992ad1174fce7c75f81fbadbe08401464"
+ }
+}

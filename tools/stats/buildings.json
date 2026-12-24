@@ -1,0 +1,224 @@
+{
+ "layer": "buildings",
+ "url": "https://data.openstreetmap.us/layercake/buildings.parquet",
+ "etag": "ef954a8af5c7c763149b47d36390ed81-8853",
+ "last_modified": "2026-12-13T15:45:20Z",
+ "size": 46411220380,
+ "checksum": "122036c9c927b1f6f02304fe1cc5ca9d3dabc6a3deda602fc6c48d54d6e4dc86b454",
+ "description_json": {
+  "url": "https://data.openstreetmap.us/layercake/buildings.description.json",
+  "etag": "4b45e1efcb738936cb391ecca3b6e263",
+  "size": 5507,
+  "checksum": "12200bee3b89c52d1e7d285993f14e8dc1a7401e79391486fe6b5bf7dd8becf16f1e"
+ },
+ "measured": "2026-12-24T21:59:58Z",
+ "row_count": 714900622,
+ "row_groups": 1,
+ "schema": [
+  [
+   "type",
+   "VARCHAR"
+  ],
+  [
+   "id",
+   "BIGINT"
+  ],
+  [
+   "building",
+   "VARCHAR"
+  ],
+  [
+   "building:levels",
+   "VARCHAR"
+  ],
+  [
+   "building:flats",
+   "VARCHAR"
+  ],
+  [
+   "building:material",
+   "VARCHAR"
+  ],
+  [
+   "building:colour",
+   "VARCHAR"
+  ],
+  [
+   "building:part",
+   "VARCHAR"
+  ],
+  [
+   "building:use",
+   "VARCHAR"
+  ],
+  [
+   "name",
+   "VARCHAR"
+  ],
+  [
+   "website",
+   "VARCHAR"
+  ],
+  [
+   "wikipedia",
+   "VARCHAR"
+  ],
+  [
+   "wikidata",
+   "VARCHAR"
+  ],
+  [
+   "height",
+   "VARCHAR"
+  ],
+  [
+   "roof:shape",
+   "VARCHAR"
+  ],
+  [
+   "roof:levels",
+   "VARCHAR"
+  ],
+  [
+   "roof:colour",
+   "VARCHAR"
+  ],
+  [
+   "roof:material",
+   "VARCHAR"
+  ],
+  [
+   "roof:orientation",
+   "VARCHAR"
+  ],
+  [
+   "roof:height",
+   "VARCHAR"
+  ],
+  [
+   "start_date",
+   "VARCHAR"
+  ],
+  [
+   "access",
+   "VARCHAR"
+  ],
+  [
+   "wheelchair",
+   "VARCHAR"
+  ],
+  [
+   "version",
+   "UINTEGER"
+  ],
+  [
+   "timestamp",
+   "TIMESTAMP WITH TIME ZONE"
+  ],
+  [
+   "bbox",
+   "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+  ],
+  [
+   "geometry",
+   "GEOMETRY('OGC:CRS84')"
+  ]
+ ],
+ "geo": {
+  "version": "1.0.0",
+  "primary_column": "geometry",
+  "columns": {
+   "geometry": {
+    "encoding": "WKB",
+    "geometry_types": [
+     "Polygon",
+     "MultiPolygon"
+    ],
+    "bbox": [
+     -179.9999966,
+     -84.2945957,
+     179.9996527,
+     83.0940018
+    ]
+   }
+  }
+ },
+ "edited_min": "2006-12-15T21:59:13Z",
+ "edited_max": "2026-12-03T12:59:17Z",
+ "overview": {
+  "layer": "buildings",
+  "features_gridded": 714899590,
+  "class_totals": {
+   "no": 565927265,
+   "yes": 148972325
+  },
+  "bands": [
+   {
+    "cell_degrees": 2.0,
+    "minzoom": 0,
+    "maxzoom": 2,
+    "cells": 4937,
+    "top_counts": null,
+    "density_quantiles": {
+     "0.2": 0.00596,
+     "0.4": 0.0556,
+     "0.6": 0.412,
+     "0.8": 2.78,
+     "0.95": 18.3
+    }
+   },
+   {
+    "cell_degrees": 0.5,
+    "minzoom": 3,
+    "maxzoom": 4,
+    "cells": 48773,
+    "top_counts": null,
+    "density_quantiles": {
+     "0.2": 0.0101,
+     "0.4": 0.0739,
+     "0.6": 0.457,
+     "0.8": 3.58,
+     "0.95": 29.6
+    }
+   },
+   {
+    "cell_degrees": 0.125,
+    "minzoom": 5,
+    "maxzoom": 6,
+    "cells": 396116,
+    "top_counts": null,
+    "density_quantiles": {
+     "0.2": 0.0328,
+     "0.4": 0.176,
+     "0.6": 1.05,
+     "0.8": 7.33,
+     "0.95": 56.6
+    }
+   },
+   {
+    "cell_degrees": 0.03125,
+    "minzoom": 7,
+    "maxzoom": 8,
+    "cells": 2400194,
+    "top_counts": null,
+    "density_quantiles": {
+     "0.2": 0.31,
+     "0.4": 1.36,
+     "0.6": 6.13,
+     "0.8": 27.8,
+     "0.95": 140.0
+    }
+   }
+  ],
+  "density_quantiles": {
+   "0.2": 0.31,
+   "0.4": 1.36,
+   "0.6": 6.13,
+   "0.8": 27.8,
+   "0.95": 140.0
+  },
+  "top_cells": null,
+  "pmtiles_bytes": 89816738,
+  "pmtiles_checksum": "12202228e2fec6ec0e2342a0e1fc621f0078098c9637b74af074e1a9a283cd71670f"
+ }
+}

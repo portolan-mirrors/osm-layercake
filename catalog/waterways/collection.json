@@ -1,0 +1,511 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/contacts/v1.0.0/schema.json"
+  ],
+  "id": "waterways",
+  "title": "OpenStreetMap Waterways",
+  "description": "Rivers, streams, canals, ditches, fairways, and other linear watercourses, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 39,705,448 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Columns map one to one to OSM tags. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
+  "license": "ODbL-1.0",
+  "keywords": [
+    "OpenStreetMap",
+    "OSM",
+    "Layercake",
+    "waterways",
+    "GeoParquet",
+    "global",
+    "ODbL",
+    "license:share-alike"
+  ],
+  "providers": [
+    {
+      "name": "OpenStreetMap contributors",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.openstreetmap.org/copyright",
+      "description": "The volunteers who map OpenStreetMap. The OpenStreetMap Foundation publishes the database under the Open Database License 1.0."
+    },
+    {
+      "name": "OpenStreetMap US",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://layercake.openstreetmap.us/",
+      "description": "Builds Layercake: extracts the thematic layers from the OSM planet file with DuckDB and duckdb-osmium, writes them as GeoParquet and serves them at data.openstreetmap.us."
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/osm-layercake",
+      "email": "nissim@radiant.earth",
+      "description": "Maintains this catalog: the STAC metadata, the measured sizes and checksums, the density overview tiles and styles, and the documentation. It hosts none of the Layercake files."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Portolan Mirrors",
+      "organization": "Portolan Mirrors",
+      "emails": [
+        {
+          "value": "nissim@radiant.earth"
+        }
+      ],
+      "links": [
+        {
+          "rel": "about",
+          "href": "https://source.coop/portolan-mirrors/osm-layercake",
+          "type": "text/html"
+        }
+      ],
+      "roles": [
+        "host",
+        "maintainer"
+      ]
+    }
+  ],
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0. Layercake by OpenStreetMap US.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -84.9994638,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2006-09-10T11:21:45Z",
+          "2026-12-03T12:57:46Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-24T21:53:16Z",
+  "layercake:source_updated": "2026-12-13T15:29:25Z",
+  "layercake:etag": "98b191ae9dd385fa944adfdd4b3208b4-1548",
+  "table:row_count": 39705448,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "type",
+      "type": "VARCHAR",
+      "description": "OSM element type the feature was built from: `node`, `way` or `relation`."
+    },
+    {
+      "name": "id",
+      "type": "BIGINT",
+      "description": "OSM element id. Unique only together with `type`: way 5 and node 5 are different elements. The element is at `https://www.openstreetmap.org/<type>/<id>`."
+    },
+    {
+      "name": "waterway",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`waterway`](https://wiki.openstreetmap.org/wiki/Key:waterway), copied verbatim."
+    },
+    {
+      "name": "name",
+      "type": "VARCHAR[]",
+      "description": "Value of the OSM tag [`name`](https://wiki.openstreetmap.org/wiki/Key:name), split on `;` into a list of trimmed values (OSM's multi-value separator)."
+    },
+    {
+      "name": "names",
+      "type": "MAP(VARCHAR, VARCHAR[])",
+      "description": "Every `name:*` tag as a map from the key suffix to the value split on `;`. For `name:*` name tags the suffix is usually a language code: `name:fr` becomes key `fr`. See [`name`](https://wiki.openstreetmap.org/wiki/Key:name)."
+    },
+    {
+      "name": "ref",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`ref`](https://wiki.openstreetmap.org/wiki/Key:ref), copied verbatim."
+    },
+    {
+      "name": "intermittent",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`intermittent`](https://wiki.openstreetmap.org/wiki/Key:intermittent), copied verbatim."
+    },
+    {
+      "name": "layer",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`layer`](https://wiki.openstreetmap.org/wiki/Key:layer), copied verbatim."
+    },
+    {
+      "name": "bridge",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`bridge`](https://wiki.openstreetmap.org/wiki/Key:bridge), copied verbatim."
+    },
+    {
+      "name": "tunnel",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`tunnel`](https://wiki.openstreetmap.org/wiki/Key:tunnel), copied verbatim."
+    },
+    {
+      "name": "access",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`access`](https://wiki.openstreetmap.org/wiki/Key:access), copied verbatim."
+    },
+    {
+      "name": "usage",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`usage`](https://wiki.openstreetmap.org/wiki/Key:usage), copied verbatim."
+    },
+    {
+      "name": "seasonal",
+      "type": "VARCHAR[]",
+      "description": "Value of the OSM tag [`seasonal`](https://wiki.openstreetmap.org/wiki/Key:seasonal), split on `;` into a list of trimmed values (OSM's multi-value separator)."
+    },
+    {
+      "name": "tidal",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`tidal`](https://wiki.openstreetmap.org/wiki/Key:tidal), copied verbatim."
+    },
+    {
+      "name": "width",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`width`](https://wiki.openstreetmap.org/wiki/Key:width), copied verbatim."
+    },
+    {
+      "name": "depth",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`depth`](https://wiki.openstreetmap.org/wiki/Key:depth), copied verbatim."
+    },
+    {
+      "name": "oneway",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`oneway`](https://wiki.openstreetmap.org/wiki/Key:oneway), copied verbatim."
+    },
+    {
+      "name": "lock",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`lock`](https://wiki.openstreetmap.org/wiki/Key:lock), copied verbatim."
+    },
+    {
+      "name": "lock_1",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`lock_name`](https://wiki.openstreetmap.org/wiki/Key:lock_name), copied verbatim. Upstream SQL also names this expression `lock`, so DuckDB renamed the duplicate; see known issues."
+    },
+    {
+      "name": "lock_2",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`lock_ref`](https://wiki.openstreetmap.org/wiki/Key:lock_ref), copied verbatim. Upstream SQL also names this expression `lock`, so DuckDB renamed the duplicate; see known issues."
+    },
+    {
+      "name": "motorboat",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`motorboat`](https://wiki.openstreetmap.org/wiki/Key:motorboat), copied verbatim."
+    },
+    {
+      "name": "ship",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`ship`](https://wiki.openstreetmap.org/wiki/Key:ship), copied verbatim."
+    },
+    {
+      "name": "sailboat",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`sailboat`](https://wiki.openstreetmap.org/wiki/Key:sailboat), copied verbatim."
+    },
+    {
+      "name": "boat",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`boat`](https://wiki.openstreetmap.org/wiki/Key:boat), copied verbatim."
+    },
+    {
+      "name": "canoe",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`canoe`](https://wiki.openstreetmap.org/wiki/Key:canoe), copied verbatim."
+    },
+    {
+      "name": "open_water",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`open_water`](https://wiki.openstreetmap.org/wiki/Key:open_water), copied verbatim."
+    },
+    {
+      "name": "narrow",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`narrow`](https://wiki.openstreetmap.org/wiki/Key:narrow), copied verbatim."
+    },
+    {
+      "name": "rapids",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`rapids`](https://wiki.openstreetmap.org/wiki/Key:rapids), copied verbatim."
+    },
+    {
+      "name": "rapids:name",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`rapids:name`](https://wiki.openstreetmap.org/wiki/Key:rapids:name), copied verbatim."
+    },
+    {
+      "name": "hazard",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`hazard`](https://wiki.openstreetmap.org/wiki/Key:hazard), copied verbatim."
+    },
+    {
+      "name": "version",
+      "type": "UINTEGER",
+      "description": "Version number of the OSM element in this snapshot; it goes up by one with each edit."
+    },
+    {
+      "name": "timestamp",
+      "type": "TIMESTAMP WITH TIME ZONE",
+      "description": "UTC time of the last edit to the OSM element in this snapshot."
+    },
+    {
+      "name": "bbox",
+      "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)",
+      "description": "Bounding box of `geometry` as float32 xmin, ymin, xmax, ymax. Layercake writes it so a reader can skip row groups with a bbox filter before it decodes any geometry."
+    },
+    {
+      "name": "geometry",
+      "type": "GEOMETRY('OGC:CRS84')",
+      "description": "Feature geometry, WKB, in OGC:CRS84 (longitude, latitude). Built by duckdb-osmium from the OSM element: a node is a Point, a way a LineString or a (Multi)Polygon, a multipolygon relation a (Multi)Polygon. Can be NULL when geometry construction failed (Layercake v0.4.0)."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.openstreetmap.us/layercake/waterways.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Layercake waterways.parquet (GeoParquet 1.0, at data.openstreetmap.us)",
+      "description": "The whole layer, linked in place at OpenStreetMap US. Layercake replaces the file when it rebuilds; `file:size` and `file:checksum` are the values measured on the date in `updated`.",
+      "file:size": 8112976402,
+      "file:checksum": "1220c6f832eaac382f825cd33240c8b1ac9cc9aa0db6904bf8be6aaaae0c6e2a4d65",
+      "table:row_count": 39705448,
+      "table:primary_geometry": "geometry"
+    },
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "title": "Item mirror (stac-geoparquet)",
+      "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
+      "file:size": 23526,
+      "file:checksum": "1220ee93e1eeb7ca5dff67cb538ccbdf81702324558b686607765fd5fb6001ddfdac"
+    },
+    "overview": {
+      "href": "./overview.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Feature-density overview (PMTiles, derived)",
+      "description": "Square grid cells with feature counts, built by this catalog from the GeoParquet: 2.0° / 0.5° / 0.125° / 0.03125° cells for zooms 0–2, 3–4, 5–6, 7–8. Layer `overview`, attributes `n`, `d`, `yr` and `top`/`top_share` or `share`. Not the features themselves.",
+      "pmtiles:layers": [
+        "overview"
+      ],
+      "file:size": 100187231,
+      "file:checksum": "122021d677b6673638cac678d8acc078321b1be294eba32257760ec84bac3cd44c30"
+    },
+    "style-density": {
+      "href": "./styles/density.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "title": "Waterways per square kilometre",
+      "description": "Features per km² in each grid cell, in 6 classes cut near the 20th, 40th, 60th, 80th and 95th percentiles of the coarsest (2°) grid, so cells read darker as you zoom in to the finer grids. A feature counts in the cell that holds the centre of its bounding box. Density reflects mapping effort as much as the world: see the known limitations.",
+      "file:size": 945,
+      "file:checksum": "1220efc636783afd891e43d636708f19bebacbebb1db6b31926c598af384e85e9e71"
+    },
+    "style-edit-recency": {
+      "href": "./styles/edit-recency.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Mean year of last edit",
+      "description": "The mean `timestamp` of the cell's features, as a year: red where the features were last touched before 2012, blue where they were edited since 2024. Old does not mean wrong, but it marks where nobody has checked the map in a long time.",
+      "file:size": 920,
+      "file:checksum": "1220bc2585a0c32c1184fe0aed4f158367d2d29974ed472dfddbc553163fb89130bc"
+    },
+    "style-dominant-type": {
+      "href": "./styles/dominant-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Most common waterway type",
+      "description": "The `waterway` value most common among the cell's ways. A count of ways, not of length.",
+      "file:size": 969,
+      "file:checksum": "122060eade2371ec68bd8aa7d474de38cd97ddbebf0ccb847cfa53ba599e349f15b4"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Thumbnail of the default style",
+      "description": "The density style rendered over a light basemap at full extent.",
+      "file:size": 392251,
+      "file:checksum": "12204f12f8aeb9c4c21e7946842f7096445e45a556ab82bca86940ec50f669268cf6"
+    },
+    "metadata": {
+      "href": "https://data.openstreetmap.us/layercake/waterways.description.json",
+      "type": "application/json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Layercake waterways.description.json",
+      "description": "The Parquet schema, GeoParquet metadata and row count Layercake writes beside the file.",
+      "file:size": 8113,
+      "file:checksum": "1220db701bda879cd49df6df6f7e42c1018bf3e13a01f7549e23fdb09606357f5f93"
+    },
+    "source-sql": {
+      "href": "https://raw.githubusercontent.com/osmus/layercake/613790e2de2cfd071511cd91655f5b103681c9a6/sql/waterways.sql",
+      "type": "text/plain",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Layercake sql/waterways.sql at 613790e",
+      "description": "The DuckDB query that selects the features and builds each column, at the upstream commit this catalog last read. The column descriptions here are read from it.",
+      "file:size": 1983,
+      "file:checksum": "12202546eda935d5ace56636e087e6c8c460bffa0816ac0b30146df0928bbd5063b1"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Layercake"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Layercake"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osm-layercake/waterways/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Waterways"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://layercake.openstreetmap.us/layers/waterways/",
+      "type": "text/html",
+      "title": "Layercake Waterways layer page (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "type": "text/html",
+      "title": "Open Data Commons Open Database License (ODbL) 1.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./overview.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Feature-density overview",
+      "pmtiles:layers": [
+        "overview"
+      ]
+    },
+    {
+      "rel": "related",
+      "href": "../addresses/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Addresses"
+    },
+    {
+      "rel": "related",
+      "href": "../boundaries/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Boundaries"
+    },
+    {
+      "rel": "related",
+      "href": "../buildings/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Buildings"
+    },
+    {
+      "rel": "related",
+      "href": "../highways/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Highways"
+    },
+    {
+      "rel": "related",
+      "href": "../parks/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Parks"
+    },
+    {
+      "rel": "related",
+      "href": "../pois/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Points of interest"
+    },
+    {
+      "rel": "related",
+      "href": "../settlements/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Settlements"
+    },
+    {
+      "rel": "related",
+      "href": "../wetlands/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Wetlands"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osm-layercake/waterways/collection.json",
+      "type": "text/html",
+      "title": "OpenStreetMap Waterways in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osm-layercake",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osm-layercake/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osm-layercake",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "item",
+      "href": "./waterways-current/waterways-current.json",
+      "type": "application/geo+json",
+      "title": "Waterways: the current Layercake file"
+    }
+  ]
+}

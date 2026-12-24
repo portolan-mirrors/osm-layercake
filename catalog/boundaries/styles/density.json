@@ -1,0 +1,44 @@
+{
+  "version": 8,
+  "name": "Boundaries per km²",
+  "metadata": {
+    "portolan:note": "Breaks at the 20/40/60/80/95th percentiles of the 2° grid's density."
+  },
+  "sources": {
+    "overview": {
+      "type": "vector",
+      "url": "pmtiles://../overview.pmtiles",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0. Layercake by OpenStreetMap US."
+    }
+  },
+  "layers": [
+    {
+      "id": "boundaries-cells",
+      "type": "fill",
+      "source": "overview",
+      "source-layer": "overview",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "d"
+          ],
+          "#f4f1ea",
+          6.5e-05,
+          "#e0cdc7",
+          0.0002,
+          "#cca8a4",
+          0.00083,
+          "#b78481",
+          0.0039,
+          "#a35f5e",
+          0.02,
+          "#5d2626"
+        ],
+        "fill-opacity": 0.82,
+        "fill-outline-color": "rgba(0,0,0,0.08)"
+      }
+    }
+  ]
+}

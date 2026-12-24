@@ -1,0 +1,118 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "settlements-current",
+  "collection": "settlements",
+  "bbox": [
+    -179.9411131,
+    -89.998,
+    179.990617,
+    82.4989872
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -179.9411131,
+          -89.998
+        ],
+        [
+          179.990617,
+          -89.998
+        ],
+        [
+          179.990617,
+          82.4989872
+        ],
+        [
+          -179.9411131,
+          82.4989872
+        ],
+        [
+          -179.9411131,
+          -89.998
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "title": "Settlements: the current Layercake file",
+    "description": "The file at its fixed URL as measured on the date in `updated`. Layercake overwrites it in place, so this item describes a moving snapshot.",
+    "datetime": null,
+    "start_datetime": "2006-06-16T20:33:29Z",
+    "end_datetime": "2026-12-03T12:58:20Z",
+    "created": "2026-12-13T15:26:17Z",
+    "updated": "2026-12-24T21:52:58Z",
+    "layercake:source_updated": "2026-12-13T15:26:17Z",
+    "layercake:etag": "d8ac7cf2007a9b197bb8d4ffbeb69011-42",
+    "table:row_count": 5096129
+  },
+  "assets": {
+    "data": {
+      "href": "https://data.openstreetmap.us/layercake/settlements.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Layercake settlements.parquet (GeoParquet, at data.openstreetmap.us)",
+      "description": "The current file, linked in place. Its bytes change when Layercake rebuilds.",
+      "file:size": 217181241,
+      "file:checksum": "122012bd9879ef41443312db7626e9f9a8b0b37176fe4d176a5b93a04bf7727fa8a1",
+      "table:row_count": 5096129,
+      "table:primary_geometry": "geometry"
+    },
+    "metadata": {
+      "href": "https://data.openstreetmap.us/layercake/settlements.description.json",
+      "type": "application/json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Layercake settlements.description.json",
+      "description": "The Parquet schema, GeoParquet metadata and row count Layercake writes beside the file.",
+      "file:size": 5247,
+      "file:checksum": "1220f71c70d37f86946017bf7f8edf45f400f24c2ee4aed16b05113834f38fd3bdec"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Layercake"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Settlements"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Settlements"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osm-layercake/settlements/settlements-current/settlements-current.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "via",
+      "href": "https://layercake.openstreetmap.us/layers/settlements/",
+      "type": "text/html",
+      "title": "Layercake settlements layer page"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "type": "text/html",
+      "title": "Open Data Commons Open Database License (ODbL) 1.0"
+    }
+  ]
+}

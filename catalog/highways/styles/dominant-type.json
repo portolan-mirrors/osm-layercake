@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "Most common highway class",
+  "metadata": {
+    "portolan:note": "One colour per value of `top`."
+  },
+  "sources": {
+    "overview": {
+      "type": "vector",
+      "url": "pmtiles://../overview.pmtiles",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0. Layercake by OpenStreetMap US."
+    }
+  },
+  "layers": [
+    {
+      "id": "highways-cells",
+      "type": "fill",
+      "source": "overview",
+      "source-layer": "overview",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "top"
+          ],
+          "footway",
+          "#4e79a7",
+          "residential",
+          "#f28e2b",
+          "service",
+          "#e15759",
+          "track",
+          "#76b7b2",
+          "unclassified",
+          "#59a14f",
+          "path",
+          "#edc948",
+          "crossing",
+          "#b07aa1",
+          "tertiary",
+          "#ff9da7",
+          "other",
+          "#9c755f",
+          "#cccccc"
+        ],
+        "fill-opacity": 0.82,
+        "fill-outline-color": "rgba(0,0,0,0.08)"
+      }
+    }
+  ]
+}

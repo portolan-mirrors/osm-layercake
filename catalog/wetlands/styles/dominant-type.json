@@ -1,0 +1,54 @@
+{
+  "version": 8,
+  "name": "Most common wetland type",
+  "metadata": {
+    "portolan:note": "One colour per value of `top`."
+  },
+  "sources": {
+    "overview": {
+      "type": "vector",
+      "url": "pmtiles://../overview.pmtiles",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0. Layercake by OpenStreetMap US."
+    }
+  },
+  "layers": [
+    {
+      "id": "wetlands-cells",
+      "type": "fill",
+      "source": "overview",
+      "source-layer": "overview",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "top"
+          ],
+          "not specified",
+          "#4e79a7",
+          "bog",
+          "#f28e2b",
+          "swamp",
+          "#e15759",
+          "marsh",
+          "#76b7b2",
+          "wet_meadow",
+          "#59a14f",
+          "reedbed",
+          "#edc948",
+          "mangrove",
+          "#b07aa1",
+          "tidalflat",
+          "#ff9da7",
+          "saltmarsh",
+          "#9c755f",
+          "other",
+          "#bab0ac",
+          "#cccccc"
+        ],
+        "fill-opacity": 0.82,
+        "fill-outline-color": "rgba(0,0,0,0.08)"
+      }
+    }
+  ]
+}

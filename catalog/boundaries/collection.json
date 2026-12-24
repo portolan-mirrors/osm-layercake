@@ -1,0 +1,471 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/contacts/v1.0.0/schema.json"
+  ],
+  "id": "boundaries",
+  "title": "OpenStreetMap Boundaries",
+  "description": "Administrative boundaries and subdivisions, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 824,175 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Columns map one to one to OSM tags. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
+  "license": "ODbL-1.0",
+  "keywords": [
+    "OpenStreetMap",
+    "OSM",
+    "Layercake",
+    "boundaries",
+    "GeoParquet",
+    "global",
+    "ODbL",
+    "license:share-alike"
+  ],
+  "providers": [
+    {
+      "name": "OpenStreetMap contributors",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.openstreetmap.org/copyright",
+      "description": "The volunteers who map OpenStreetMap. The OpenStreetMap Foundation publishes the database under the Open Database License 1.0."
+    },
+    {
+      "name": "OpenStreetMap US",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://layercake.openstreetmap.us/",
+      "description": "Builds Layercake: extracts the thematic layers from the OSM planet file with DuckDB and duckdb-osmium, writes them as GeoParquet and serves them at data.openstreetmap.us."
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/osm-layercake",
+      "email": "nissim@radiant.earth",
+      "description": "Maintains this catalog: the STAC metadata, the measured sizes and checksums, the density overview tiles and styles, and the documentation. It hosts none of the Layercake files."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Portolan Mirrors",
+      "organization": "Portolan Mirrors",
+      "emails": [
+        {
+          "value": "nissim@radiant.earth"
+        }
+      ],
+      "links": [
+        {
+          "rel": "about",
+          "href": "https://source.coop/portolan-mirrors/osm-layercake",
+          "type": "text/html"
+        }
+      ],
+      "roles": [
+        "host",
+        "maintainer"
+      ]
+    }
+  ],
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0. Layercake by OpenStreetMap US.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -59.858,
+          180.0,
+          84.145777
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2008-04-29T18:06:24Z",
+          "2026-12-03T12:57:05Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-24T21:53:01Z",
+  "layercake:source_updated": "2026-12-13T15:23:35Z",
+  "layercake:etag": "fbc666224f3dbf8d634d5a2e12c8b788-395",
+  "table:row_count": 824175,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "type",
+      "type": "VARCHAR",
+      "description": "OSM element type the feature was built from: `node`, `way` or `relation`."
+    },
+    {
+      "name": "id",
+      "type": "BIGINT",
+      "description": "OSM element id. Unique only together with `type`: way 5 and node 5 are different elements. The element is at `https://www.openstreetmap.org/<type>/<id>`."
+    },
+    {
+      "name": "boundary",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`boundary`](https://wiki.openstreetmap.org/wiki/Key:boundary), copied verbatim."
+    },
+    {
+      "name": "admin_level",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`admin_level`](https://wiki.openstreetmap.org/wiki/Key:admin_level), copied verbatim."
+    },
+    {
+      "name": "name",
+      "type": "VARCHAR[]",
+      "description": "Value of the OSM tag [`name`](https://wiki.openstreetmap.org/wiki/Key:name), split on `;` into a list of trimmed values (OSM's multi-value separator)."
+    },
+    {
+      "name": "names",
+      "type": "MAP(VARCHAR, VARCHAR[])",
+      "description": "Every `name:*` tag as a map from the key suffix to the value split on `;`. For `name:*` name tags the suffix is usually a language code: `name:fr` becomes key `fr`. See [`name`](https://wiki.openstreetmap.org/wiki/Key:name)."
+    },
+    {
+      "name": "official_name",
+      "type": "VARCHAR[]",
+      "description": "Value of the OSM tag [`official_name`](https://wiki.openstreetmap.org/wiki/Key:official_name), split on `;` into a list of trimmed values (OSM's multi-value separator)."
+    },
+    {
+      "name": "official_names",
+      "type": "MAP(VARCHAR, VARCHAR[])",
+      "description": "Every `official_name:*` tag as a map from the key suffix to the value split on `;`. For `official_name:*` name tags the suffix is usually a language code: `official_name:fr` becomes key `fr`. See [`official_name`](https://wiki.openstreetmap.org/wiki/Key:official_name)."
+    },
+    {
+      "name": "int_name",
+      "type": "VARCHAR[]",
+      "description": "Value of the OSM tag [`int_name`](https://wiki.openstreetmap.org/wiki/Key:int_name), split on `;` into a list of trimmed values (OSM's multi-value separator)."
+    },
+    {
+      "name": "alt_name",
+      "type": "VARCHAR[]",
+      "description": "Value of the OSM tag [`alt_name`](https://wiki.openstreetmap.org/wiki/Key:alt_name), split on `;` into a list of trimmed values (OSM's multi-value separator)."
+    },
+    {
+      "name": "alt_names",
+      "type": "MAP(VARCHAR, VARCHAR[])",
+      "description": "Every `alt_name:*` tag as a map from the key suffix to the value split on `;`. For `alt_name:*` name tags the suffix is usually a language code: `alt_name:fr` becomes key `fr`. See [`alt_name`](https://wiki.openstreetmap.org/wiki/Key:alt_name)."
+    },
+    {
+      "name": "place",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`place`](https://wiki.openstreetmap.org/wiki/Key:place), copied verbatim."
+    },
+    {
+      "name": "border_type",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`border_type`](https://wiki.openstreetmap.org/wiki/Key:border_type), copied verbatim."
+    },
+    {
+      "name": "ISO3166-2",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`ISO3166-2`](https://wiki.openstreetmap.org/wiki/Key:ISO3166-2), copied verbatim."
+    },
+    {
+      "name": "ISO3166-1:alpha2",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`ISO3166-1:alpha2`](https://wiki.openstreetmap.org/wiki/Key:ISO3166-1:alpha2), copied verbatim."
+    },
+    {
+      "name": "ISO3166-1:alpha3",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`ISO3166-1:alpha3`](https://wiki.openstreetmap.org/wiki/Key:ISO3166-1:alpha3), copied verbatim."
+    },
+    {
+      "name": "wikidata",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`wikidata`](https://wiki.openstreetmap.org/wiki/Key:wikidata), copied verbatim."
+    },
+    {
+      "name": "wikipedia",
+      "type": "VARCHAR",
+      "description": "Value of the OSM tag [`wikipedia`](https://wiki.openstreetmap.org/wiki/Key:wikipedia), copied verbatim."
+    },
+    {
+      "name": "disputed_by",
+      "type": "VARCHAR[]",
+      "description": "Value of the OSM tag [`disputed_by`](https://wiki.openstreetmap.org/wiki/Key:disputed_by), split on `;` into a list of trimmed values (OSM's multi-value separator)."
+    },
+    {
+      "name": "claimed_by",
+      "type": "VARCHAR[]",
+      "description": "Value of the OSM tag [`claimed_by`](https://wiki.openstreetmap.org/wiki/Key:claimed_by), split on `;` into a list of trimmed values (OSM's multi-value separator)."
+    },
+    {
+      "name": "controlled_by",
+      "type": "VARCHAR[]",
+      "description": "Value of the OSM tag [`controlled_by`](https://wiki.openstreetmap.org/wiki/Key:controlled_by), split on `;` into a list of trimmed values (OSM's multi-value separator)."
+    },
+    {
+      "name": "recognized_by",
+      "type": "VARCHAR[]",
+      "description": "Value of the OSM tag [`recognized_by`](https://wiki.openstreetmap.org/wiki/Key:recognized_by), split on `;` into a list of trimmed values (OSM's multi-value separator)."
+    },
+    {
+      "name": "version",
+      "type": "UINTEGER",
+      "description": "Version number of the OSM element in this snapshot; it goes up by one with each edit."
+    },
+    {
+      "name": "timestamp",
+      "type": "TIMESTAMP WITH TIME ZONE",
+      "description": "UTC time of the last edit to the OSM element in this snapshot."
+    },
+    {
+      "name": "bbox",
+      "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)",
+      "description": "Bounding box of `geometry` as float32 xmin, ymin, xmax, ymax. Layercake writes it so a reader can skip row groups with a bbox filter before it decodes any geometry."
+    },
+    {
+      "name": "geometry",
+      "type": "GEOMETRY('OGC:CRS84')",
+      "description": "Feature geometry, WKB, in OGC:CRS84 (longitude, latitude). Built by duckdb-osmium from the OSM element: a node is a Point, a way a LineString or a (Multi)Polygon, a multipolygon relation a (Multi)Polygon. Can be NULL when geometry construction failed (Layercake v0.4.0)."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.openstreetmap.us/layercake/boundaries.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Layercake boundaries.parquet (GeoParquet 1.0, at data.openstreetmap.us)",
+      "description": "The whole layer, linked in place at OpenStreetMap US. Layercake replaces the file when it rebuilds; `file:size` and `file:checksum` are the values measured on the date in `updated`.",
+      "file:size": 2066487821,
+      "file:checksum": "1220df51ede060b47d2af76df77440bc7401089e51d86f816cad05739b0f3898ace9",
+      "table:row_count": 824175,
+      "table:primary_geometry": "geometry"
+    },
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "title": "Item mirror (stac-geoparquet)",
+      "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
+      "file:size": 23573,
+      "file:checksum": "1220f626aa2b7cca445bda4856e15e959e927dbeb90c6146d0b6905b7280dacac034"
+    },
+    "overview": {
+      "href": "./overview.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Feature-density overview (PMTiles, derived)",
+      "description": "Square grid cells with feature counts, built by this catalog from the GeoParquet: 2.0° / 0.5° / 0.125° / 0.03125° cells for zooms 0–2, 3–4, 5–6, 7–8. Layer `overview`, attributes `n`, `d`, `yr` and `top`/`top_share` or `share`. Not the features themselves.",
+      "pmtiles:layers": [
+        "overview"
+      ],
+      "file:size": 15401673,
+      "file:checksum": "1220e96395ba6e2361902fb7311e00c73a63ed622bc93f58ae1062a12149b9a56c26"
+    },
+    "style-density": {
+      "href": "./styles/density.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Boundaries per square kilometre",
+      "description": "Features per km² in each grid cell, in 6 classes cut near the 20th, 40th, 60th, 80th and 95th percentiles of the coarsest (2°) grid, so cells read darker as you zoom in to the finer grids. A feature counts in the cell that holds the centre of its bounding box. Density reflects mapping effort as much as the world: see the known limitations.",
+      "file:size": 954,
+      "file:checksum": "122020cc4f5b8e86be6c7aee13cd068b86f1604a9a3c09188be6d315d9036ab112dc"
+    },
+    "style-edit-recency": {
+      "href": "./styles/edit-recency.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Mean year of last edit",
+      "description": "The mean `timestamp` of the cell's features, as a year: red where the features were last touched before 2012, blue where they were edited since 2024. Old does not mean wrong, but it marks where nobody has checked the map in a long time.",
+      "file:size": 921,
+      "file:checksum": "122065ed80bad4d67f35caa92dd2c496081439f2d24e4b6a40a366dc8b1bb8a09229"
+    },
+    "style-dominant-kind": {
+      "href": "./styles/dominant-kind.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "title": "Most common boundary kind",
+      "description": "The boundary kind most common among the boundaries whose bounding-box centre falls in the cell: an `admin_level` for `boundary=administrative`, otherwise the `boundary` value. `admin_level` numbers mean different tiers in each country; see the OSM wiki's [admin_level table](https://wiki.openstreetmap.org/wiki/Tag:boundary%3Dadministrative#admin_level).",
+      "file:size": 1149,
+      "file:checksum": "1220817db0bbd70028f9e3a81870434fab9c51fcb85aaa4e6db2d1bf1afc6216ef03"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Thumbnail of the default style",
+      "description": "The density style rendered over a light basemap at full extent.",
+      "file:size": 406890,
+      "file:checksum": "12204b3d6cb284119b25af162db17c72acb2c99edbd3d8190f4a83151f601f4bc850"
+    },
+    "metadata": {
+      "href": "https://data.openstreetmap.us/layercake/boundaries.description.json",
+      "type": "application/json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Layercake boundaries.description.json",
+      "description": "The Parquet schema, GeoParquet metadata and row count Layercake writes beside the file.",
+      "file:size": 10934,
+      "file:checksum": "122049ec5710bbe9b36550946139dea866aae90aeebfd038f95c2a6dc2bd045af010"
+    },
+    "source-sql": {
+      "href": "https://raw.githubusercontent.com/osmus/layercake/613790e2de2cfd071511cd91655f5b103681c9a6/sql/boundaries.sql",
+      "type": "text/plain",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Layercake sql/boundaries.sql at 613790e",
+      "description": "The DuckDB query that selects the features and builds each column, at the upstream commit this catalog last read. The column descriptions here are read from it.",
+      "file:size": 1747,
+      "file:checksum": "1220c4179f26eda1335c9d9b1bdff3509b68cf71a9de0123d7876f3f55f73e5dde67"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Layercake"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Layercake"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osm-layercake/boundaries/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Boundaries"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://layercake.openstreetmap.us/layers/boundaries/",
+      "type": "text/html",
+      "title": "Layercake Boundaries layer page (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "type": "text/html",
+      "title": "Open Data Commons Open Database License (ODbL) 1.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./overview.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Feature-density overview",
+      "pmtiles:layers": [
+        "overview"
+      ]
+    },
+    {
+      "rel": "related",
+      "href": "../addresses/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Addresses"
+    },
+    {
+      "rel": "related",
+      "href": "../buildings/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Buildings"
+    },
+    {
+      "rel": "related",
+      "href": "../highways/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Highways"
+    },
+    {
+      "rel": "related",
+      "href": "../parks/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Parks"
+    },
+    {
+      "rel": "related",
+      "href": "../pois/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Points of interest"
+    },
+    {
+      "rel": "related",
+      "href": "../settlements/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Settlements"
+    },
+    {
+      "rel": "related",
+      "href": "../waterways/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Waterways"
+    },
+    {
+      "rel": "related",
+      "href": "../wetlands/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Wetlands"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osm-layercake/boundaries/collection.json",
+      "type": "text/html",
+      "title": "OpenStreetMap Boundaries in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osm-layercake",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osm-layercake/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osm-layercake",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "item",
+      "href": "./boundaries-current/boundaries-current.json",
+      "type": "application/geo+json",
+      "title": "Boundaries: the current Layercake file"
+    }
+  ]
+}

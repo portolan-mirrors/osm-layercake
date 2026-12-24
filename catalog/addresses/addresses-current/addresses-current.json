@@ -1,0 +1,118 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "addresses-current",
+  "collection": "addresses",
+  "bbox": [
+    -179.4881390457204,
+    -77.8497003,
+    179.76139249379892,
+    78.9425388
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -179.4881390457204,
+          -77.8497003
+        ],
+        [
+          179.76139249379892,
+          -77.8497003
+        ],
+        [
+          179.76139249379892,
+          78.9425388
+        ],
+        [
+          -179.4881390457204,
+          78.9425388
+        ],
+        [
+          -179.4881390457204,
+          -77.8497003
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "title": "Addresses: the current Layercake file",
+    "description": "The file at its fixed URL as measured on the date in `updated`. Layercake overwrites it in place, so this item describes a moving snapshot.",
+    "datetime": null,
+    "start_datetime": "2008-05-05T15:21:18Z",
+    "end_datetime": "2026-12-03T12:59:17Z",
+    "created": "2026-12-13T15:26:03Z",
+    "updated": "2026-12-24T21:53:09Z",
+    "layercake:source_updated": "2026-12-13T15:26:03Z",
+    "layercake:etag": "71d3a40b0105e8cba578d9c7976a3144-1023",
+    "table:row_count": 187177911
+  },
+  "assets": {
+    "data": {
+      "href": "https://data.openstreetmap.us/layercake/addresses.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Layercake addresses.parquet (GeoParquet, at data.openstreetmap.us)",
+      "description": "The current file, linked in place. Its bytes change when Layercake rebuilds.",
+      "file:size": 5359058294,
+      "file:checksum": "12204be885d93be047ca73b716603cee509b42404ebcb91e24e3214c84a923772dfb",
+      "table:row_count": 187177911,
+      "table:primary_geometry": "geometry"
+    },
+    "metadata": {
+      "href": "https://data.openstreetmap.us/layercake/addresses.description.json",
+      "type": "application/json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Layercake addresses.description.json",
+      "description": "The Parquet schema, GeoParquet metadata and row count Layercake writes beside the file.",
+      "file:size": 6680,
+      "file:checksum": "1220709aad094fd5ef0df24706c25949fc5ade294c3a6029e2a36fef85c3f513e214"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Layercake"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Addresses"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Addresses"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osm-layercake/addresses/addresses-current/addresses-current.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "via",
+      "href": "https://layercake.openstreetmap.us/layers/addresses/",
+      "type": "text/html",
+      "title": "Layercake addresses layer page"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "type": "text/html",
+      "title": "Open Data Commons Open Database License (ODbL) 1.0"
+    }
+  ]
+}

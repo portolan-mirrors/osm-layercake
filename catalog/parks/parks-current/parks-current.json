@@ -1,0 +1,118 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "parks-current",
+  "collection": "parks",
+  "bbox": [
+    -180.0,
+    -77.8458972,
+    180.0,
+    86.3402692
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -180.0,
+          -77.8458972
+        ],
+        [
+          180.0,
+          -77.8458972
+        ],
+        [
+          180.0,
+          86.3402692
+        ],
+        [
+          -180.0,
+          86.3402692
+        ],
+        [
+          -180.0,
+          -77.8458972
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "title": "Parks: the current Layercake file",
+    "description": "The file at its fixed URL as measured on the date in `updated`. Layercake overwrites it in place, so this item describes a moving snapshot.",
+    "datetime": null,
+    "start_datetime": "2006-09-19T00:38:19Z",
+    "end_datetime": "2026-12-03T12:57:49Z",
+    "created": "2026-12-13T15:24:22Z",
+    "updated": "2026-12-24T21:52:59Z",
+    "layercake:source_updated": "2026-12-13T15:24:22Z",
+    "layercake:etag": "4ed78acfb5ecf04ea5184747b63ae3f3-137",
+    "table:row_count": 1514077
+  },
+  "assets": {
+    "data": {
+      "href": "https://data.openstreetmap.us/layercake/parks.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Layercake parks.parquet (GeoParquet, at data.openstreetmap.us)",
+      "description": "The current file, linked in place. Its bytes change when Layercake rebuilds.",
+      "file:size": 714111244,
+      "file:checksum": "1220d5ff3c22aba53eb4dc0404a34b732e1bc703e5157fd04536c4032ba826b21000",
+      "table:row_count": 1514077,
+      "table:primary_geometry": "geometry"
+    },
+    "metadata": {
+      "href": "https://data.openstreetmap.us/layercake/parks.description.json",
+      "type": "application/json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Layercake parks.description.json",
+      "description": "The Parquet schema, GeoParquet metadata and row count Layercake writes beside the file.",
+      "file:size": 9732,
+      "file:checksum": "12201d2092b1a4958d8b66b75d46d5ae2c125a15fcb3d09b76a126cc11b52cae6f58"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Layercake"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Parks"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Parks"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osm-layercake/parks/parks-current/parks-current.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "via",
+      "href": "https://layercake.openstreetmap.us/layers/parks/",
+      "type": "text/html",
+      "title": "Layercake parks layer page"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "type": "text/html",
+      "title": "Open Data Commons Open Database License (ODbL) 1.0"
+    }
+  ]
+}

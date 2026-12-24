@@ -1,0 +1,327 @@
+{
+ "layer": "highways",
+ "url": "https://data.openstreetmap.us/layercake/highways.parquet",
+ "etag": "483d544a0ff4217d1812dc305597633b-5565",
+ "last_modified": "2026-12-13T15:41:53Z",
+ "size": 29176553563,
+ "checksum": "12203fae2890ce2d26bba41346c43f2432b3a4c70b2383d73dc3d045a05cc2941e4d",
+ "description_json": {
+  "url": "https://data.openstreetmap.us/layercake/highways.description.json",
+  "etag": "23e1de4bb5a1798a6dab44818b57b270",
+  "size": 7197,
+  "checksum": "1220d37e1d63056b834872b6be3943218d69bde346a3afa875594db47a278fd5fa5b"
+ },
+ "measured": "2026-12-24T21:57:12Z",
+ "row_count": 305671237,
+ "row_groups": 1,
+ "schema": [
+  [
+   "type",
+   "VARCHAR"
+  ],
+  [
+   "id",
+   "BIGINT"
+  ],
+  [
+   "highway",
+   "VARCHAR"
+  ],
+  [
+   "service",
+   "VARCHAR"
+  ],
+  [
+   "crossing",
+   "VARCHAR"
+  ],
+  [
+   "cycleway",
+   "VARCHAR"
+  ],
+  [
+   "cycleway:left",
+   "VARCHAR"
+  ],
+  [
+   "cycleway:right",
+   "VARCHAR"
+  ],
+  [
+   "footway",
+   "VARCHAR"
+  ],
+  [
+   "construction",
+   "VARCHAR"
+  ],
+  [
+   "name",
+   "VARCHAR"
+  ],
+  [
+   "ref",
+   "VARCHAR"
+  ],
+  [
+   "bridge",
+   "VARCHAR"
+  ],
+  [
+   "covered",
+   "VARCHAR"
+  ],
+  [
+   "lanes",
+   "VARCHAR"
+  ],
+  [
+   "layer",
+   "VARCHAR"
+  ],
+  [
+   "lit",
+   "VARCHAR"
+  ],
+  [
+   "sidewalk",
+   "VARCHAR"
+  ],
+  [
+   "smoothness",
+   "VARCHAR"
+  ],
+  [
+   "surface",
+   "VARCHAR"
+  ],
+  [
+   "tracktype",
+   "VARCHAR"
+  ],
+  [
+   "tunnel",
+   "VARCHAR"
+  ],
+  [
+   "wheelchair",
+   "VARCHAR"
+  ],
+  [
+   "width",
+   "VARCHAR"
+  ],
+  [
+   "access",
+   "VARCHAR"
+  ],
+  [
+   "bicycle",
+   "VARCHAR"
+  ],
+  [
+   "bus",
+   "VARCHAR"
+  ],
+  [
+   "foot",
+   "VARCHAR"
+  ],
+  [
+   "hgv",
+   "VARCHAR"
+  ],
+  [
+   "maxspeed",
+   "VARCHAR"
+  ],
+  [
+   "motor_vehicle",
+   "VARCHAR"
+  ],
+  [
+   "motorcycle",
+   "VARCHAR"
+  ],
+  [
+   "oneway",
+   "VARCHAR"
+  ],
+  [
+   "toll",
+   "VARCHAR"
+  ],
+  [
+   "version",
+   "UINTEGER"
+  ],
+  [
+   "timestamp",
+   "TIMESTAMP WITH TIME ZONE"
+  ],
+  [
+   "bbox",
+   "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+  ],
+  [
+   "geometry",
+   "GEOMETRY('OGC:CRS84')"
+  ]
+ ],
+ "geo": {
+  "version": "1.0.0",
+  "primary_column": "geometry",
+  "columns": {
+   "geometry": {
+    "encoding": "WKB",
+    "geometry_types": [
+     "Point",
+     "LineString",
+     "Polygon",
+     "MultiPolygon"
+    ],
+    "bbox": [
+     -180.0,
+     -85.0511284,
+     180.0,
+     82.5254024
+    ]
+   }
+  }
+ },
+ "edited_min": "2006-03-22T20:54:52Z",
+ "edited_max": "2026-12-03T12:59:21Z",
+ "overview": {
+  "layer": "highways",
+  "features_gridded": 305671137,
+  "class_totals": {
+   "residential": 70225866,
+   "service": 66772584,
+   "other": 46292182,
+   "footway": 33624454,
+   "track": 30303127,
+   "unclassified": 18624984,
+   "path": 16723221,
+   "crossing": 13860551,
+   "tertiary": 9244168
+  },
+  "bands": [
+   {
+    "cell_degrees": 2.0,
+    "minzoom": 0,
+    "maxzoom": 2,
+    "cells": 4869,
+    "top_counts": {
+     "service": 1017,
+     "residential": 1627,
+     "other": 272,
+     "footway": 147,
+     "track": 1099,
+     "unclassified": 278,
+     "path": 390,
+     "tertiary": 38,
+     "crossing": 1
+    },
+    "density_quantiles": {
+     "0.2": 0.00555,
+     "0.4": 0.0472,
+     "0.6": 0.289,
+     "0.8": 1.44,
+     "0.95": 8.15
+    }
+   },
+   {
+    "cell_degrees": 0.5,
+    "minzoom": 3,
+    "maxzoom": 4,
+    "cells": 53422,
+    "top_counts": {
+     "residential": 14853,
+     "service": 7866,
+     "track": 15177,
+     "footway": 1020,
+     "other": 3332,
+     "unclassified": 6302,
+     "path": 4165,
+     "tertiary": 703,
+     "crossing": 4
+    },
+    "density_quantiles": {
+     "0.2": 0.0121,
+     "0.4": 0.0768,
+     "0.6": 0.379,
+     "0.8": 1.7,
+     "0.95": 10.7
+    }
+   },
+   {
+    "cell_degrees": 0.125,
+    "minzoom": 5,
+    "maxzoom": 6,
+    "cells": 580137,
+    "top_counts": {
+     "residential": 124204,
+     "service": 75440,
+     "other": 41769,
+     "path": 39215,
+     "track": 172173,
+     "footway": 8054,
+     "unclassified": 101415,
+     "tertiary": 17708,
+     "crossing": 159
+    },
+    "density_quantiles": {
+     "0.2": 0.0326,
+     "0.4": 0.152,
+     "0.6": 0.561,
+     "0.8": 2.22,
+     "0.95": 14.0
+    }
+   },
+   {
+    "cell_degrees": 0.03125,
+    "minzoom": 7,
+    "maxzoom": 8,
+    "cells": 5217813,
+    "top_counts": {
+     "residential": 949490,
+     "tertiary": 223308,
+     "track": 1519709,
+     "unclassified": 991071,
+     "service": 749574,
+     "path": 324486,
+     "other": 394945,
+     "footway": 62588,
+     "crossing": 2642
+    },
+    "density_quantiles": {
+     "0.2": 0.171,
+     "0.4": 0.46,
+     "0.6": 1.25,
+     "0.8": 4.3,
+     "0.95": 23.1
+    }
+   }
+  ],
+  "density_quantiles": {
+   "0.2": 0.171,
+   "0.4": 0.46,
+   "0.6": 1.25,
+   "0.8": 4.3,
+   "0.95": 23.1
+  },
+  "top_cells": {
+   "service": 833897,
+   "residential": 1090174,
+   "other": 440318,
+   "footway": 71809,
+   "track": 1708158,
+   "unclassified": 1099066,
+   "path": 368256,
+   "tertiary": 241757,
+   "crossing": 2806
+  },
+  "pmtiles_bytes": 159999360,
+  "pmtiles_checksum": "1220ef987a7938d8922fc5eebccc11305c328eabd336ab1883b3c1df7638ad27b9aa"
+ }
+}

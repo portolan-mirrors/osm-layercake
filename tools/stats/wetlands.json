@@ -1,0 +1,252 @@
+{
+ "layer": "wetlands",
+ "url": "https://data.openstreetmap.us/layercake/wetlands.parquet",
+ "etag": "844f82a3df05ae4c749758007437209b-503",
+ "last_modified": "2026-12-13T15:29:58Z",
+ "size": 2636041157,
+ "checksum": "1220df2b266abc1981e22fdae957e41b7dc369582cb1d092938afbbd4430cc020754",
+ "description_json": {
+  "url": "https://data.openstreetmap.us/layercake/wetlands.description.json",
+  "etag": "17fb09640579c9556993c349fe32e167",
+  "size": 6004,
+  "checksum": "1220c3ea61add235db879be1992bc355a517f4f0c86e29a5b4daa3a687963d0123e3"
+ },
+ "measured": "2026-12-24T21:53:01Z",
+ "row_count": 5200610,
+ "row_groups": 1,
+ "schema": [
+  [
+   "type",
+   "VARCHAR"
+  ],
+  [
+   "id",
+   "BIGINT"
+  ],
+  [
+   "wetland",
+   "VARCHAR"
+  ],
+  [
+   "name",
+   "VARCHAR[]"
+  ],
+  [
+   "names",
+   "MAP(VARCHAR, VARCHAR[])"
+  ],
+  [
+   "salt",
+   "VARCHAR"
+  ],
+  [
+   "tidal",
+   "VARCHAR"
+  ],
+  [
+   "intermittent",
+   "VARCHAR"
+  ],
+  [
+   "seasonal",
+   "VARCHAR[]"
+  ],
+  [
+   "surface",
+   "VARCHAR"
+  ],
+  [
+   "crop",
+   "VARCHAR[]"
+  ],
+  [
+   "managed",
+   "VARCHAR"
+  ],
+  [
+   "wikidata",
+   "VARCHAR"
+  ],
+  [
+   "source",
+   "VARCHAR"
+  ],
+  [
+   "version",
+   "UINTEGER"
+  ],
+  [
+   "timestamp",
+   "TIMESTAMP WITH TIME ZONE"
+  ],
+  [
+   "bbox",
+   "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+  ],
+  [
+   "geometry",
+   "GEOMETRY('OGC:CRS84')"
+  ]
+ ],
+ "geo": {
+  "version": "1.0.0",
+  "primary_column": "geometry",
+  "columns": {
+   "geometry": {
+    "encoding": "WKB",
+    "geometry_types": [
+     "Point",
+     "Polygon",
+     "MultiPolygon"
+    ],
+    "bbox": [
+     -179.7849485,
+     -62.2048783,
+     179.9158779,
+     82.9495509
+    ]
+   }
+  }
+ },
+ "edited_min": "2008-12-06T16:59:35Z",
+ "edited_max": "2026-12-03T12:53:31Z",
+ "overview": {
+  "layer": "wetlands",
+  "features_gridded": 5200136,
+  "class_totals": {
+   "not specified": 1888487,
+   "bog": 1562579,
+   "swamp": 603437,
+   "marsh": 579784,
+   "wet_meadow": 193506,
+   "reedbed": 146178,
+   "other": 78739,
+   "mangrove": 58595,
+   "tidalflat": 46262,
+   "saltmarsh": 42569
+  },
+  "bands": [
+   {
+    "cell_degrees": 2.0,
+    "minzoom": 0,
+    "maxzoom": 2,
+    "cells": 4262,
+    "top_counts": {
+     "not specified": 2777,
+     "marsh": 349,
+     "swamp": 182,
+     "reedbed": 73,
+     "bog": 167,
+     "other": 96,
+     "tidalflat": 125,
+     "mangrove": 278,
+     "wet_meadow": 153,
+     "saltmarsh": 62
+    },
+    "density_quantiles": {
+     "0.2": 0.000176,
+     "0.4": 0.000776,
+     "0.6": 0.00313,
+     "0.8": 0.0186,
+     "0.95": 0.185
+    }
+   },
+   {
+    "cell_degrees": 0.5,
+    "minzoom": 3,
+    "maxzoom": 4,
+    "cells": 31065,
+    "top_counts": {
+     "not specified": 19643,
+     "marsh": 2991,
+     "bog": 1661,
+     "wet_meadow": 1332,
+     "swamp": 1521,
+     "mangrove": 1159,
+     "reedbed": 698,
+     "saltmarsh": 347,
+     "other": 991,
+     "tidalflat": 722
+    },
+    "density_quantiles": {
+     "0.2": 0.000818,
+     "0.4": 0.00281,
+     "0.6": 0.0111,
+     "0.8": 0.061,
+     "0.95": 0.383
+    }
+   },
+   {
+    "cell_degrees": 0.125,
+    "minzoom": 5,
+    "maxzoom": 6,
+    "cells": 185658,
+    "top_counts": {
+     "not specified": 112826,
+     "other": 5561,
+     "bog": 16434,
+     "wet_meadow": 7611,
+     "reedbed": 5210,
+     "mangrove": 4171,
+     "tidalflat": 3130,
+     "marsh": 18364,
+     "swamp": 11068,
+     "saltmarsh": 1283
+    },
+    "density_quantiles": {
+     "0.2": 0.0106,
+     "0.4": 0.0279,
+     "0.6": 0.077,
+     "0.8": 0.245,
+     "0.95": 1.08
+    }
+   },
+   {
+    "cell_degrees": 0.03125,
+    "minzoom": 7,
+    "maxzoom": 8,
+    "cells": 965371,
+    "top_counts": {
+     "bog": 135531,
+     "other": 25049,
+     "not specified": 574581,
+     "wet_meadow": 31324,
+     "swamp": 60292,
+     "marsh": 84132,
+     "tidalflat": 11068,
+     "saltmarsh": 4839,
+     "reedbed": 25206,
+     "mangrove": 13349
+    },
+    "density_quantiles": {
+     "0.2": 0.14,
+     "0.4": 0.237,
+     "0.6": 0.421,
+     "0.8": 0.904,
+     "0.95": 3.33
+    }
+   }
+  ],
+  "density_quantiles": {
+   "0.2": 0.14,
+   "0.4": 0.237,
+   "0.6": 0.421,
+   "0.8": 0.904,
+   "0.95": 3.33
+  },
+  "top_cells": {
+   "not specified": 709827,
+   "marsh": 105836,
+   "swamp": 73063,
+   "reedbed": 31187,
+   "bog": 153793,
+   "other": 31697,
+   "tidalflat": 15045,
+   "mangrove": 18957,
+   "wet_meadow": 40420,
+   "saltmarsh": 6531
+  },
+  "pmtiles_bytes": 29215008,
+  "pmtiles_checksum": "1220c174f5681f26b76565f1a6af110e8a83cd40c42ac971ac25c93d9a816819e8ef"
+ }
+}

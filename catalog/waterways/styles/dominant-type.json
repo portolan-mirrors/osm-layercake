@@ -1,0 +1,46 @@
+{
+  "version": 8,
+  "name": "Most common waterway type",
+  "metadata": {
+    "portolan:note": "One colour per value of `top`."
+  },
+  "sources": {
+    "overview": {
+      "type": "vector",
+      "url": "pmtiles://../overview.pmtiles",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0. Layercake by OpenStreetMap US."
+    }
+  },
+  "layers": [
+    {
+      "id": "waterways-cells",
+      "type": "fill",
+      "source": "overview",
+      "source-layer": "overview",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "top"
+          ],
+          "stream",
+          "#4e79a7",
+          "ditch",
+          "#f28e2b",
+          "river",
+          "#e15759",
+          "drain",
+          "#76b7b2",
+          "canal",
+          "#59a14f",
+          "other",
+          "#edc948",
+          "#cccccc"
+        ],
+        "fill-opacity": 0.82,
+        "fill-outline-color": "rgba(0,0,0,0.08)"
+      }
+    }
+  ]
+}

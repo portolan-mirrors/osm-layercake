@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "Most common boundary kind",
+  "metadata": {
+    "portolan:note": "One colour per value of `top`."
+  },
+  "sources": {
+    "overview": {
+      "type": "vector",
+      "url": "pmtiles://../overview.pmtiles",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0. Layercake by OpenStreetMap US."
+    }
+  },
+  "layers": [
+    {
+      "id": "boundaries-cells",
+      "type": "fill",
+      "source": "overview",
+      "source-layer": "overview",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "top"
+          ],
+          "admin_level 8",
+          "#4e79a7",
+          "admin_level 10",
+          "#f28e2b",
+          "admin_level 9",
+          "#e15759",
+          "admin_level 6",
+          "#76b7b2",
+          "admin_level 7",
+          "#59a14f",
+          "admin_level 4",
+          "#edc948",
+          "place",
+          "#b07aa1",
+          "aboriginal_lands",
+          "#ff9da7",
+          "other",
+          "#9c755f",
+          "#cccccc"
+        ],
+        "fill-opacity": 0.82,
+        "fill-outline-color": "rgba(0,0,0,0.08)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "highways-current",
+  "collection": "highways",
+  "bbox": [
+    -180.0,
+    -85.0511284,
+    180.0,
+    82.5254024
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -180.0,
+          -85.0511284
+        ],
+        [
+          180.0,
+          -85.0511284
+        ],
+        [
+          180.0,
+          82.5254024
+        ],
+        [
+          -180.0,
+          82.5254024
+        ],
+        [
+          -180.0,
+          -85.0511284
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "title": "Highways: the current Layercake file",
+    "description": "The file at its fixed URL as measured on the date in `updated`. Layercake overwrites it in place, so this item describes a moving snapshot.",
+    "datetime": null,
+    "start_datetime": "2006-03-22T20:54:52Z",
+    "end_datetime": "2026-12-03T12:59:21Z",
+    "created": "2026-12-13T15:41:53Z",
+    "updated": "2026-12-24T21:57:12Z",
+    "layercake:source_updated": "2026-12-13T15:41:53Z",
+    "layercake:etag": "483d544a0ff4217d1812dc305597633b-5565",
+    "table:row_count": 305671237
+  },
+  "assets": {
+    "data": {
+      "href": "https://data.openstreetmap.us/layercake/highways.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Layercake highways.parquet (GeoParquet, at data.openstreetmap.us)",
+      "description": "The current file, linked in place. Its bytes change when Layercake rebuilds.",
+      "file:size": 29176553563,
+      "file:checksum": "12203fae2890ce2d26bba41346c43f2432b3a4c70b2383d73dc3d045a05cc2941e4d",
+      "table:row_count": 305671237,
+      "table:primary_geometry": "geometry"
+    },
+    "metadata": {
+      "href": "https://data.openstreetmap.us/layercake/highways.description.json",
+      "type": "application/json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Layercake highways.description.json",
+      "description": "The Parquet schema, GeoParquet metadata and row count Layercake writes beside the file.",
+      "file:size": 7197,
+      "file:checksum": "1220d37e1d63056b834872b6be3943218d69bde346a3afa875594db47a278fd5fa5b"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Layercake"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Highways"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Highways"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osm-layercake/highways/highways-current/highways-current.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "via",
+      "href": "https://layercake.openstreetmap.us/layers/highways/",
+      "type": "text/html",
+      "title": "Layercake highways layer page"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "type": "text/html",
+      "title": "Open Data Commons Open Database License (ODbL) 1.0"
+    }
+  ]
+}

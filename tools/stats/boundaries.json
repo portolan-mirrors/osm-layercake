@@ -1,0 +1,277 @@
+{
+ "layer": "boundaries",
+ "url": "https://data.openstreetmap.us/layercake/boundaries.parquet",
+ "etag": "fbc666224f3dbf8d634d5a2e12c8b788-395",
+ "last_modified": "2026-12-13T15:23:35Z",
+ "size": 2066487821,
+ "checksum": "1220df51ede060b47d2af76df77440bc7401089e51d86f816cad05739b0f3898ace9",
+ "description_json": {
+  "url": "https://data.openstreetmap.us/layercake/boundaries.description.json",
+  "etag": "12bd7a0d74a263afc321fbee7bfc87cf",
+  "size": 10934,
+  "checksum": "122049ec5710bbe9b36550946139dea866aae90aeebfd038f95c2a6dc2bd045af010"
+ },
+ "measured": "2026-12-24T21:53:01Z",
+ "row_count": 824175,
+ "row_groups": 1,
+ "schema": [
+  [
+   "type",
+   "VARCHAR"
+  ],
+  [
+   "id",
+   "BIGINT"
+  ],
+  [
+   "boundary",
+   "VARCHAR"
+  ],
+  [
+   "admin_level",
+   "VARCHAR"
+  ],
+  [
+   "name",
+   "VARCHAR[]"
+  ],
+  [
+   "names",
+   "MAP(VARCHAR, VARCHAR[])"
+  ],
+  [
+   "official_name",
+   "VARCHAR[]"
+  ],
+  [
+   "official_names",
+   "MAP(VARCHAR, VARCHAR[])"
+  ],
+  [
+   "int_name",
+   "VARCHAR[]"
+  ],
+  [
+   "alt_name",
+   "VARCHAR[]"
+  ],
+  [
+   "alt_names",
+   "MAP(VARCHAR, VARCHAR[])"
+  ],
+  [
+   "place",
+   "VARCHAR"
+  ],
+  [
+   "border_type",
+   "VARCHAR"
+  ],
+  [
+   "ISO3166-2",
+   "VARCHAR"
+  ],
+  [
+   "ISO3166-1:alpha2",
+   "VARCHAR"
+  ],
+  [
+   "ISO3166-1:alpha3",
+   "VARCHAR"
+  ],
+  [
+   "wikidata",
+   "VARCHAR"
+  ],
+  [
+   "wikipedia",
+   "VARCHAR"
+  ],
+  [
+   "disputed_by",
+   "VARCHAR[]"
+  ],
+  [
+   "claimed_by",
+   "VARCHAR[]"
+  ],
+  [
+   "controlled_by",
+   "VARCHAR[]"
+  ],
+  [
+   "recognized_by",
+   "VARCHAR[]"
+  ],
+  [
+   "version",
+   "UINTEGER"
+  ],
+  [
+   "timestamp",
+   "TIMESTAMP WITH TIME ZONE"
+  ],
+  [
+   "bbox",
+   "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+  ],
+  [
+   "geometry",
+   "GEOMETRY('OGC:CRS84')"
+  ]
+ ],
+ "geo": {
+  "version": "1.0.0",
+  "primary_column": "geometry",
+  "columns": {
+   "geometry": {
+    "encoding": "WKB",
+    "geometry_types": [
+     "Polygon",
+     "MultiPolygon"
+    ],
+    "bbox": [
+     -180.0,
+     -59.858,
+     180.0,
+     84.145777
+    ]
+   }
+  }
+ },
+ "edited_min": "2008-04-29T18:06:24Z",
+ "edited_max": "2026-12-03T12:57:05Z",
+ "overview": {
+  "layer": "boundaries",
+  "features_gridded": 821731,
+  "class_totals": {
+   "admin_level 8": 258642,
+   "admin_level 10": 237158,
+   "admin_level 9": 183671,
+   "admin_level 6": 51150,
+   "admin_level 7": 38790,
+   "other": 32330,
+   "place": 9917,
+   "aboriginal_lands": 5574,
+   "admin_level 4": 4499
+  },
+  "bands": [
+   {
+    "cell_degrees": 2.0,
+    "minzoom": 0,
+    "maxzoom": 2,
+    "cells": 4383,
+    "top_counts": {
+     "admin_level 9": 459,
+     "admin_level 8": 1521,
+     "admin_level 10": 429,
+     "admin_level 7": 225,
+     "aboriginal_lands": 157,
+     "admin_level 6": 765,
+     "other": 587,
+     "place": 57,
+     "admin_level 4": 183
+    },
+    "density_quantiles": {
+     "0.2": 6.5e-05,
+     "0.4": 0.000205,
+     "0.6": 0.000834,
+     "0.8": 0.00388,
+     "0.95": 0.0202
+    }
+   },
+   {
+    "cell_degrees": 0.5,
+    "minzoom": 3,
+    "maxzoom": 4,
+    "cells": 33119,
+    "top_counts": {
+     "admin_level 10": 2555,
+     "admin_level 9": 3542,
+     "admin_level 8": 12545,
+     "admin_level 6": 7055,
+     "place": 361,
+     "admin_level 7": 2492,
+     "other": 2775,
+     "admin_level 4": 847,
+     "aboriginal_lands": 947
+    },
+    "density_quantiles": {
+     "0.2": 0.000491,
+     "0.4": 0.00102,
+     "0.6": 0.00246,
+     "0.8": 0.00778,
+     "0.95": 0.051
+    }
+   },
+   {
+    "cell_degrees": 0.125,
+    "minzoom": 5,
+    "maxzoom": 6,
+    "cells": 167091,
+    "top_counts": {
+     "admin_level 9": 21993,
+     "admin_level 10": 15150,
+     "admin_level 8": 73688,
+     "admin_level 6": 28645,
+     "other": 8444,
+     "admin_level 4": 2225,
+     "aboriginal_lands": 2615,
+     "admin_level 7": 12930,
+     "place": 1401
+    },
+    "density_quantiles": {
+     "0.2": 0.00592,
+     "0.4": 0.00758,
+     "0.6": 0.0132,
+     "0.8": 0.0332,
+     "0.95": 0.136
+    }
+   },
+   {
+    "cell_degrees": 0.03125,
+    "minzoom": 7,
+    "maxzoom": 8,
+    "cells": 481122,
+    "top_counts": {
+     "admin_level 10": 82978,
+     "admin_level 8": 202086,
+     "admin_level 6": 43637,
+     "admin_level 7": 26911,
+     "admin_level 9": 96941,
+     "other": 16758,
+     "admin_level 4": 3329,
+     "aboriginal_lands": 4157,
+     "place": 4325
+    },
+    "density_quantiles": {
+     "0.2": 0.096,
+     "0.4": 0.114,
+     "0.6": 0.131,
+     "0.8": 0.219,
+     "0.95": 0.444
+    }
+   }
+  ],
+  "density_quantiles": {
+   "0.2": 0.096,
+   "0.4": 0.114,
+   "0.6": 0.131,
+   "0.8": 0.219,
+   "0.95": 0.444
+  },
+  "top_cells": {
+   "admin_level 9": 122935,
+   "admin_level 8": 289840,
+   "admin_level 10": 101112,
+   "admin_level 7": 42558,
+   "aboriginal_lands": 7876,
+   "admin_level 6": 80102,
+   "other": 28564,
+   "place": 6144,
+   "admin_level 4": 6584
+  },
+  "pmtiles_bytes": 15401673,
+  "pmtiles_checksum": "1220e96395ba6e2361902fb7311e00c73a63ed622bc93f58ae1062a12149b9a56c26"
+ }
+}
