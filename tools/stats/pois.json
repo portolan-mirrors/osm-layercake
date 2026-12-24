@@ -11,9 +11,9 @@
   "size": 20816,
   "checksum": "12201bec297872efd265c0c998b7fa365e822ce2c94edadf066e25c8dd23bea1a4a7"
  },
- "measured": "2026-12-24T21:53:05Z",
+ "measured": "2026-12-24T22:22:45Z",
  "row_count": 63095072,
- "row_groups": 1,
+ "row_groups": 514,
  "schema": [
   [
    "type",
@@ -314,9 +314,11 @@
    "leisure": 11946893,
    "shop": 7237046,
    "tourism": 4062216,
-   "historic": 1979326,
-   "office": 1413272,
-   "other": 998369
+   "historic": 1978934,
+   "office": 1413528,
+   "other": 448738,
+   "craft": 361260,
+   "healthcare": 188507
   },
   "bands": [
    {
@@ -325,13 +327,15 @@
     "maxzoom": 2,
     "cells": 4879,
     "top_counts": {
-     "amenity": 3690,
-     "leisure": 432,
-     "shop": 48,
-     "tourism": 336,
-     "historic": 288,
-     "office": 67,
-     "other": 18
+     "amenity": 3686,
+     "historic": 286,
+     "leisure": 435,
+     "tourism": 343,
+     "shop": 47,
+     "craft": 11,
+     "office": 66,
+     "healthcare": 4,
+     "other": 1
     },
     "density_quantiles": {
      "0.2": 0.000548,
@@ -347,13 +351,15 @@
     "maxzoom": 4,
     "cells": 45621,
     "top_counts": {
-     "amenity": 32117,
-     "leisure": 5179,
-     "shop": 752,
-     "tourism": 4541,
-     "other": 479,
-     "historic": 2134,
-     "office": 419
+     "amenity": 32113,
+     "tourism": 4532,
+     "leisure": 5177,
+     "shop": 747,
+     "healthcare": 239,
+     "historic": 2146,
+     "office": 433,
+     "craft": 197,
+     "other": 37
     },
     "density_quantiles": {
      "0.2": 0.00198,
@@ -369,13 +375,15 @@
     "maxzoom": 6,
     "cells": 351071,
     "top_counts": {
-     "amenity": 231155,
-     "tourism": 35638,
-     "shop": 7613,
-     "leisure": 48529,
-     "other": 8155,
-     "historic": 17486,
-     "office": 2495
+     "amenity": 231236,
+     "historic": 17512,
+     "shop": 7610,
+     "leisure": 48599,
+     "tourism": 35470,
+     "healthcare": 5635,
+     "office": 2500,
+     "craft": 2140,
+     "other": 369
     },
     "density_quantiles": {
      "0.2": 0.0114,
@@ -391,13 +399,15 @@
     "maxzoom": 8,
     "cells": 1750279,
     "top_counts": {
-     "amenity": 1082735,
-     "leisure": 281053,
-     "shop": 47633,
-     "tourism": 176532,
-     "historic": 108620,
-     "office": 13539,
-     "other": 40167
+     "amenity": 1082796,
+     "leisure": 280701,
+     "tourism": 176546,
+     "shop": 47752,
+     "historic": 108708,
+     "office": 13581,
+     "craft": 11651,
+     "other": 2061,
+     "healthcare": 26483
     },
     "density_quantiles": {
      "0.2": 0.108,
@@ -416,15 +426,17 @@
    "0.95": 14.9
   },
   "top_cells": {
-   "amenity": 1349697,
-   "leisure": 335193,
-   "shop": 56046,
-   "tourism": 217047,
-   "historic": 128528,
-   "office": 16520,
-   "other": 48819
+   "amenity": 1349831,
+   "historic": 128652,
+   "leisure": 334912,
+   "tourism": 216891,
+   "shop": 56156,
+   "craft": 13999,
+   "office": 16580,
+   "healthcare": 32361,
+   "other": 2468
   },
-  "pmtiles_bytes": 63299598,
-  "pmtiles_checksum": "1220e165fbe2f20c81717272356747c3aa0cbc48cb1c1ea293d82a67597422e0e3fd"
+  "pmtiles_bytes": 63302942,
+  "pmtiles_checksum": "122083a6a85f05b4a8e869b5b40f77bd26b9c5cc5b8589c2ddf797ad8493588c6873"
  }
 }

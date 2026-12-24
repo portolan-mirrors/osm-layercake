@@ -10,7 +10,7 @@
   ],
   "id": "boundaries",
   "title": "OpenStreetMap Boundaries",
-  "description": "Administrative boundaries and subdivisions, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 824,175 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Columns map one to one to OSM tags. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
+  "description": "Administrative boundaries and subdivisions, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 824,175 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Most columns hold one OSM tag; the schema says which are lists, maps or derived. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
   "license": "ODbL-1.0",
   "keywords": [
     "OpenStreetMap",
@@ -93,7 +93,7 @@
       ]
     }
   },
-  "updated": "2026-12-24T21:53:01Z",
+  "updated": "2026-12-24T22:23:49Z",
   "layercake:source_updated": "2026-12-13T15:23:35Z",
   "layercake:etag": "fbc666224f3dbf8d634d5a2e12c8b788-395",
   "table:row_count": 824175,
@@ -253,7 +253,7 @@
       "title": "Item mirror (stac-geoparquet)",
       "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
       "file:size": 23573,
-      "file:checksum": "1220f626aa2b7cca445bda4856e15e959e927dbeb90c6146d0b6905b7280dacac034"
+      "file:checksum": "12204c29318049e673a3fe8ee9597def1bed671fcb70a181d5f9808940560711c1fb"
     },
     "overview": {
       "href": "./overview.pmtiles",
@@ -266,8 +266,8 @@
       "pmtiles:layers": [
         "overview"
       ],
-      "file:size": 15401673,
-      "file:checksum": "1220e96395ba6e2361902fb7311e00c73a63ed622bc93f58ae1062a12149b9a56c26"
+      "file:size": 15402345,
+      "file:checksum": "1220cc30a49640e275f573f6f5d48d4af872c537879df3ccf01b6825c8efe4679e97"
     },
     "style-density": {
       "href": "./styles/density.json",
@@ -299,7 +299,7 @@
         "default"
       ],
       "title": "Most common boundary kind",
-      "description": "The boundary kind most common among the boundaries whose bounding-box centre falls in the cell: an `admin_level` for `boundary=administrative`, otherwise the `boundary` value. `admin_level` numbers mean different tiers in each country; see the OSM wiki's [admin_level table](https://wiki.openstreetmap.org/wiki/Tag:boundary%3Dadministrative#admin_level).",
+      "description": "The boundary kind most common among the boundaries whose bounding-box centre falls in the cell: an `admin_level` for `boundary=administrative`, otherwise the `boundary` value. `admin_level` numbers mean different tiers in each country; see the OSM wiki's [admin_level table](https://wiki.openstreetmap.org/wiki/Tag:boundary%3Dadministrative#admin_level). Values outside the legend are pooled as `other` before the most common is chosen.",
       "file:size": 1149,
       "file:checksum": "1220817db0bbd70028f9e3a81870434fab9c51fcb85aaa4e6db2d1bf1afc6216ef03"
     },
@@ -310,9 +310,9 @@
         "thumbnail"
       ],
       "title": "Thumbnail of the default style",
-      "description": "The density style rendered over a light basemap at full extent.",
-      "file:size": 406890,
-      "file:checksum": "12204b3d6cb284119b25af162db17c72acb2c99edbd3d8190f4a83151f601f4bc850"
+      "description": "The default style, most common boundary kind, rendered over a light basemap for the inhabited world, 180°W to 180°E and 58°S to 78°N.",
+      "file:size": 387824,
+      "file:checksum": "1220b10cb99b55086b497ea4b94f49baf69c81ae00e7cd6f295daa89978c27675984"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/boundaries.description.json",

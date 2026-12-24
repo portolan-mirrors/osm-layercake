@@ -1,4 +1,4 @@
--- Kilometres of each road class in central Lyon
+-- Kilometres of each road class: whole ways whose bbox starts in central Lyon
 INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;
 SELECT highway, round(sum(ST_Length_Spheroid(geometry)) / 1000, 1) AS km
 FROM read_parquet('https://data.openstreetmap.us/layercake/highways.parquet')

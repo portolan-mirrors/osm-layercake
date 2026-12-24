@@ -34,20 +34,22 @@ GROUP BY 1 ORDER BY 2 DESC LIMIT 6;
 
 ## Recipe: green space per settlement
 
-Join to [settlements](../settlements/AGENTS.md) by distance: park area within about 2 km of each town node.
+Join to [settlements](../settlements/AGENTS.md) by distance: the total area of the parks whose centroid
+lies within about 2 km of each town node. Whole parks count, so a large park whose centroid is farther
+away is missed, and one whose centroid is near counts in full.
 
 ```sql
 INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;
 WITH towns AS (
-  SELECT name, geometry FROM read_parquet('https://data.openstreetmap.us/layercake/settlements.parquet')
+  SELECT id, name, geometry FROM read_parquet('https://data.openstreetmap.us/layercake/settlements.parquet')
   WHERE place = 'town' AND bbox.xmin BETWEEN 4.0 AND 5.0 AND bbox.ymin BETWEEN 51.5 AND 52.2),
 parks AS (
   SELECT geometry FROM read_parquet('https://data.openstreetmap.us/layercake/parks.parquet')
   WHERE leisure = 'park' AND bbox.xmin BETWEEN 3.9 AND 5.1 AND bbox.ymin BETWEEN 51.4 AND 52.3
     AND ST_GeometryType(geometry) IN ('POLYGON', 'MULTIPOLYGON'))
-SELECT t.name, round(sum(ST_Area_Spheroid(p.geometry)) / 1e4, 1) AS park_hectares
+SELECT t.name, t.id, round(sum(ST_Area_Spheroid(p.geometry)) / 1e4, 1) AS park_hectares
 FROM towns t JOIN parks p ON ST_DWithin(t.geometry, ST_Centroid(p.geometry), 0.02)
-GROUP BY 1 ORDER BY 2 DESC LIMIT 5;
+GROUP BY t.id, t.name ORDER BY park_hectares DESC LIMIT 5;
 ```
 
 `ST_DWithin` here takes degrees (0.02° is about 2 km of latitude); it is a neighbourhood filter, not an

@@ -45,3 +45,6 @@ WHERE bbox.xmin BETWEEN 12.50 AND 12.65 AND bbox.ymin BETWEEN 55.62 AND 55.72
   AND (highway = 'cycleway' OR cycleway IN ('track', 'lane'))
   AND ST_GeometryType(geometry) IN ('LINESTRING', 'MULTILINESTRING');
 ```
+
+The total is over whole ways whose bounding box starts in the box, not the network clipped to it; see
+[Read only what you need](../AGENTS.md#read-only-what-you-need) for an exact clip.

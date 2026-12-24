@@ -10,7 +10,7 @@
   ],
   "id": "highways",
   "title": "OpenStreetMap Highways",
-  "description": "Roads, sidewalks, trails, and any other land route that people can travel along, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 305,671,237 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Columns map one to one to OSM tags. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
+  "description": "Roads, sidewalks, trails, and any other land route that people can travel along, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 305,671,237 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Most columns hold one OSM tag; the schema says which are lists, maps or derived. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
   "license": "ODbL-1.0",
   "keywords": [
     "OpenStreetMap",
@@ -93,7 +93,7 @@
       ]
     }
   },
-  "updated": "2026-12-24T21:57:12Z",
+  "updated": "2026-12-24T22:23:45Z",
   "layercake:source_updated": "2026-12-13T15:41:53Z",
   "layercake:etag": "483d544a0ff4217d1812dc305597633b-5565",
   "table:row_count": 305671237,
@@ -313,7 +313,7 @@
       "title": "Item mirror (stac-geoparquet)",
       "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
       "file:size": 23507,
-      "file:checksum": "1220f1a072927f294cebdf25274e8b7d4c0d5191031335288d7b44c7b79091b28a55"
+      "file:checksum": "1220cccf8ca189419303ab836fc06b9bb189cf2fc1b4cdac2037e17c984c313fd9d4"
     },
     "overview": {
       "href": "./overview.pmtiles",
@@ -326,8 +326,8 @@
       "pmtiles:layers": [
         "overview"
       ],
-      "file:size": 159999360,
-      "file:checksum": "1220ef987a7938d8922fc5eebccc11305c328eabd336ab1883b3c1df7638ad27b9aa"
+      "file:size": 160006893,
+      "file:checksum": "1220346528e4d7fdfeba70f20c68ba7c242db1c25ab2cf8d2752ee2ae8e56a568044"
     },
     "style-density": {
       "href": "./styles/density.json",
@@ -359,7 +359,7 @@
         "style"
       ],
       "title": "Most common highway class",
-      "description": "The `highway` value most common among the cell's features. A count of features, not of length: a dense grid of short footway segments outnumbers one long trunk road.",
+      "description": "The `highway` value most common among the cell's features. A count of features, not of length: a dense grid of short footway segments outnumbers one long trunk road. Values outside the legend are pooled as `other` before the most common is chosen.",
       "file:size": 1109,
       "file:checksum": "12204d3ac59497b20ff210bb407ca502114b89622ed8e129c4496bb16d24f9836fba"
     },
@@ -370,9 +370,9 @@
         "thumbnail"
       ],
       "title": "Thumbnail of the default style",
-      "description": "The density style rendered over a light basemap at full extent.",
-      "file:size": 404656,
-      "file:checksum": "1220517ed96a46341a2e748e3f5ba722dd4c36a735be207f7bc85d0ed87c73236dd8"
+      "description": "The default style, highways per square kilometre, rendered over a light basemap for the inhabited world, 180°W to 180°E and 58°S to 78°N.",
+      "file:size": 384931,
+      "file:checksum": "12203798b2462f3d4b9f65e041d278a1df4bdfcfdb0308b202c665ece3447221d699"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/highways.description.json",

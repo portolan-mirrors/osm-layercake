@@ -11,9 +11,9 @@
   "size": 8113,
   "checksum": "1220db701bda879cd49df6df6f7e42c1018bf3e13a01f7549e23fdb09606357f5f93"
  },
- "measured": "2026-12-24T21:53:16Z",
+ "measured": "2026-12-24T22:22:04Z",
  "row_count": 39705448,
- "row_groups": 1,
+ "row_groups": 324,
  "schema": [
   [
    "type",
@@ -190,11 +190,11 @@
     "maxzoom": 2,
     "cells": 5006,
     "top_counts": {
-     "stream": 3358,
-     "canal": 215,
+     "stream": 3353,
      "drain": 138,
+     "river": 1136,
      "ditch": 163,
-     "river": 1131,
+     "canal": 215,
      "other": 1
     },
     "density_quantiles": {
@@ -211,12 +211,12 @@
     "maxzoom": 4,
     "cells": 58288,
     "top_counts": {
-     "river": 17744,
-     "stream": 34697,
-     "ditch": 1964,
-     "drain": 1462,
-     "canal": 2290,
-     "other": 131
+     "stream": 34689,
+     "river": 17753,
+     "ditch": 1963,
+     "canal": 2287,
+     "drain": 1467,
+     "other": 129
     },
     "density_quantiles": {
      "0.2": 0.00401,
@@ -232,12 +232,12 @@
     "maxzoom": 6,
     "cells": 565500,
     "top_counts": {
-     "ditch": 21745,
-     "stream": 354653,
-     "river": 151044,
-     "drain": 14776,
-     "other": 1864,
-     "canal": 21418
+     "stream": 354444,
+     "ditch": 21728,
+     "drain": 14772,
+     "river": 151254,
+     "canal": 21446,
+     "other": 1856
     },
     "density_quantiles": {
      "0.2": 0.0134,
@@ -253,12 +253,12 @@
     "maxzoom": 8,
     "cells": 3890185,
     "top_counts": {
-     "drain": 109834,
-     "stream": 2871528,
-     "ditch": 182089,
-     "canal": 118866,
-     "river": 593167,
-     "other": 14701
+     "stream": 2871408,
+     "other": 14702,
+     "drain": 109862,
+     "river": 592988,
+     "ditch": 182191,
+     "canal": 119034
     },
     "density_quantiles": {
      "0.2": 0.131,
@@ -277,14 +277,14 @@
    "0.95": 5.42
   },
   "top_cells": {
-   "stream": 3264236,
-   "canal": 142789,
-   "drain": 126210,
-   "ditch": 205961,
-   "river": 763086,
-   "other": 16697
+   "stream": 3263894,
+   "drain": 126239,
+   "river": 763131,
+   "ditch": 206045,
+   "canal": 142982,
+   "other": 16688
   },
-  "pmtiles_bytes": 100187231,
-  "pmtiles_checksum": "122021d677b6673638cac678d8acc078321b1be294eba32257760ec84bac3cd44c30"
+  "pmtiles_bytes": 100240753,
+  "pmtiles_checksum": "1220c25ae2c29922ef6f646649e30af3ca409d7722493fa9e2814e71a7c44834d09b"
  }
 }

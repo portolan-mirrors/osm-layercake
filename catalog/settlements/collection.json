@@ -10,7 +10,7 @@
   ],
   "id": "settlements",
   "title": "OpenStreetMap Settlements",
-  "description": "Populated places: cities, towns, neighborhoods, villages, etc, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 5,096,129 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Columns map one to one to OSM tags. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
+  "description": "Populated places: cities, towns, neighborhoods, villages, etc, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 5,096,129 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Most columns hold one OSM tag; the schema says which are lists, maps or derived. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
   "license": "ODbL-1.0",
   "keywords": [
     "OpenStreetMap",
@@ -93,7 +93,7 @@
       ]
     }
   },
-  "updated": "2026-12-24T21:52:58Z",
+  "updated": "2026-12-24T22:29:32Z",
   "layercake:source_updated": "2026-12-13T15:26:17Z",
   "layercake:etag": "d8ac7cf2007a9b197bb8d4ffbeb69011-42",
   "table:row_count": 5096129,
@@ -203,7 +203,7 @@
       "title": "Item mirror (stac-geoparquet)",
       "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
       "file:size": 23608,
-      "file:checksum": "12207df1f0a6b63b45a6363ec0f84c5deebc24daad17c3d9f162a28e11eabbe4ba78"
+      "file:checksum": "12206109a574bab2fc06af6ae6940562681946f2814f4a8ea56bbcc74a5cde228f47"
     },
     "overview": {
       "href": "./overview.pmtiles",
@@ -216,8 +216,8 @@
       "pmtiles:layers": [
         "overview"
       ],
-      "file:size": 45170999,
-      "file:checksum": "1220179dc6a58a116d5df81aa5388ad9c94b3bce614329c678700c9df851e086777a"
+      "file:size": 45157081,
+      "file:checksum": "122091270b0aad6aebfebfd53d573a3264ec4b89b871066f4aa111d0d043cbe868e3"
     },
     "style-density": {
       "href": "./styles/density.json",
@@ -249,7 +249,7 @@
         "style"
       ],
       "title": "Most common place type",
-      "description": "The `place` value most common among the cell's settlement nodes.",
+      "description": "The `place` value most common among the cell's settlement nodes. Values outside the legend are pooled as `other` before the most common is chosen.",
       "file:size": 1111,
       "file:checksum": "1220f0ffd2dda00afd5f18cce098476272911499a23254ea3e4405ddfcf9358d7f2c"
     },
@@ -260,9 +260,9 @@
         "thumbnail"
       ],
       "title": "Thumbnail of the default style",
-      "description": "The density style rendered over a light basemap at full extent.",
-      "file:size": 401694,
-      "file:checksum": "1220f425d1d0f47597b9fbac036ffd7681d3641af7c8fa814bcebbbd7a77800d6faf"
+      "description": "The default style, settlements per square kilometre, rendered over a light basemap for the inhabited world, 180°W to 180°E and 58°S to 78°N.",
+      "file:size": 382305,
+      "file:checksum": "1220d4df26af17fa497d9293b9538a071a25fd2df49ae3aa436be06aa11f1bd89d2b"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/settlements.description.json",

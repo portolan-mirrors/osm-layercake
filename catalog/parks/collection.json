@@ -10,7 +10,7 @@
   ],
   "id": "parks",
   "title": "OpenStreetMap Parks",
-  "description": "Parks and protected areas, from small urban parks to large wilderness preserves, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 1,514,077 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Columns map one to one to OSM tags. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
+  "description": "Parks and protected areas, from small urban parks to large wilderness preserves, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 1,514,077 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Most columns hold one OSM tag; the schema says which are lists, maps or derived. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
   "license": "ODbL-1.0",
   "keywords": [
     "OpenStreetMap",
@@ -93,7 +93,7 @@
       ]
     }
   },
-  "updated": "2026-12-24T21:52:59Z",
+  "updated": "2026-12-24T22:29:31Z",
   "layercake:source_updated": "2026-12-13T15:24:22Z",
   "layercake:etag": "4ed78acfb5ecf04ea5184747b63ae3f3-137",
   "table:row_count": 1514077,
@@ -268,7 +268,7 @@
       "title": "Item mirror (stac-geoparquet)",
       "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
       "file:size": 23360,
-      "file:checksum": "1220d4fc83acf0527f4944b27452724b363ad6de71ecf2a4b56f423518f090e29714"
+      "file:checksum": "1220e22286e6214a9fec22b79722cb98966b7cfef979a7e0b32e285a8e5abaa3b70f"
     },
     "overview": {
       "href": "./overview.pmtiles",
@@ -281,8 +281,8 @@
       "pmtiles:layers": [
         "overview"
       ],
-      "file:size": 16789286,
-      "file:checksum": "1220c9485ca601b297595965e542c92ce3d992ad1174fce7c75f81fbadbe08401464"
+      "file:size": 16801756,
+      "file:checksum": "122022870d76f4ba48b18277db3b1589ef8bf331436ef81ba742477d31125f625166"
     },
     "style-density": {
       "href": "./styles/density.json",
@@ -325,9 +325,9 @@
         "thumbnail"
       ],
       "title": "Thumbnail of the default style",
-      "description": "The density style rendered over a light basemap at full extent.",
-      "file:size": 395374,
-      "file:checksum": "1220c4c9bfc4593a834a6c8e75316fc979a52316e3eae1ffacaab36764ead65746ef"
+      "description": "The default style, parks per square kilometre, rendered over a light basemap for the inhabited world, 180°W to 180°E and 58°S to 78°N.",
+      "file:size": 376123,
+      "file:checksum": "1220ab8ac07040c81a7a928aec2111986ed976ffacc203520964c073ff503d7ea7e4"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/parks.description.json",

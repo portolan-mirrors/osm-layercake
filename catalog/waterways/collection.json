@@ -10,7 +10,7 @@
   ],
   "id": "waterways",
   "title": "OpenStreetMap Waterways",
-  "description": "Rivers, streams, canals, ditches, fairways, and other linear watercourses, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 39,705,448 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Columns map one to one to OSM tags. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
+  "description": "Rivers, streams, canals, ditches, fairways, and other linear watercourses, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 39,705,448 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Most columns hold one OSM tag; the schema says which are lists, maps or derived. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
   "license": "ODbL-1.0",
   "keywords": [
     "OpenStreetMap",
@@ -93,7 +93,7 @@
       ]
     }
   },
-  "updated": "2026-12-24T21:53:16Z",
+  "updated": "2026-12-24T22:22:04Z",
   "layercake:source_updated": "2026-12-13T15:29:25Z",
   "layercake:etag": "98b191ae9dd385fa944adfdd4b3208b4-1548",
   "table:row_count": 39705448,
@@ -293,7 +293,7 @@
       "title": "Item mirror (stac-geoparquet)",
       "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
       "file:size": 23526,
-      "file:checksum": "1220ee93e1eeb7ca5dff67cb538ccbdf81702324558b686607765fd5fb6001ddfdac"
+      "file:checksum": "1220ab6160caa64e500d2b97b61482a4934c1fe7c677d024193408358fd374d24e1a"
     },
     "overview": {
       "href": "./overview.pmtiles",
@@ -306,8 +306,8 @@
       "pmtiles:layers": [
         "overview"
       ],
-      "file:size": 100187231,
-      "file:checksum": "122021d677b6673638cac678d8acc078321b1be294eba32257760ec84bac3cd44c30"
+      "file:size": 100240753,
+      "file:checksum": "1220c25ae2c29922ef6f646649e30af3ca409d7722493fa9e2814e71a7c44834d09b"
     },
     "style-density": {
       "href": "./styles/density.json",
@@ -339,7 +339,7 @@
         "style"
       ],
       "title": "Most common waterway type",
-      "description": "The `waterway` value most common among the cell's ways. A count of ways, not of length.",
+      "description": "The `waterway` value most common among the cell's ways. A count of ways, not of length. Values outside the legend are pooled as `other` before the most common is chosen.",
       "file:size": 969,
       "file:checksum": "122060eade2371ec68bd8aa7d474de38cd97ddbebf0ccb847cfa53ba599e349f15b4"
     },
@@ -350,9 +350,9 @@
         "thumbnail"
       ],
       "title": "Thumbnail of the default style",
-      "description": "The density style rendered over a light basemap at full extent.",
-      "file:size": 392251,
-      "file:checksum": "12204f12f8aeb9c4c21e7946842f7096445e45a556ab82bca86940ec50f669268cf6"
+      "description": "The default style, waterways per square kilometre, rendered over a light basemap for the inhabited world, 180°W to 180°E and 58°S to 78°N.",
+      "file:size": 373616,
+      "file:checksum": "122036afabe239bc552a4da271fc69c9dae13f7b122d6eb669089c78ee65d4f8ec47"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/waterways.description.json",

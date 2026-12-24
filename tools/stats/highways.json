@@ -11,9 +11,9 @@
   "size": 7197,
   "checksum": "1220d37e1d63056b834872b6be3943218d69bde346a3afa875594db47a278fd5fa5b"
  },
- "measured": "2026-12-24T21:57:12Z",
+ "measured": "2026-12-24T22:23:45Z",
  "row_count": 305671237,
- "row_groups": 1,
+ "row_groups": 2488,
  "schema": [
   [
    "type",
@@ -212,14 +212,14 @@
     "maxzoom": 2,
     "cells": 4869,
     "top_counts": {
-     "service": 1017,
-     "residential": 1627,
+     "residential": 1626,
+     "track": 1097,
+     "service": 1014,
+     "path": 393,
      "other": 272,
      "footway": 147,
-     "track": 1099,
-     "unclassified": 278,
-     "path": 390,
-     "tertiary": 38,
+     "unclassified": 280,
+     "tertiary": 39,
      "crossing": 1
     },
     "density_quantiles": {
@@ -236,15 +236,15 @@
     "maxzoom": 4,
     "cells": 53422,
     "top_counts": {
-     "residential": 14853,
-     "service": 7866,
-     "track": 15177,
-     "footway": 1020,
-     "other": 3332,
-     "unclassified": 6302,
-     "path": 4165,
-     "tertiary": 703,
-     "crossing": 4
+     "residential": 14848,
+     "track": 15163,
+     "service": 7860,
+     "path": 4157,
+     "other": 3343,
+     "unclassified": 6324,
+     "footway": 1018,
+     "tertiary": 704,
+     "crossing": 5
     },
     "density_quantiles": {
      "0.2": 0.0121,
@@ -260,15 +260,15 @@
     "maxzoom": 6,
     "cells": 580137,
     "top_counts": {
-     "residential": 124204,
-     "service": 75440,
-     "other": 41769,
-     "path": 39215,
-     "track": 172173,
-     "footway": 8054,
-     "unclassified": 101415,
-     "tertiary": 17708,
-     "crossing": 159
+     "track": 172117,
+     "service": 75401,
+     "residential": 124250,
+     "unclassified": 101303,
+     "other": 41824,
+     "path": 39251,
+     "footway": 8078,
+     "tertiary": 17752,
+     "crossing": 161
     },
     "density_quantiles": {
      "0.2": 0.0326,
@@ -284,15 +284,15 @@
     "maxzoom": 8,
     "cells": 5217813,
     "top_counts": {
-     "residential": 949490,
-     "tertiary": 223308,
-     "track": 1519709,
-     "unclassified": 991071,
-     "service": 749574,
-     "path": 324486,
-     "other": 394945,
-     "footway": 62588,
-     "crossing": 2642
+     "residential": 948965,
+     "service": 749066,
+     "unclassified": 991052,
+     "track": 1520043,
+     "path": 324632,
+     "other": 395327,
+     "footway": 62614,
+     "tertiary": 223468,
+     "crossing": 2646
     },
     "density_quantiles": {
      "0.2": 0.171,
@@ -311,17 +311,17 @@
    "0.95": 23.1
   },
   "top_cells": {
-   "service": 833897,
-   "residential": 1090174,
-   "other": 440318,
-   "footway": 71809,
-   "track": 1708158,
-   "unclassified": 1099066,
-   "path": 368256,
-   "tertiary": 241757,
-   "crossing": 2806
+   "residential": 1089689,
+   "track": 1708420,
+   "service": 833341,
+   "path": 368433,
+   "other": 440766,
+   "footway": 71857,
+   "unclassified": 1098959,
+   "tertiary": 241963,
+   "crossing": 2813
   },
-  "pmtiles_bytes": 159999360,
-  "pmtiles_checksum": "1220ef987a7938d8922fc5eebccc11305c328eabd336ab1883b3c1df7638ad27b9aa"
+  "pmtiles_bytes": 160006893,
+  "pmtiles_checksum": "1220346528e4d7fdfeba70f20c68ba7c242db1c25ab2cf8d2752ee2ae8e56a568044"
  }
 }

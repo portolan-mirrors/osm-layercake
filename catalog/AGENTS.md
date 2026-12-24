@@ -40,9 +40,10 @@ file, and keeps no earlier build. Two consequences:
 - **`(type, id)` is the key.** `id` is the OSM element id and is unique only within an element type: a
   node and a way can share an id. Join and deduplicate on both columns.
   <!-- SELECT type, id FROM read_parquet('https://data.openstreetmap.us/layercake/settlements.parquet') GROUP BY ALL HAVING count(*) > 1 LIMIT 1 -->
-- **One element can be in several layers.** A building tagged `amenity=hospital` and `addr:*` is a row in
+- **One element can be in several layers.** A building tagged `amenity=hospital` and `addr:housenumber` is a row in
   `buildings`, `pois` and `addresses`, with the same `type` and `id`. Join on `(type, id)` to combine
-  them; do not add their counts up as distinct places.
+  them; do not add their counts up as distinct places. Only `addr:housenumber` or `addr:housename`
+  qualifies an element for `addresses`; `addr:street` or `addr:postcode` alone does not.
 - There are no foreign keys between layers. Spatial joins (point in boundary polygon) are the usual way
   to combine them.
 
@@ -59,6 +60,13 @@ Each file is one planet-wide Parquet file sorted on a Hilbert curve (`postproces
 repository), with a `bbox` struct column. A filter on `bbox.xmin` and `bbox.ymin` lets DuckDB skip
 row groups, so a city query reads a few megabytes even from the buildings file. Without a bbox filter a
 query reads the columns it names from every row group. Name columns; avoid `SELECT *`.
+
+The recipes filter with `bbox.xmin BETWEEN w AND e AND bbox.ymin BETWEEN s AND n`. That keeps features
+whose bounding box has its south-west corner in the box: a cheap neighbourhood selection. It misses a
+feature that enters the box from the west or south, and keeps all of one that runs out to the east or
+north, so a sum of lengths or areas is a total over whole selected features, not over the box. For an
+exact total inside an area, prune with an overlap test (`bbox.xmax >= w AND bbox.xmin <= e AND
+bbox.ymax >= s AND bbox.ymin <= n`) and measure `ST_Intersection(geometry, area)`.
 
 ## Advanced recipe: hospitals in one country
 

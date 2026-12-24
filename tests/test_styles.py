@@ -40,7 +40,10 @@ for layer, cfg in CFG.items():
                 errors.append(f"{layer}/{key}: layer {lyr['id']} reads {lyr.get('source-layer')}")
             fill = lyr["paint"]["fill-color"]
             if key in dflt:
-                defaults[layer] = json.dumps(fill)
+                # The colours alone: two styles with the same ramp and
+                # different breaks or labels look the same on a map.
+                colours = fill[2::2] if fill[0] == "step" else fill[3:-1:2] + [fill[-1]]
+                defaults[layer] = json.dumps(colours)
             if fill[0] == "match":
                 values = fill[2:-1:2]
                 allowed = set(cfg["overview"].get("classes", [])) | {"other"}
@@ -49,6 +52,8 @@ for layer, cfg in CFG.items():
                         errors.append(f"{layer}/{key}: legend value {v!r} is not a class the overview writes")
                     elif not totals.get(v):
                         errors.append(f"{layer}/{key}: legend value {v!r} holds no features")
+                if missing := {k for k, n in totals.items() if n} - set(values):
+                    errors.append(f"{layer}/{key}: populated classes missing from the legend: {sorted(missing)}")
             elif fill[0] == "step":
                 breaks = fill[3::2]
                 if any(b >= c for b, c in zip(breaks, breaks[1:])):

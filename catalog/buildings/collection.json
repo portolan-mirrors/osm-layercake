@@ -10,7 +10,7 @@
   ],
   "id": "buildings",
   "title": "OpenStreetMap Buildings",
-  "description": "Permanent, human-made structures with a roof, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 714,900,622 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Columns map one to one to OSM tags. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
+  "description": "Permanent, human-made structures with a roof, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 714,900,622 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Most columns hold one OSM tag; the schema says which are lists, maps or derived. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
   "license": "ODbL-1.0",
   "keywords": [
     "OpenStreetMap",
@@ -93,7 +93,7 @@
       ]
     }
   },
-  "updated": "2026-12-24T21:59:58Z",
+  "updated": "2026-12-24T22:29:29Z",
   "layercake:source_updated": "2026-12-13T15:45:20Z",
   "layercake:etag": "ef954a8af5c7c763149b47d36390ed81-8853",
   "table:row_count": 714900622,
@@ -258,7 +258,7 @@
       "title": "Item mirror (stac-geoparquet)",
       "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
       "file:size": 23536,
-      "file:checksum": "1220bc1d781a48d89eb617934b290d6abade3170f20ecdef53463dc7e321b27e6c14"
+      "file:checksum": "1220d12083ee45bc61aafbc1850393052d1225d513f6f010ff73935cb488730087d0"
     },
     "overview": {
       "href": "./overview.pmtiles",
@@ -271,8 +271,8 @@
       "pmtiles:layers": [
         "overview"
       ],
-      "file:size": 89816738,
-      "file:checksum": "12202228e2fec6ec0e2342a0e1fc621f0078098c9637b74af074e1a9a283cd71670f"
+      "file:size": 89752715,
+      "file:checksum": "12200484ac4c251ac0f53e49727bc89c9cc9dc387e648f4296bf1e44405d0770a555"
     },
     "style-density": {
       "href": "./styles/density.json",
@@ -315,9 +315,9 @@
         "thumbnail"
       ],
       "title": "Thumbnail of the default style",
-      "description": "The density style rendered over a light basemap at full extent.",
-      "file:size": 413420,
-      "file:checksum": "1220508ab9329127e430454c8a88ef3802b4ff68c8618229abe632291d4ae70be106"
+      "description": "The default style, buildings per square kilometre, rendered over a light basemap for the inhabited world, 180°W to 180°E and 58°S to 78°N.",
+      "file:size": 393572,
+      "file:checksum": "12204841e3275003c9c8ba69abcd7c50b07415284af229af758b4f0ce3c61474083f"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/buildings.description.json",

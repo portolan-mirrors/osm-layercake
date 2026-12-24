@@ -11,9 +11,9 @@
   "size": 6004,
   "checksum": "1220c3ea61add235db879be1992bc355a517f4f0c86e29a5b4daa3a687963d0123e3"
  },
- "measured": "2026-12-24T21:53:01Z",
+ "measured": "2026-12-24T22:23:54Z",
  "row_count": 5200610,
- "row_groups": 1,
+ "row_groups": 43,
  "schema": [
   [
    "type",
@@ -132,16 +132,16 @@
     "maxzoom": 2,
     "cells": 4262,
     "top_counts": {
-     "not specified": 2777,
-     "marsh": 349,
-     "swamp": 182,
+     "not specified": 2781,
      "reedbed": 73,
-     "bog": 167,
-     "other": 96,
-     "tidalflat": 125,
-     "mangrove": 278,
      "wet_meadow": 153,
-     "saltmarsh": 62
+     "marsh": 351,
+     "bog": 170,
+     "tidalflat": 123,
+     "swamp": 178,
+     "mangrove": 277,
+     "other": 95,
+     "saltmarsh": 61
     },
     "density_quantiles": {
      "0.2": 0.000176,
@@ -157,16 +157,16 @@
     "maxzoom": 4,
     "cells": 31065,
     "top_counts": {
-     "not specified": 19643,
-     "marsh": 2991,
-     "bog": 1661,
-     "wet_meadow": 1332,
+     "not specified": 19638,
      "swamp": 1521,
-     "mangrove": 1159,
-     "reedbed": 698,
-     "saltmarsh": 347,
-     "other": 991,
-     "tidalflat": 722
+     "marsh": 2999,
+     "bog": 1645,
+     "wet_meadow": 1328,
+     "reedbed": 705,
+     "other": 1002,
+     "tidalflat": 720,
+     "mangrove": 1158,
+     "saltmarsh": 349
     },
     "density_quantiles": {
      "0.2": 0.000818,
@@ -182,16 +182,16 @@
     "maxzoom": 6,
     "cells": 185658,
     "top_counts": {
-     "not specified": 112826,
-     "other": 5561,
-     "bog": 16434,
-     "wet_meadow": 7611,
-     "reedbed": 5210,
-     "mangrove": 4171,
-     "tidalflat": 3130,
-     "marsh": 18364,
-     "swamp": 11068,
-     "saltmarsh": 1283
+     "not specified": 112720,
+     "swamp": 11100,
+     "other": 5567,
+     "marsh": 18416,
+     "reedbed": 5224,
+     "bog": 16402,
+     "wet_meadow": 7627,
+     "tidalflat": 3146,
+     "mangrove": 4162,
+     "saltmarsh": 1294
     },
     "density_quantiles": {
      "0.2": 0.0106,
@@ -207,16 +207,16 @@
     "maxzoom": 8,
     "cells": 965371,
     "top_counts": {
-     "bog": 135531,
-     "other": 25049,
-     "not specified": 574581,
-     "wet_meadow": 31324,
-     "swamp": 60292,
-     "marsh": 84132,
-     "tidalflat": 11068,
-     "saltmarsh": 4839,
-     "reedbed": 25206,
-     "mangrove": 13349
+     "bog": 135398,
+     "marsh": 84052,
+     "not specified": 574471,
+     "reedbed": 25294,
+     "other": 25053,
+     "swamp": 60530,
+     "wet_meadow": 31295,
+     "mangrove": 13382,
+     "saltmarsh": 4828,
+     "tidalflat": 11068
     },
     "density_quantiles": {
      "0.2": 0.14,
@@ -235,18 +235,18 @@
    "0.95": 3.33
   },
   "top_cells": {
-   "not specified": 709827,
-   "marsh": 105836,
-   "swamp": 73063,
-   "reedbed": 31187,
-   "bog": 153793,
-   "other": 31697,
-   "tidalflat": 15045,
-   "mangrove": 18957,
-   "wet_meadow": 40420,
-   "saltmarsh": 6531
+   "not specified": 709610,
+   "reedbed": 31296,
+   "wet_meadow": 40403,
+   "marsh": 105818,
+   "bog": 153615,
+   "tidalflat": 15057,
+   "swamp": 73329,
+   "mangrove": 18979,
+   "other": 31717,
+   "saltmarsh": 6532
   },
-  "pmtiles_bytes": 29215008,
-  "pmtiles_checksum": "1220c174f5681f26b76565f1a6af110e8a83cd40c42ac971ac25c93d9a816819e8ef"
+  "pmtiles_bytes": 29217641,
+  "pmtiles_checksum": "122086a1cf22887bf20134fdd51c58291299c6fbb02a264553d2b3430fa24d6e107c"
  }
 }

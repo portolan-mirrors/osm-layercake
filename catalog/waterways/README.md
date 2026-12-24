@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osm-layercake/waterways/collection.json) · [Source repository](https://github.com/portolan-mirrors/osm-layercake) · [Report a problem](https://github.com/portolan-mirrors/osm-layercake/issues) · [Hosting page](https://source.coop/portolan-mirrors/osm-layercake)
 
-Rivers, streams, canals, ditches, fairways, and other linear watercourses, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 39,705,448 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Columns map one to one to OSM tags. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit "© OpenStreetMap contributors" and share adapted databases alike.
+Rivers, streams, canals, ditches, fairways, and other linear watercourses, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 39,705,448 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Most columns hold one OSM tag; the schema says which are lists, maps or derived. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit "© OpenStreetMap contributors" and share adapted databases alike.
 
 Agents and anyone writing queries: read [AGENTS.md](AGENTS.md) first.
 
@@ -18,11 +18,11 @@ Geometry types in the file: LineString.
 |---|---|
 | Rows | 39,705,448 |
 | File size | 8,112,976,402 bytes (7.6 GiB) |
-| Row groups | 1 |
+| Row groups | 324 |
 | Newest edit in the file | 2026-12-03T12:57:46Z |
 | Oldest last-edit in the file | 2006-09-10T11:21:45Z |
 | File written by Layercake (Last-Modified) | 2026-12-13T15:29:25Z |
-| Measured by this catalog | 2026-12-24T21:53:16Z |
+| Measured by this catalog | 2026-12-24T22:22:04Z |
 | sha256 multihash | `1220c6f832eaac382f825cd33240c8b1ac9cc9aa0db6904bf8be6aaaae0c6e2a4d65` |
 
 The file is a **moving snapshot**. OpenStreetMap US rebuilds Layercake from a newer planet file and
@@ -50,8 +50,10 @@ The [agent guide](AGENTS.md) has more recipes, including joins with the other la
 
 ## Schema
 
-Each column is described from the expression in the upstream SQL that builds it; values are OSM tag
-values as mappers entered them, with no cleaning. Follow the wiki link for what a tag's values mean.
+Each column is described from the expression in the upstream SQL that builds it. A column that holds
+one tag keeps its values as mappers entered them, with no cleaning; list columns split a tag on `;`, map
+columns gather every tag with one prefix, and a few columns are cast or derived, as their descriptions
+say. Follow the wiki link for what a tag's values mean.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -104,7 +106,7 @@ GeoParquet.
 |---|---|---|
 | `styles/density.json` | Waterways per square kilometre (default) | Features per km² in each grid cell, in 6 classes cut near the 20th, 40th, 60th, 80th and 95th percentiles of the coarsest (2°) grid, so cells read darker as you zoom in to the finer grids. A feature counts in the cell that holds the centre of its bounding box. Density reflects mapping effort as much as the world: see the known limitations. |
 | `styles/edit-recency.json` | Mean year of last edit | The mean `timestamp` of the cell's features, as a year: red where the features were last touched before 2012, blue where they were edited since 2024. Old does not mean wrong, but it marks where nobody has checked the map in a long time. |
-| `styles/dominant-type.json` | Most common waterway type | The `waterway` value most common among the cell's ways. A count of ways, not of length. |
+| `styles/dominant-type.json` | Most common waterway type | The `waterway` value most common among the cell's ways. A count of ways, not of length. Values outside the legend are pooled as `other` before the most common is chosen. |
 
 ## Known limitations
 

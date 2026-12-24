@@ -11,9 +11,9 @@
   "size": 5507,
   "checksum": "12200bee3b89c52d1e7d285993f14e8dc1a7401e79391486fe6b5bf7dd8becf16f1e"
  },
- "measured": "2026-12-24T21:59:58Z",
+ "measured": "2026-12-24T22:29:29Z",
  "row_count": 714900622,
- "row_groups": 1,
+ "row_groups": 5818,
  "schema": [
   [
    "type",
@@ -218,7 +218,7 @@
    "0.95": 140.0
   },
   "top_cells": null,
-  "pmtiles_bytes": 89816738,
-  "pmtiles_checksum": "12202228e2fec6ec0e2342a0e1fc621f0078098c9637b74af074e1a9a283cd71670f"
+  "pmtiles_bytes": 89752715,
+  "pmtiles_checksum": "12200484ac4c251ac0f53e49727bc89c9cc9dc387e648f4296bf1e44405d0770a555"
  }
 }

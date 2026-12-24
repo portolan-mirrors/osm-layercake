@@ -196,6 +196,10 @@ def density_breaks(s: dict) -> list[float]:
     return out
 
 
+def default_title(styles: dict[str, dict]) -> str:
+    return next(st["title"] for st in styles.values() if st["default"]).lower()
+
+
 def make_styles(layer: str, s: dict) -> dict[str, dict]:
     c = CFG[layer]
     ov = c["overview"]
@@ -239,7 +243,9 @@ def make_styles(layer: str, s: dict) -> dict[str, dict]:
         styles[key] = {
             "doc": style_doc(ov["class_title"], layer, m, "One colour per value of `top`."),
             "title": ov["class_title"],
-            "description": ov["class_description"],
+            "description": ov["class_description"] + (
+                " Values outside the legend are pooled as `other` before the most common is chosen."
+                if "other" in values else ""),
             "default": c.get("default_style") == "class",
             "values": values,
         }
@@ -266,7 +272,7 @@ def collection_description(layer: str, s: dict) -> str:
         f"[OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at "
         f"data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, "
         f"re-measures its size, checksum, row count and schema after each rebuild, and adds a "
-        f"feature-density overview map. Columns map one to one to OSM tags. The current file holds edits up to "
+        f"feature-density overview map. Most columns hold one OSM tag; the schema says which are lists, maps or derived. The current file holds edits up to "
         f"{day(s['edited_max'])}. Licensed under the [ODbL 1.0]({ODBL}): credit \"© OpenStreetMap "
         f"contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query."
     )
@@ -391,7 +397,8 @@ def make_collection(layer: str, s: dict, styles: dict, item: dict, data_dir: Pat
         assets["thumbnail"] = {
             "href": "./thumbnail.png", "type": "image/png", "roles": ["thumbnail"],
             "title": "Thumbnail of the default style",
-            "description": "The density style rendered over a light basemap at full extent.",
+            "description": (f"The default style, {default_title(styles)}, rendered over a light "
+                            "basemap for the inhabited world, 180°W to 180°E and 58°S to 78°N."),
             **file_info(thumb),
         }
     assets["metadata"] = {
@@ -517,8 +524,10 @@ The [agent guide](AGENTS.md) has more recipes, including joins with the other la
 
 ## Schema
 
-Each column is described from the expression in the upstream SQL that builds it; values are OSM tag
-values as mappers entered them, with no cleaning. Follow the wiki link for what a tag's values mean.
+Each column is described from the expression in the upstream SQL that builds it. A column that holds
+one tag keeps its values as mappers entered them, with no cleaning; list columns split a tag on `;`, map
+columns gather every tag with one prefix, and a few columns are cast or derived, as their descriptions
+say. Follow the wiki link for what a tag's values mean.
 
 {schema_table(coll['table:columns'])}
 

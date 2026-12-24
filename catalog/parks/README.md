@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osm-layercake/parks/collection.json) · [Source repository](https://github.com/portolan-mirrors/osm-layercake) · [Report a problem](https://github.com/portolan-mirrors/osm-layercake/issues) · [Hosting page](https://source.coop/portolan-mirrors/osm-layercake)
 
-Parks and protected areas, from small urban parks to large wilderness preserves, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 1,514,077 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Columns map one to one to OSM tags. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit "© OpenStreetMap contributors" and share adapted databases alike.
+Parks and protected areas, from small urban parks to large wilderness preserves, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 1,514,077 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Most columns hold one OSM tag; the schema says which are lists, maps or derived. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit "© OpenStreetMap contributors" and share adapted databases alike.
 
 Agents and anyone writing queries: read [AGENTS.md](AGENTS.md) first.
 
@@ -18,11 +18,11 @@ Geometry types in the file: Point, Polygon, MultiPolygon.
 |---|---|
 | Rows | 1,514,077 |
 | File size | 714,111,244 bytes (681 MiB) |
-| Row groups | 1 |
+| Row groups | 13 |
 | Newest edit in the file | 2026-12-03T12:57:49Z |
 | Oldest last-edit in the file | 2006-09-19T00:38:19Z |
 | File written by Layercake (Last-Modified) | 2026-12-13T15:24:22Z |
-| Measured by this catalog | 2026-12-24T21:52:59Z |
+| Measured by this catalog | 2026-12-24T22:29:31Z |
 | sha256 multihash | `1220d5ff3c22aba53eb4dc0404a34b732e1bc703e5157fd04536c4032ba826b21000` |
 
 The file is a **moving snapshot**. OpenStreetMap US rebuilds Layercake from a newer planet file and
@@ -52,8 +52,10 @@ The [agent guide](AGENTS.md) has more recipes, including joins with the other la
 
 ## Schema
 
-Each column is described from the expression in the upstream SQL that builds it; values are OSM tag
-values as mappers entered them, with no cleaning. Follow the wiki link for what a tag's values mean.
+Each column is described from the expression in the upstream SQL that builds it. A column that holds
+one tag keeps its values as mappers entered them, with no cleaning; list columns split a tag on `;`, map
+columns gather every tag with one prefix, and a few columns are cast or derived, as their descriptions
+say. Follow the wiki link for what a tag's values mean.
 
 | Column | Type | Meaning |
 |---|---|---|

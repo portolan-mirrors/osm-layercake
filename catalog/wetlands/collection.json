@@ -10,7 +10,7 @@
   ],
   "id": "wetlands",
   "title": "OpenStreetMap Wetlands",
-  "description": "Areas of land that are permanently or seasonally saturated with water, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 5,200,610 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Columns map one to one to OSM tags. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
+  "description": "Areas of land that are permanently or seasonally saturated with water, from [OpenStreetMap](https://www.openstreetmap.org/copyright): 5,200,610 features in one planet-wide GeoParquet file from [Layercake](https://layercake.openstreetmap.us/), the thematic extracts that [OpenStreetMap US](https://openstreetmap.us/) builds from the OSM planet file. The file stays at data.openstreetmap.us and is replaced in place when Layercake rebuilds; this collection links it, re-measures its size, checksum, row count and schema after each rebuild, and adds a feature-density overview map. Most columns hold one OSM tag; the schema says which are lists, maps or derived. The current file holds edits up to 2026-12-03. Licensed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): credit \"© OpenStreetMap contributors\" and share adapted databases alike. Read [AGENTS.md](AGENTS.md) before you query.",
   "license": "ODbL-1.0",
   "keywords": [
     "OpenStreetMap",
@@ -93,7 +93,7 @@
       ]
     }
   },
-  "updated": "2026-12-24T21:53:01Z",
+  "updated": "2026-12-24T22:23:54Z",
   "layercake:source_updated": "2026-12-13T15:29:58Z",
   "layercake:etag": "844f82a3df05ae4c749758007437209b-503",
   "table:row_count": 5200610,
@@ -213,7 +213,7 @@
       "title": "Item mirror (stac-geoparquet)",
       "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
       "file:size": 23491,
-      "file:checksum": "1220b92d9ce3039f728ce652e2d8bf70612c950e0ac448b1c2289860473ad4e3a5b2"
+      "file:checksum": "12200f81eda61022bdfddb3d06857d69423de13bd920e6daa493066f0537dcf370ee"
     },
     "overview": {
       "href": "./overview.pmtiles",
@@ -226,8 +226,8 @@
       "pmtiles:layers": [
         "overview"
       ],
-      "file:size": 29215008,
-      "file:checksum": "1220c174f5681f26b76565f1a6af110e8a83cd40c42ac971ac25c93d9a816819e8ef"
+      "file:size": 29217641,
+      "file:checksum": "122086a1cf22887bf20134fdd51c58291299c6fbb02a264553d2b3430fa24d6e107c"
     },
     "style-density": {
       "href": "./styles/density.json",
@@ -259,7 +259,7 @@
         "style"
       ],
       "title": "Most common wetland type",
-      "description": "The `wetland` value most common among the cell's wetlands; `not specified` where the feature has `natural=wetland` and no `wetland` tag.",
+      "description": "The `wetland` value most common among the cell's wetlands; `not specified` where the feature has `natural=wetland` and no `wetland` tag. Values outside the legend are pooled as `other` before the most common is chosen.",
       "file:size": 1150,
       "file:checksum": "1220ab4d8ac009b1b70fb31590f590b960eb42efea201dd7d5f74fbc75e182076580"
     },
@@ -270,9 +270,9 @@
         "thumbnail"
       ],
       "title": "Thumbnail of the default style",
-      "description": "The density style rendered over a light basemap at full extent.",
-      "file:size": 392383,
-      "file:checksum": "12205beeb2988dfb64b423b0b7c14ab3db82ff75f5d7cfb98ab5d55bfb5eb60c7a02"
+      "description": "The default style, wetlands per square kilometre, rendered over a light basemap for the inhabited world, 180°W to 180°E and 58°S to 78°N.",
+      "file:size": 373305,
+      "file:checksum": "1220db2553fef588026a67ac8e5d4b69b0dd7593c7718947ac40680c1b5c4d220f66"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/wetlands.description.json",

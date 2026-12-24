@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+from datetime import timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,6 +29,21 @@ REQUIRED = {"stac_version", "assets", "bbox", "geometry", "id", "type"}
 
 errors: list[str] = []
 checked = 0
+
+
+def iso(v):
+    """A stac-geoparquet timestamp back to the item JSON's string form."""
+    if v is None or isinstance(v, str):
+        return v
+    return v.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def bbox_list(b):
+    if isinstance(b, dict):
+        b = [b["xmin"], b["ymin"], b["xmax"], b["ymax"]]
+    return [round(v, 6) for v in b]
+
+
 for coll_path in sorted(CAT.glob("*/collection.json")):
     coll = json.loads(coll_path.read_text())
     layer = coll_path.parent.name
@@ -57,6 +73,29 @@ for coll_path in sorted(CAT.glob("*/collection.json")):
     want = {json.loads((coll_path.parent / lk["href"]).read_text())["id"] for lk in items}
     if ids != want:
         errors.append(f"{layer}: items.parquet ids {sorted(ids)} differ from the item JSON {sorted(want)}")
+    # The mirror must carry this build's snapshot, not a previous one under
+    # the same id: compare each row with its item JSON field by field.
+    by_id = {}
+    for lk in items:
+        doc = json.loads((coll_path.parent / lk["href"]).read_text())
+        by_id[doc["id"]] = doc
+    for row in t.to_pylist():
+        doc = by_id.get(row["id"])
+        if doc is None:
+            continue
+        ra, da = row["assets"]["data"], doc["assets"]["data"]
+        checks = {
+            "data href": (ra["href"], da["href"]),
+            "data file:checksum": (ra.get("file:checksum"), da["file:checksum"]),
+            "data file:size": (ra.get("file:size"), da["file:size"]),
+            "layercake:etag": (row.get("layercake:etag"), doc["properties"]["layercake:etag"]),
+            "start_datetime": (iso(row.get("start_datetime")), doc["properties"]["start_datetime"]),
+            "end_datetime": (iso(row.get("end_datetime")), doc["properties"]["end_datetime"]),
+            "bbox": (bbox_list(row["bbox"]), [round(v, 6) for v in doc["bbox"]]),
+        }
+        for what, (got, want) in checks.items():
+            if got != want:
+                errors.append(f"{layer}: items.parquet {what} is {got}, the item JSON says {want}")
     if m.get("file:checksum"):
         import hashlib
         if "1220" + hashlib.sha256(f.read_bytes()).hexdigest() != m["file:checksum"]:

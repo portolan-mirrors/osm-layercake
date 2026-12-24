@@ -25,5 +25,5 @@ WHERE wetland = 'mangrove'
   AND ST_GeometryType(geometry) IN ('POLYGON', 'MULTIPOLYGON');
 ```
 
-This sums mapped polygons in a box around the Sundarbans. Overlapping polygons count twice, so treat it
+This sums whole mapped polygons whose bounding box starts in a box around the Sundarbans. Overlapping polygons count twice, so treat it
 as a check on mapping coverage, not as a land-cover statistic.

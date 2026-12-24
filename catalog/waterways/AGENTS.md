@@ -38,3 +38,6 @@ FROM read_parquet('https://data.openstreetmap.us/layercake/waterways.parquet')
 WHERE bbox.xmin BETWEEN 5.8 AND 7.0 AND bbox.ymin BETWEEN 51.7 AND 52.3
 GROUP BY 1 ORDER BY 2 DESC;
 ```
+
+The lengths are of whole ways whose bounding box starts in the box, not the network clipped to it; see
+[Read only what you need](../AGENTS.md#read-only-what-you-need) for an exact clip.

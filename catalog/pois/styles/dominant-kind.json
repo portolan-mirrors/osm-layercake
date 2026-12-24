@@ -36,8 +36,12 @@
           "#59a14f",
           "office",
           "#edc948",
-          "other",
+          "craft",
           "#b07aa1",
+          "healthcare",
+          "#ff9da7",
+          "other",
+          "#9c755f",
           "#cccccc"
         ],
         "fill-opacity": 0.82,

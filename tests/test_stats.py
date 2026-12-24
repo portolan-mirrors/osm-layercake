@@ -39,9 +39,28 @@ for layer in CFG:
     for what, (got, want) in pairs.items():
         if got != want:
             errors.append(f"{layer}: {what} is {got}, stats say {want}")
+    # Link in place: both data assets point at the measured upstream URL.
+    if d["href"] != s["url"]:
+        errors.append(f"{layer}: collection data href {d['href']} is not the measured {s['url']}")
+    bbox = s["geo"]["columns"]["geometry"]["bbox"]
+    if c["extent"]["spatial"]["bbox"] != [bbox]:
+        errors.append(f"{layer}: spatial extent {c['extent']['spatial']['bbox']} is not the measured {bbox}")
     item = json.loads((CAT / layer / f"{layer}-current" / f"{layer}-current.json").read_text())
-    if item["assets"]["data"]["file:checksum"] != d["file:checksum"]:
-        errors.append(f"{layer}: item and collection checksums differ")
+    ia, ip = item["assets"]["data"], item["properties"]
+    ipairs = {
+        "item data href": (ia["href"], s["url"]),
+        "item file:size": (ia["file:size"], s["size"]),
+        "item file:checksum": (ia["file:checksum"], s["checksum"]),
+        "item layercake:etag": (ip["layercake:etag"], s["etag"]),
+        "item layercake:source_updated": (ip["layercake:source_updated"], s["last_modified"]),
+        "item edit interval": ([ip["start_datetime"], ip["end_datetime"]], [s["edited_min"], s["edited_max"]]),
+        "item table:row_count": (ip["table:row_count"], s["row_count"]),
+        "item updated": (ip["updated"], s["measured"]),
+        "item bbox": (item["bbox"], bbox),
+    }
+    for what, (got, want) in ipairs.items():
+        if got != want:
+            errors.append(f"{layer}: {what} is {got}, stats say {want}")
     if f"| Rows | {s['row_count']:,} |" not in (CAT / layer / "README.md").read_text():
         errors.append(f"{layer}: README row count is not the measured one; run tools/make_catalog.py")
 if root["updated"] != max(json.loads((CAT / x / "collection.json").read_text())["updated"] for x in CFG):
