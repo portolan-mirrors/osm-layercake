@@ -18,6 +18,7 @@ import os
 import posixpath
 import sys
 import tempfile
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -51,8 +52,12 @@ def destination(path: Path, href: str, base: Path = BASE) -> tuple[Path | None, 
     The href is resolved as a URL path under the published prefix, not on the
     filesystem: a path that climbs above the catalog root is outside the
     prefix even if it would re-enter catalog/ on disk."""
+    # Only the path names the object; a query or fragment cannot change it.
+    target = urllib.parse.urlsplit(href).path
+    if not target or target.endswith("/") or posixpath.basename(target) in (".", ".."):
+        return None, ""  # a directory URL: the publisher writes no object there
     doc = path.relative_to(base).parent.as_posix()
-    key = posixpath.normpath(posixpath.join(doc, href.split("#")[0]))
+    key = posixpath.normpath(posixpath.join(doc, target))
     if key == ".." or key.startswith("../") or key.startswith("/"):
         return None, ""  # above the published prefix
     rel = Path(key)
@@ -85,7 +90,9 @@ def check_href(path: Path, href: str, what: str, data_ok: bool) -> None:
 
 
 def is_remote(href: str) -> bool:
-    return "://" in href or href.startswith(("#", "mailto:"))
+    """A link with a scheme or an authority, or a bare fragment."""
+    parts = urllib.parse.urlsplit(href)
+    return bool(parts.scheme or parts.netloc) or href.startswith("#")
 
 
 
@@ -136,18 +143,23 @@ with tempfile.TemporaryDirectory() as tmp:
     (base / "catalog.json").write_text("{}")
     coll = base / "parks" / "collection.json"
     for bad in ("../scratch/overview.pmtiles", "./.portolan/state.json", "../../README.md",
-                "../../catalog/parks/overview.pmtiles", "./parks.parquet"):
+                "../../catalog/parks/overview.pmtiles", "./parks.parquet", "./README.md/", "./."):
         if destination(coll, bad, base)[1]:
             errors.append(f"self-check: {bad} from parks/collection.json counts as published")
-    for good, how in (("./README.md", "catalog"), ("../catalog.json", "catalog"), ("./overview.pmtiles", "data")):
+    for good, how in (("./README.md", "catalog"), ("../catalog.json", "catalog"), ("./overview.pmtiles", "data"),
+                      ("./README.md?v=1", "catalog"), ("./README.md#schema", "catalog"),
+                      ("./items.parquet?next=/../README.md", "data")):
         if destination(coll, good, base)[1] != how:
             errors.append(f"self-check: {good} is not admitted as {how}")
-    errors_before = len(errors)
+    counts = (checked, skipped, len(errors))
     check_href(BASE / "catalog.json", "./parks/items.parquet", "rel:child", data_ok=False)
-    if len(errors) == errors_before:
+    if len(errors) == counts[2]:
         errors.append("self-check: a child link to a data file passed")
     else:
         errors.pop()  # the expected rejection
+    checked, skipped = counts[0], counts[1]  # the self-check is not a catalog href
+    if not is_remote("https://x.org/a") or is_remote("./a.json?u=https://x.org"):
+        errors.append("self-check: is_remote misreads a scheme in a query string")
 
 if skipped:
     print(
