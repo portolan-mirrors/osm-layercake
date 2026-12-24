@@ -29,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from columns import describe  # noqa: E402
+from style_keys import style_keys  # noqa: E402
 from publish import load_config  # noqa: E402
 
 CFG = json.loads((ROOT / "tools" / "layers.json").read_text())["layers"]
@@ -239,7 +240,7 @@ def make_styles(layer: str, s: dict) -> dict[str, dict]:
         for v, col in zip(values, TAB10):
             m += [v, col]
         m.append("#cccccc")
-        key = "dominant-" + ("kind" if layer in ("boundaries", "parks", "pois") else "type")
+        key = style_keys(layer, ov)[2]
         styles[key] = {
             "doc": style_doc(ov["class_title"], layer, m, "One colour per value of `top`."),
             "title": ov["class_title"],
@@ -253,12 +254,13 @@ def make_styles(layer: str, s: dict) -> dict[str, dict]:
         sh = ["step", ["get", "share"], "#f1eef6"]
         for b, col in zip((0.2, 0.4, 0.6, 0.8), ("#bdc9e1", "#74a9cf", "#2b8cbe", "#045a8d")):
             sh += [b, col]
-        styles["share"] = {
+        styles[style_keys(layer, ov)[2]] = {
             "doc": style_doc(ov["share_title"], layer, sh, "Breaks at 20, 40, 60 and 80 percent."),
             "title": ov["share_title"],
             "description": ov["share_description"],
             "default": False,
         }
+    assert list(styles) == style_keys(layer, ov), (layer, list(styles))
     return styles
 
 

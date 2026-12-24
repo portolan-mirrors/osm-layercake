@@ -53,8 +53,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import measure  # noqa: E402
+from style_keys import style_keys  # noqa: E402
 
-LAYERS = list(json.loads((ROOT / "tools" / "layers.json").read_text())["layers"])
+CFG = json.loads((ROOT / "tools" / "layers.json").read_text())["layers"]
+LAYERS = list(CFG)
 SQL_DIR = ROOT / "tools" / "upstream-sql"
 STATS = ROOT / "tools" / "stats"
 PY = sys.executable
@@ -166,9 +168,6 @@ def rebuild(layer: str, staging: Path, memory: str) -> bool:
 # restored when the run fails, so a failed gate leaves the old ETags in
 # tools/stats and the next probe retries. Hand-written files (AGENTS.md) and
 # anything else are never touched, so an edit made during a run survives.
-STYLE_NAMES = ("density", "edit-recency", "dominant-kind", "dominant-type", "share")
-
-
 def owned_paths() -> list[Path]:
     """Every path a run can write, named exactly: nothing else is restored."""
     out = [Path("catalog/catalog.json"), Path("catalog/README.md"), Path("tools/upstream-sql/COMMIT"),
@@ -178,7 +177,7 @@ def owned_paths() -> list[Path]:
         out += [c / "collection.json", c / "README.md", c / "thumbnail.png",
                 c / f"{layer}-current" / f"{layer}-current.json",
                 Path("tools/stats") / f"{layer}.json", Path("tools/upstream-sql") / f"{layer}.sql"]
-        out += [c / "styles" / f"{name}.json" for name in STYLE_NAMES]
+        out += [c / "styles" / f"{name}.json" for name in style_keys(layer, CFG[layer]["overview"])]
     return out
 
 
