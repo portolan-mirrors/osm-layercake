@@ -177,6 +177,9 @@ def main() -> int:
         except (OSError, ValueError) as exc:
             print(f"{a.layer}: cannot read --overview {a.overview}: {exc}", file=sys.stderr)
             return 1
+        if not isinstance(supplied, dict) or "pmtiles_checksum" not in supplied:
+            print(f"{a.layer}: --overview {a.overview} is not a tools/overview.py summary", file=sys.stderr)
+            return 1
     else:
         # Checked before the full-file hash, which reads the whole file.
         if not prev.get("overview"):

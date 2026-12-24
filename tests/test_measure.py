@@ -160,6 +160,10 @@ with tempfile.TemporaryDirectory() as tmp:
     hashed.clear()
     if main_with(ETAG, ["--overview", str(Path(tmp) / "no-such.json")]) == 0 or hashed:
         errors.append("main() measured before reading a missing --overview file")
+    bad = Path(tmp) / "null.json"
+    bad.write_text("null")
+    if main_with(ETAG, ["--overview", str(bad)]) == 0 or hashed:
+        errors.append("main() accepted an --overview file that is not a summary")
     ov = Path(tmp) / "ov.json"
     ov.write_text(json.dumps({"pmtiles_checksum": "new"}))
     if main_with("new-1", ["--overview", str(ov)]) != 0 or \
