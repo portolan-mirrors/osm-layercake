@@ -1,0 +1,231 @@
+{
+ "schema": "catalog-grader-report/1",
+ "catalog": "/home/ubuntu/osm-layercake/catalog",
+ "repo": "/home/ubuntu/osm-layercake",
+ "grade": "D",
+ "complete": true,
+ "incomplete_reasons": [],
+ "ceiling": {
+  "grade": "none",
+  "reason": "rashid 0.5.2: 0 errors, 0 warnings, 9 info (PTL-PRO-002: upstream publishes no STAC)."
+ },
+ "invented_claims": 2,
+ "areas": {
+  "machine-contract": {
+   "grade": "A",
+   "summary": "rashid 0 errors 0 warnings; every table:columns entry described from the upstream SQL; class values explained in style descriptions."
+  },
+  "honesty": {
+   "grade": "D",
+   "summary": "Generated READMEs stated 1 row group for every file, and the POI legend text described classes the tiles pool as other."
+  },
+  "documentation": {
+   "grade": "A",
+   "summary": "Every collection README covers data, creator, count, vintage, schema, quickstart, limitations, license and provenance; AGENTS.md covers keys, CRS, quirks, recipes and related layers."
+  },
+  "access": {
+   "grade": "B",
+   "summary": "25 of 26 blocks ran on published URLs, with a cross-layer join; the one failure (buildings Nairobi) returned no runner output and reran fine; regional length/area sums were mislabelled."
+  },
+  "visuals": {
+   "grade": "B",
+   "summary": "Nine framed thumbnails viewed, three data-driven styles each, distinct default palettes; thumbnail text wrong for boundaries and frame not 3:2."
+  },
+  "organization": {
+   "grade": "A",
+   "summary": "One collection per Layercake layer, short lowercase ids."
+  },
+  "maintenance": {
+   "grade": "B",
+   "summary": "updated is the measurement time, via links name each layer page, contact email, navigation links, daily sync; one broken wiki link."
+  },
+  "concision": {
+   "grade": "B",
+   "summary": "Generated READMEs share a template (max similarity 0.882); AGENTS.md defers counts to JSON."
+  }
+ },
+ "a_requirements": {
+  "met": true,
+  "requirements": {
+   "git": {
+    "met": true,
+    "evidence": "facts.repo.vcs_link_matches_remote true; tools/ builds catalog/."
+   },
+   "ci": {
+    "met": true,
+    "evidence": "ci.yml runs run_all.py with rashid on pull_request; docs-check.yml runs test_queries.py remotely weekly."
+   },
+   "logo": {
+    "met": true,
+    "evidence": "icon.png 512x512 decodes, three-tier cake clear at small size (viewed)."
+   },
+   "registry": {
+    "met": true,
+    "evidence": "Submission review: waived."
+   }
+  }
+ },
+ "a_plus": {
+  "awarded": false,
+  "requirements": {
+   "rashid-clean": {
+    "met": true,
+    "evidence": "0 errors, 0 warnings."
+   },
+   "candid": {
+    "met": false,
+    "evidence": "Biases (mapping effort) and limitations stated; no quantified accuracy exists for OSM tags."
+   },
+   "narrative": {
+    "met": true,
+    "evidence": "Root README explains what OSM and Layercake are and what each layer represents."
+   },
+   "experience": {
+    "met": true,
+    "evidence": "Density, edit-recency and class styles; the hospitals-in-Kenya join runs."
+   }
+  }
+ },
+ "computation": [
+  "Step 1: rashid 0 errors, ceiling none.",
+  "Step 2: honesty D; access, visuals, maintenance, concision B; others A.",
+  "Step 3: lowest D; only 3 other areas at A, no raise: D.",
+  "Step 4: two invented claims cap at D: D.",
+  "Step 5: no ceiling: D.",
+  "Step 6: not A.",
+  "Step 7: not A."
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "area": "honesty",
+   "severity": "invented",
+   "kind": "contradicted",
+   "where": {
+    "node": "addresses",
+    "file": "catalog/addresses/README.md",
+    "line": 21
+   },
+   "quote": "| Row groups | 1 |",
+   "fact": "/nodes/1/README.md",
+   "evidence": "Every layer README said 1 row group. tools/measure.py counted rows of parquet_file_metadata (one per file); highways has 2488 row groups by num_row_groups.",
+   "fix": "Read num_row_groups and regenerate."
+  },
+  {
+   "id": "F2",
+   "area": "honesty",
+   "severity": "invented",
+   "kind": "contradicted",
+   "where": {
+    "node": "pois",
+    "file": "catalog/pois/collection.json",
+    "line": null
+   },
+   "quote": "A POI with several keys counts once, under the first of amenity, shop, tourism, leisure, historic, office, craft, healthcare; `other` covers attraction, club, education and playground.",
+   "fact": "/nodes/6/legend_checks",
+   "evidence": "craft and healthcare were not in the classes list, so overview.py pooled them into other; historic=yes/no also outranked the selecting key.",
+   "fix": "Add craft and healthcare as classes, apply the historic exclusion, rebuild."
+  },
+  {
+   "id": "F3",
+   "area": "honesty",
+   "severity": "major",
+   "kind": "contradicted",
+   "where": {
+    "node": "addresses",
+    "file": "catalog/addresses/collection.json",
+    "line": null
+   },
+   "quote": "Columns map one to one to OSM tags.",
+   "fact": "/nodes/1/description",
+   "evidence": "Several columns are split lists, prefix maps, a cast, or element metadata, bbox and geometry.",
+   "fix": "Say the files expose tags alongside metadata, geometry and derived fields."
+  },
+  {
+   "id": "F4",
+   "area": "visuals",
+   "severity": "minor",
+   "kind": "other",
+   "where": {
+    "node": "boundaries",
+    "file": "catalog/boundaries/collection.json",
+    "line": null
+   },
+   "quote": "The density style rendered over a light basemap at full extent.",
+   "fact": "/nodes/2/thumbnail",
+   "evidence": "Boundaries' default style is the dominant-kind style, and the frame is the inhabited world, not the full extent; thumbnails were 1024x751, not 3:2.",
+   "fix": "Describe the actual default style and fix the 3:2 clamp."
+  },
+  {
+   "id": "F5",
+   "area": "maintenance",
+   "severity": "minor",
+   "kind": "broken-link",
+   "where": {
+    "node": "boundaries",
+    "file": "catalog/boundaries/README.md",
+    "line": null
+   },
+   "quote": "https://wiki.openstreetmap.org/wiki/Key:recognized_by",
+   "fact": "/links/broken",
+   "evidence": "HTTP 404.",
+   "fix": "Name the key without a link."
+  },
+  {
+   "id": "F6",
+   "area": "access",
+   "severity": "minor",
+   "kind": "other",
+   "where": {
+    "node": "highways",
+    "file": "catalog/highways/README.md",
+    "line": null
+   },
+   "quote": "-- Kilometres of each road class in central Lyon",
+   "fact": "/queries",
+   "evidence": "The bbox-minima filter selects whole ways whose bbox starts in the box, so the total is not the network inside the box; same pattern in the Copenhagen, waterways and mangrove recipes.",
+   "fix": "Describe the filter as a whole-feature neighbourhood selection and document the overlap-and-clip form."
+  },
+  {
+   "id": "F7",
+   "area": "concision",
+   "severity": "minor",
+   "kind": "other",
+   "where": {
+    "node": "settlements",
+    "file": "catalog/settlements/README.md",
+    "line": null
+   },
+   "quote": null,
+   "fact": "/readme_similarity/0",
+   "evidence": "Generated READMEs share structure; highest pair settlements/wetlands 0.882 (below 0.9).",
+   "fix": "Acceptable for generated docs; layer-specific content lives in AGENTS.md."
+  }
+ ],
+ "checked": {
+  "collections_read": [
+   ".",
+   "addresses",
+   "boundaries",
+   "buildings",
+   "highways",
+   "parks",
+   "pois",
+   "settlements",
+   "waterways",
+   "wetlands"
+  ],
+  "claims_checked": 40,
+  "unverified": [
+   {
+    "quote": "./items.parquet, ./overview.pmtiles",
+    "where": {
+     "node": ".",
+     "file": "catalog/*/collection.json",
+     "line": null
+    },
+    "reason": "Staged outside the git tree by design (data_dir); 18 of the 19 'broken' links. tests/test_links.py checks them against data_dir."
+   }
+  ]
+ }
+}

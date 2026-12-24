@@ -1,0 +1,141 @@
+{
+ "schema": "catalog-grader-report/1",
+ "catalog": "/home/ubuntu/osm-layercake/catalog",
+ "repo": "/home/ubuntu/osm-layercake",
+ "grade": "A",
+ "complete": true,
+ "incomplete_reasons": [],
+ "ceiling": {
+  "grade": "none",
+  "reason": "rashid 0.5.2: 0 errors, 0 warnings, 9 info (PTL-PRO-002: Layercake publishes no STAC to link as canonical)."
+ },
+ "invented_claims": 0,
+ "areas": {
+  "machine-contract": {
+   "grade": "A",
+   "summary": "rashid 0 errors 0 warnings; every table:columns entry described from the upstream SQL, including the lock_1/lock_2 rename; class values described in each style."
+  },
+  "honesty": {
+   "grade": "A",
+   "summary": "Row counts, row groups, sizes, checksums and dates are generated from tools/stats; hand-written guides quote no measured numbers; 3 claim checks hold; the moving snapshot and the waterways alias bug are stated."
+  },
+  "documentation": {
+   "grade": "A",
+   "summary": "Collection READMEs cover data, creator, count, vintage, schema, quickstart, overview styles, limitations, ODbL terms and provenance; AGENTS.md covers (type, id) keys, CRS and geometry_always_xy, quirks, recipes and related layers."
+  },
+  "access": {
+   "grade": "A",
+   "summary": "26 of 26 blocks ran on data.openstreetmap.us URLs, including the pois x boundaries hospitals join and the addresses x buildings join."
+  },
+  "visuals": {
+   "grade": "A",
+   "summary": "Nine 3:2 thumbnails viewed, data visible over a basemap; density, edit-recency and class/share styles per layer; legend values all populated; distinct default palettes; tiles start at z0."
+  },
+  "organization": {
+   "grade": "A",
+   "summary": "One collection per Layercake layer, one current item each; short lowercase ids."
+  },
+  "maintenance": {
+   "grade": "A",
+   "summary": "updated is the measurement time; via links name each layer page; contact email; navigation links; daily ETag sync documented; all non-staged links resolve."
+  },
+  "concision": {
+   "grade": "B",
+   "summary": "Generated collection READMEs share one template (max similarity 0.886, below 0.9); layer-specific content is in AGENTS.md, which does not repeat JSON facts."
+  }
+ },
+ "a_requirements": {
+  "met": true,
+  "requirements": {
+   "git": {
+    "met": true,
+    "evidence": "facts.repo.vcs_link_matches_remote true; tools/make_catalog.py builds catalog/."
+   },
+   "ci": {
+    "met": true,
+    "evidence": "ci.yml runs run_all.py (rashid, stac-node-validator) on pull_request; docs-check.yml runs test_queries.py with OSM_QUERY_REMOTE weekly."
+   },
+   "logo": {
+    "met": true,
+    "evidence": "icon.png 512x512, three-tier cake, clear at small size (viewed)."
+   },
+   "registry": {
+    "met": true,
+    "evidence": "Submission review: waived."
+   }
+  }
+ },
+ "a_plus": {
+  "awarded": false,
+  "requirements": {
+   "rashid-clean": {
+    "met": true,
+    "evidence": "0 errors, 0 warnings."
+   },
+   "candid": {
+    "met": false,
+    "evidence": "Mapping-effort bias and limitations are named; OSM publishes no quantified accuracy for tags."
+   },
+   "narrative": {
+    "met": true,
+    "evidence": "Root README explains OSM, Layercake and each layer's world; density styles discuss mapping effort."
+   },
+   "experience": {
+    "met": true,
+    "evidence": "Three styles per layer; the hospitals-in-Kenya cross-layer join runs."
+   }
+  }
+ },
+ "computation": [
+  "Step 1: rashid 0 errors, ceiling none.",
+  "Step 2: concision B; the other seven areas A.",
+  "Step 3: lowest B; seven other areas at A, raise one step: A.",
+  "Step 4: no invented claims: A.",
+  "Step 5: no ceiling: A.",
+  "Step 6: every A requirement met: A.",
+  "Step 7: candid not met: A."
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "area": "concision",
+   "severity": "minor",
+   "kind": "other",
+   "where": {
+    "node": "settlements",
+    "file": "catalog/settlements/README.md",
+    "line": null
+   },
+   "quote": null,
+   "fact": "/readme_similarity/0",
+   "evidence": "settlements/wetlands READMEs 0.886 similar: one generator template.",
+   "fix": "Accepted: the shared parts are generated and layer-specific guidance lives in AGENTS.md."
+  }
+ ],
+ "checked": {
+  "collections_read": [
+   ".",
+   "addresses",
+   "boundaries",
+   "buildings",
+   "highways",
+   "parks",
+   "pois",
+   "settlements",
+   "waterways",
+   "wetlands"
+  ],
+  "claims_checked": 45,
+  "unverified": [
+   {
+    "quote": "./items.parquet, ./overview.pmtiles",
+    "where": {
+     "node": ".",
+     "file": "catalog/*/collection.json",
+     "line": null
+    },
+    "reason": "Staged outside git by design; the 18 'broken' links. tests/test_links.py resolves them in data_dir; published copies probed after upload."
+   }
+  ]
+ }
+}
