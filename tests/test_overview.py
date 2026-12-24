@@ -28,7 +28,7 @@ ROWS = [
     (0.032, 0.010, "a", "2021-01-01"),
     (0.032, 0.010, "b", "2019-01-01"),
     (0.032, 0.010, "zzz", "2019-01-01"),   # not a listed class: pooled as other
-    (-10.0, -10.0, "b", "2023-12-20"),     # a lone cell elsewhere
+    (10.0, -10.0, "b", "2023-12-20"),      # a lone cell east and south: (y, x) order differs from (x, y)
 ]
 
 with tempfile.TemporaryDirectory() as tmp:
@@ -84,11 +84,18 @@ with tempfile.TemporaryDirectory() as tmp:
     keys = [(f["geometry"]["coordinates"][0][0][1], f["geometry"]["coordinates"][0][0][0]) for f in got[32]]
     if keys != sorted(keys):
         errors.append(f"fine cells are not in (y, x) order: {keys}")
-    lone = cell(32, -10.0, -10.0)
+    lone = cell(32, 10.0, -10.0)
     # 2023-12-20 is day 354: 2023 + 353/365.25 = 2023.966, rounded down to
     # 2023.9 so it stays below a 2024 style break.
     if not lone or lone["yr"] != 2023.9:
         errors.append(f"edit year rounded across a break: {lone}")
+
+    # A batch smaller than the band still yields every cell exactly once, in order.
+    c2 = duckdb.connect()
+    overview.aggregate(c2, {"class": "kind", "classes": ["a", "b"]}, str(src))
+    small = [(r[0], r[1]) for r in overview.band_rows(c2, 32, batch=2)]
+    if small != [(320, -320), (0, 0), (1, 0)]:
+        errors.append(f"band_rows with batch=2 gave {small}")
 
     got_now = bands({"share": "kind = 'a'"}, True)
     c = cell(2, 0.031, 0.010)
