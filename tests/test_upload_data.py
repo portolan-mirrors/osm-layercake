@@ -65,8 +65,10 @@ check(is_data_publishable(Path("parks/items.parquet")), "an item mirror passes")
 check(is_data_publishable(Path("parks/overview.pmtiles")), "an overview passes")
 check(not is_data_publishable(Path("parks.parquet")), "a downloaded upstream file is barred")
 check(not is_data_publishable(Path("parks/parks.parquet")), "an upstream file in a collection dir is barred")
-check(not is_data_publishable(Path("a/b/items.parquet")), "a nested item mirror is barred")
-check(not is_data_publishable(Path("a/tile.tif")), "a tif is barred: nothing here makes one")
+check(not is_data_publishable(Path("parks/b/items.parquet")), "a nested item mirror is barred")
+check(not is_data_publishable(Path("scratch/items.parquet")), "a non-collection directory is barred")
+check(not is_data_publishable(Path("backup/overview.pmtiles")), "a backup directory is barred")
+check(not is_data_publishable(Path("parks/tile.tif")), "a tif is barred: nothing here makes one")
 check(not is_data_publishable(Path("a/scratch.geojson")), "geojson is barred")
 check(not is_data_publishable(Path("a/notes.md")), "markdown is barred")
 check(not is_data_publishable(Path("a/items.parquet.tmp")), "tmp is barred")
@@ -77,15 +79,17 @@ with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
 
     # Staged data: what tools/make_catalog.py and tools/overview.py write.
-    write(root / "staging/roads/items.parquet")
-    write(root / "staging/roads/overview.pmtiles")
-    write(root / "staging/tiles/overview.pmtiles")
-    write(root / "staging/dem/items.parquet")
+    write(root / "staging/parks/items.parquet")
+    write(root / "staging/parks/overview.pmtiles")
+    write(root / "staging/pois/overview.pmtiles")
+    write(root / "staging/wetlands/items.parquet")
 
-    # A downloaded upstream file and other data. The name gate bars them.
+    # A downloaded upstream file, other data, and generated names outside a
+    # collection. The name gate bars them.
     write(root / "staging/buildings.parquet")
-    write(root / "staging/roads/roads.parquet")
-    write(root / "staging/dem/tile.tif")
+    write(root / "staging/parks/parks.parquet")
+    write(root / "staging/wetlands/tile.tif")
+    write(root / "staging/scratch/items.parquet")
 
     # Staged scratch. The extension gate bars it.
     write(root / "staging/scratch/roads.geojson")
@@ -107,10 +111,10 @@ with tempfile.TemporaryDirectory() as tmp:
     keys = {u.key for u in uploads}
 
     expected = {
-        "a/prefix/roads/items.parquet",
-        "a/prefix/roads/overview.pmtiles",
-        "a/prefix/tiles/overview.pmtiles",
-        "a/prefix/dem/items.parquet",
+        "a/prefix/parks/items.parquet",
+        "a/prefix/parks/overview.pmtiles",
+        "a/prefix/pois/overview.pmtiles",
+        "a/prefix/wetlands/items.parquet",
     }
     check(keys == expected, f"upload set wrong.\n  extra:   {keys - expected}"
                             f"\n  missing: {expected - keys}")
@@ -118,12 +122,12 @@ with tempfile.TemporaryDirectory() as tmp:
     # Content types come from publish.py, not from a second table.
     types = {u.key: u.content_type for u in uploads}
     check(
-        types["a/prefix/roads/items.parquet"]
+        types["a/prefix/parks/items.parquet"]
         == "application/vnd.apache.parquet",
         "parquet content type comes from publish.py",
     )
     check(
-        types["a/prefix/tiles/overview.pmtiles"] == "application/vnd.pmtiles",
+        types["a/prefix/pois/overview.pmtiles"] == "application/vnd.pmtiles",
         "pmtiles content type comes from publish.py",
     )
 
@@ -188,7 +192,7 @@ check(
 
 with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
-    write(root / "staging/roads/items.parquet")
+    write(root / "staging/parks/items.parquet")
     sentinel_config = {
         "write_prefix": "s3://EXAMPLE-BUCKET/EXAMPLE-PREFIX",
         "public_base": "https://example.invalid/EXAMPLE-PREFIX",

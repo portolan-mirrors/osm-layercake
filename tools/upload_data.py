@@ -34,6 +34,7 @@ every later run. Use ``--force`` to re-upload the data and clear that state.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -97,6 +98,7 @@ def data_root(config: dict[str, str], root: Path = ROOT) -> Path:
 # mirror per collection, at <layer>/<name>. A downloaded upstream file
 # (buildings.parquet) staged beside them must never reach the bucket.
 GENERATED_NAMES = {"items.parquet", "overview.pmtiles"}
+COLLECTIONS = set(json.loads((ROOT / "tools" / "layers.json").read_text())["layers"])
 
 
 def is_data_publishable(rel: Path) -> bool:
@@ -104,10 +106,12 @@ def is_data_publishable(rel: Path) -> bool:
 
     The path gate runs in ``collect_data_uploads``. This applies the dotfile
     rule of ``publish.py``, the suffix allow-list, and this catalog's rule:
-    only a generated file directly under a collection directory.
+    only a generated file directly under a collection named in
+    tools/layers.json.
     """
     return (is_publishable(rel) and rel.suffix.lower() in PUBLISHABLE_SUFFIXES
-            and len(rel.parts) == 2 and rel.name in GENERATED_NAMES)
+            and len(rel.parts) == 2 and rel.parts[0] in COLLECTIONS
+            and rel.name in GENERATED_NAMES)
 
 
 # Years in a staged path, for ordering. A key may hold more than one number

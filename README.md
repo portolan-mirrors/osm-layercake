@@ -97,8 +97,9 @@ The count changes with every rebuild, so it is not quoted here.
 
 Prerequisites, at the versions the workflows pin:
 
-- Python 3.12 with `duckdb==2.0.1 stac-geoparquet==0.9.1 pyarrow pyyaml pillow boto3 'rashid>=0.5.2,<0.6.0' pyflakes`
-  (a `.venv` in the checkout works).
+- Python 3.12 with `duckdb==2.0.1 stac-geoparquet==0.9.1 pyarrow pyyaml pillow boto3==1.45.8
+  'rashid>=0.5.2,<0.6.0' pyflakes`. A `.venv` in the checkout works once it is on `PATH`
+  (`tests/test_conformance.py` runs the `rashid` command).
 - [tippecanoe](https://github.com/felt/tippecanoe) 2.82.0 (commit `a888304b`), on `PATH`, for the overviews.
 - Node 24 with `npm install --global stac-node-validator@2.0.0`, for `tests/test_stac_valid.py`.
 - [chiitiler](https://github.com/Kanahiro/chiitiler) at commit `c584f55`, for the thumbnails:
@@ -107,7 +108,7 @@ Prerequisites, at the versions the workflows pin:
   `CHIITILER_PORT=13601 CHIITILER_PROCESSES=0 CHIITILER_CACHE_METHOD=none npx tsx src/main.ts`.
 
 ```bash
-PY=.venv/bin/python
+export PATH="$PWD/.venv/bin:$PATH"; PY=python
 W=../osm-layercake-work/publish   # data_dir in catalog.publish.yaml
 for l in addresses boundaries buildings highways parks pois settlements waterways wetlands; do
   $PY tools/overview.py $l https://data.openstreetmap.us/layercake/$l.parquet $W > /tmp/$l.json
@@ -119,12 +120,20 @@ $PY tools/make_catalog.py
 $PY tests/run_all.py
 ```
 
-`tools/sync.py --staging DIR` does the same for only the layers whose ETag changed.
+`tools/sync.py` does the same for only the layers whose ETag changed, into a fresh staging directory
+that holds only what that run rebuilt. Upload from that directory, not from `data_dir`; the local link
+gate finds the unchanged layers' overviews in `data_dir`:
+
+```bash
+DIR=$(mktemp -d)/publish
+$PY tools/sync.py --staging "$DIR"
+~/.local/share/uv/tools/portolan-cli/bin/python tools/upload_data.py --confirm --force --data-dir "$DIR"
+```
 
 Publish by hand through data.source.coop with the `source-coop-proxy` AWS profile in
 `catalog.publish.yaml`, using boto3 from the portolan-cli tool environment. Unset `AWS_ACCESS_KEY_ID`
-and the other `AWS_*` keys first: environment credentials displace the profile and its endpoint, and the
-run header says so. Upload the data with `--force`: a rebuilt overview can have the same byte length as
+and the other `AWS_*` keys first: environment credentials displace the profile, and the run header
+says so. Upload the data with `--force`: a rebuilt overview can have the same byte length as
 the old one, and a multipart object's ETag cannot tell them apart.
 
 ```bash

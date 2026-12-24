@@ -48,13 +48,15 @@ DATA_DIRS = [Path(p).resolve() for p in (os.environ.get("OSM_DATA_DIR"), ROOT / 
 
 
 def exists(path: Path, href: str) -> bool:
+    """True when href names a regular file that will be published: one inside
+    catalog/, or a staged data file the uploader admits."""
     target = (path.parent / href).resolve()
-    if target.exists():
-        return True
     try:
         rel = target.relative_to(BASE.resolve())
     except ValueError:
-        return False
+        return False  # outside the published catalog: never published
+    if target.is_file():
+        return True
     return is_data_publishable(rel) and any((d / rel).is_file() for d in DATA_DIRS)
 
 

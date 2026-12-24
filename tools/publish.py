@@ -239,7 +239,7 @@ def describe_credentials(config: dict[str, str]) -> str:
         return profile
     if os.environ.get("AWS_ACCESS_KEY_ID") and config.get("profile"):
         return (f"environment credentials (AWS_ACCESS_KEY_ID is set, so profile "
-                f"{config['profile']} and its endpoint are NOT used; unset it to publish by hand)")
+                f"{config['profile']} is not passed to boto3; unset the AWS_* keys to publish by hand)")
     return "environment credentials" if os.environ.get("AWS_ACCESS_KEY_ID") else "(default session)"
 
 

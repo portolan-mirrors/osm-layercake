@@ -387,17 +387,23 @@ class S3UploadFailedError(Exception):
     pass
 
 
-def wrapped(code):
+def wrapped(code, explicit=False):
+    """boto3 1.45 raises the wrapper inside its handler, without `from`, so
+    the status is on __context__; cover the explicit __cause__ form too."""
     try:
         raise Boom(code)
     except Boom as cause:
         try:
-            raise S3UploadFailedError("upload failed") from cause
+            if explicit:
+                raise S3UploadFailedError("upload failed") from cause
+            raise S3UploadFailedError("upload failed")
         except S3UploadFailedError as exc:
             return exc
 
 
-check(status_of(wrapped(524)) == 524, "status_of reads the status off the cause")
+check(wrapped(524).__cause__ is None, "the fixture chains implicitly, as boto3 does")
+check(status_of(wrapped(524)) == 524, "status_of reads the status off the context")
+check(status_of(wrapped(524, explicit=True)) == 524, "status_of reads the status off the cause")
 check(is_transient(wrapped(524)), "a wrapped 524 is transient")
 check(not is_transient(wrapped(403)), "a wrapped 403 is not transient")
 
@@ -421,7 +427,7 @@ saved = os.environ.pop("AWS_ACCESS_KEY_ID", None)
 check(effective_profile({"profile": "p"}) == "p", "the configured profile is used without env keys")
 os.environ["AWS_ACCESS_KEY_ID"] = "x"
 check(effective_profile({"profile": "p"}) is None, "env keys displace the profile")
-check("NOT used" in describe_credentials({"profile": "p"}), "the header says the profile is displaced")
+check("not passed" in describe_credentials({"profile": "p"}), "the header says the profile is displaced")
 del os.environ["AWS_ACCESS_KEY_ID"]
 if saved is not None:
     os.environ["AWS_ACCESS_KEY_ID"] = saved
