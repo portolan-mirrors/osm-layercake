@@ -27,6 +27,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import tempfile
 import urllib.request
 from pathlib import Path
@@ -133,6 +134,7 @@ def render(layer: str, data_dir: Path, port: int, size: int) -> bool:
     out = coll_dir / "thumbnail.png"
     with tempfile.NamedTemporaryFile(dir=coll_dir, delete=False, suffix=".tmp") as tmp:
         tmp.write(image)
+    os.chmod(tmp.name, 0o644)  # NamedTemporaryFile is private; the thumbnail is published
     Path(tmp.name).replace(out)
     print(f"{layer}: gate1=PASS probe={len(p)} blank={len(b)} bytes={len(image)} out={out}")
     return True

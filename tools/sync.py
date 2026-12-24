@@ -166,29 +166,43 @@ def rebuild(layer: str, staging: Path, memory: str) -> bool:
 # restored when the run fails, so a failed gate leaves the old ETags in
 # tools/stats and the next probe retries. Hand-written files (AGENTS.md) and
 # anything else are never touched, so an edit made during a run survives.
-OWNED = [
-    "catalog/catalog.json", "catalog/README.md", "catalog/*/collection.json", "catalog/*/README.md",
-    "catalog/*/styles/*.json", "catalog/*/*-current/*.json", "catalog/*/thumbnail.png",
-    "tools/stats/*.json", "tools/upstream-sql/*",
-]
+STYLE_NAMES = ("density", "edit-recency", "dominant-kind", "dominant-type", "share")
 
 
-def owned_files(root: Path) -> set[Path]:
-    return {p.relative_to(root) for pat in OWNED for p in root.glob(pat) if p.is_file()}
+def owned_paths() -> list[Path]:
+    """Every path a run can write, named exactly: nothing else is restored."""
+    out = [Path("catalog/catalog.json"), Path("catalog/README.md"), Path("tools/upstream-sql/COMMIT"),
+           Path("tools/upstream-sql/macros.sql")]
+    for layer in LAYERS:
+        c = Path("catalog") / layer
+        out += [c / "collection.json", c / "README.md", c / "thumbnail.png",
+                c / f"{layer}-current" / f"{layer}-current.json",
+                Path("tools/stats") / f"{layer}.json", Path("tools/upstream-sql") / f"{layer}.sql"]
+        out += [c / "styles" / f"{name}.json" for name in STYLE_NAMES]
+    return out
 
 
-def snapshot(root: Path = ROOT) -> dict[Path, bytes]:
-    return {rel: (root / rel).read_bytes() for rel in owned_files(root)}
+def snapshot(root: Path = ROOT) -> dict[Path, tuple[bytes, int] | None]:
+    """Contents and permission bits of every owned path; None when absent."""
+    snap: dict[Path, tuple[bytes, int] | None] = {}
+    for rel in owned_paths():
+        p = root / rel
+        snap[rel] = (p.read_bytes(), p.stat().st_mode & 0o7777) if p.is_file() else None
+    return snap
 
 
-def restore(snap: dict[Path, bytes], root: Path = ROOT) -> None:
-    for rel in owned_files(root) - set(snap):
-        (root / rel).unlink()
-    for rel, data in snap.items():
+def restore(snap: dict[Path, tuple[bytes, int] | None], root: Path = ROOT) -> None:
+    for rel, saved in snap.items():
         path = root / rel
-        if not path.exists() or path.read_bytes() != data:
+        if saved is None:
+            if path.is_file():
+                path.unlink()  # created by the failed run
+            continue
+        data, mode = saved
+        if not path.is_file() or path.read_bytes() != data:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
+        os.chmod(path, mode)
 
 
 def main() -> int:
@@ -223,7 +237,10 @@ def main() -> int:
     # overviews and the regenerated item mirrors. A reused tree could carry an
     # older archive into the upload, so it must start empty.
     if a.staging is None:
-        a.staging = Path(tempfile.mkdtemp(prefix="osm-layercake-sync-")) / "publish"
+        a.staging = Path(tempfile.mkdtemp(prefix="osm-layercake-sync-"))
+    # Absolute, so the changed_dir output names the tree that was checked and
+    # built, whatever directory the uploader resolves relative paths against.
+    a.staging = a.staging.resolve()
     if a.staging.exists() and any(a.staging.iterdir()):
         print(f"{a.staging} is not empty; give a new or empty staging directory", file=sys.stderr)
         return 2
@@ -238,6 +255,7 @@ def main() -> int:
               file=sys.stderr)
         raise
     if done is None:
+        shutil.rmtree(a.staging, ignore_errors=True)
         output(changed="false", layers="")
         return 1
     output(changed="true", layers=",".join(done), changed_dir=str(a.staging))
