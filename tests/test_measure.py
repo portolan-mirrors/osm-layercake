@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Offline tests for tools/measure.py: the ranged checksum and the ETag guard.
+
+No network. `_range`, `head`, `footer` and the sidecar fetch are replaced with
+stubs over an in-memory file, so the test runs in CI.
+"""
+from __future__ import annotations
+
+import hashlib
+import importlib
+import io
+import json
+import random
+import sys
+import tempfile
+import threading
+import time
+import urllib.error
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import measure  # noqa: E402
+
+errors: list[str] = []
+DATA = bytes(random.Random(7).randrange(256) for _ in range(10_007))
+ETAG = "abc-3"
+
+
+def fake_range(url, start, end, etag):
+    # Out-of-order completion: later ranges often finish first.
+    time.sleep(random.random() / 200)
+    if etag != ETAG:
+        raise measure.Moved("412")
+    return DATA[start:end + 1]
+
+
+# 1. The digest equals sha256 of the bytes, with many more chunks than
+#    futures in flight, a short final chunk, and out-of-order responses.
+measure._range = fake_range
+digest, size = measure.sha256_url("u", len(DATA), ETAG, chunk=97, workers=3)
+if digest != hashlib.sha256(DATA).hexdigest() or size != len(DATA):
+    errors.append("sha256_url digest differs from sha256 of the bytes")
+
+# 2. A 412 from a range request becomes Moved.
+try:
+    measure.sha256_url("u", len(DATA), "stale", chunk=97, workers=3)
+    errors.append("sha256_url accepted a stale ETag")
+except measure.Moved:
+    pass
+
+# 3. _range turns HTTP 412 into Moved, without retrying.
+calls = []
+
+
+def urlopen_412(req, timeout=0):
+    calls.append(req)
+    raise urllib.error.HTTPError(req.full_url, 412, "Precondition Failed", {}, io.BytesIO())
+
+
+real_urlopen = measure.urllib.request.urlopen
+m2 = importlib.reload(measure)
+m2.urllib.request.urlopen = urlopen_412
+try:
+    m2._range("https://x/y.parquet", 0, 9, ETAG)
+    errors.append("_range accepted a 412")
+except m2.Moved:
+    if len(calls) != 1:
+        errors.append(f"_range retried a 412 ({len(calls)} calls)")
+m2.urllib.request.urlopen = real_urlopen
+
+# 4. measure() refuses when the ETag moves between the first and last HEAD.
+heads = {"n": 0}
+lock = threading.Lock()
+
+
+def fake_head(url):
+    with lock:
+        heads["n"] += 1
+        n = heads["n"]
+    if url.endswith(".description.json"):
+        return {"etag": "d1", "last_modified": "2026-12-13T00:00:00Z", "size": 10}
+    etag = ETAG if n == 1 else "moved-3"
+    return {"etag": etag, "last_modified": "2026-12-13T00:00:00Z", "size": len(DATA)}
+
+
+class Resp(io.BytesIO):
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+m2.head = fake_head
+m2.sha256_url = lambda url, size, etag: (hashlib.sha256(DATA).hexdigest(), size)
+m2.footer = lambda url: {"row_count": 5, "row_groups": 1, "schema": [], "geo": {},
+                         "edited_min": "x", "edited_max": "y"}
+m2.urllib.request.urlopen = lambda req, timeout=0: Resp(json.dumps({"rows": 5}).encode())
+try:
+    m2.measure("parks")
+    errors.append("measure() accepted an ETag that moved during the measurement")
+except m2.Moved:
+    pass
+
+# 5. A sidecar whose row count disagrees with the footer is refused too.
+m2.head = lambda url: {"etag": ETAG, "last_modified": "2026-12-13T00:00:00Z", "size": len(DATA)}
+m2.urllib.request.urlopen = lambda req, timeout=0: Resp(json.dumps({"rows": 6}).encode())
+try:
+    m2.measure("parks")
+    errors.append("measure() accepted a sidecar with a different row count")
+except m2.Moved:
+    pass
+m2.urllib.request.urlopen = real_urlopen
+
+# 6. footer() counts row groups, not files, on a real multi-row-group file.
+import duckdb  # noqa: E402
+
+real_footer = importlib.reload(measure).footer
+with tempfile.TemporaryDirectory() as tmp:
+    p = Path(tmp) / "f.parquet"
+    con = duckdb.connect()
+    con.execute(f"""COPY (SELECT range AS id, TIMESTAMPTZ '2020-01-01' + to_seconds(range) AS timestamp
+                    FROM range(100000)) TO '{p}' (FORMAT parquet, ROW_GROUP_SIZE 10000)""")
+    meta = real_footer(str(p))
+    if meta["row_groups"] != 10 or meta["row_count"] != 100000:
+        errors.append(f"footer() read {meta['row_groups']} row groups and {meta['row_count']} rows, want 10 and 100000")
+
+for e in errors:
+    print(f"error  {e}")
+if errors:
+    sys.exit(1)
+print("OK: ranged checksum, ETag guards and row-group count hold")

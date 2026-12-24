@@ -6,8 +6,10 @@ catalog states about a file (size, checksum, row count, schema, extents) is
 measured here, from the bytes, and regenerated on each upstream rebuild:
 
 * HEAD the file and its `.description.json` sidecar: ETag, Last-Modified, size.
-* sha256 of the full file, from a local copy or streamed from the URL. A
-  multipart ETag is not an MD5 of the file, so it cannot stand in for one.
+* sha256 of the full file, streamed from the URL under If-Match on the
+  ETag. A multipart ETag is not an MD5 of the file, so it cannot stand in
+  for one. There is no local-copy shortcut: a copy's bytes cannot be tied to
+  the ETag being recorded.
 * The Parquet footer, read with DuckDB over HTTP range requests: row count,
   row groups, schema, the GeoParquet `geo` metadata (bbox, geometry types).
 * The temporal extent from the row-group statistics of `timestamp`, with no
@@ -15,9 +17,12 @@ measured here, from the bytes, and regenerated on each upstream rebuild:
 * The ETag again at the end. If it moved, the file was replaced while it was
   being read, the measurement is thrown away, and the next run retries.
 
-    python3 tools/measure.py <layer> [--local PATH] [--overview overview.json]
+    python3 tools/measure.py <layer> [--overview overview.json]
 
 `--overview` merges the summary tools/overview.py printed for the same file.
+Without it the previous overview is kept only when the ETag has not changed;
+after a rebuild the command fails, because old tiles and style breaks would be
+recorded against the new file.
 """
 from __future__ import annotations
 
@@ -106,20 +111,11 @@ def sha256_url(url: str, size: int, etag: str, chunk: int = 64 << 20, workers: i
     return h.hexdigest(), size
 
 
-def sha256_file(path: Path) -> tuple[str, int]:
-    h, n = hashlib.sha256(), 0
-    with path.open("rb") as fh:
-        while chunk := fh.read(8 << 20):
-            h.update(chunk)
-            n += len(chunk)
-    return h.hexdigest(), n
-
-
 def footer(url: str) -> dict:
     con = duckdb.connect()
     con.execute("INSTALL httpfs; LOAD httpfs")
     rows, groups = con.execute(
-        f"SELECT sum(num_rows)::BIGINT, count(*) FROM parquet_file_metadata('{url}')").fetchone()[0:2]
+        f"SELECT sum(num_rows)::BIGINT, sum(num_row_groups)::BIGINT FROM parquet_file_metadata('{url}')").fetchone()[0:2]
     schema = [(r[0], r[1]) for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{url}')").fetchall()]
     kv = {k.decode() if isinstance(k, bytes) else k: bytes(v).decode() for k, v in con.execute(f"SELECT key, value FROM parquet_kv_metadata('{url}')").fetchall()}
     geo = json.loads(kv["geo"]) if "geo" in kv else {}
@@ -134,16 +130,11 @@ def footer(url: str) -> dict:
     }
 
 
-def measure(layer: str, local: Path | None) -> dict:
+def measure(layer: str) -> dict:
     url = f"{BASE}/{layer}.parquet"
     durl = f"{BASE}/{layer}.description.json"
     before = head(url)
-    if local:
-        digest, size = sha256_file(local)
-        if size != before["size"]:
-            raise Moved(f"{local} is {size} bytes, upstream is {before['size']}")
-    else:
-        digest, size = sha256_url(url, before["size"], before["etag"])
+    digest, size = sha256_url(url, before["size"], before["etag"])
     meta = footer(url)
     dbefore = head(durl)
     with urllib.request.urlopen(urllib.request.Request(durl, headers=UA), timeout=60) as r:
@@ -173,16 +164,20 @@ def measure(layer: str, local: Path | None) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("layer")
-    ap.add_argument("--local", type=Path)
     ap.add_argument("--overview", type=Path, help="summary JSON printed by tools/overview.py")
     a = ap.parse_args()
-    stats = measure(a.layer, a.local)
+    stats = measure(a.layer)
     if a.overview:
         stats["overview"] = json.loads(a.overview.read_text())
     else:
         old = STATS / f"{a.layer}.json"
-        if old.exists():
-            stats["overview"] = json.loads(old.read_text()).get("overview")
+        prev = json.loads(old.read_text()) if old.exists() else {}
+        if prev.get("etag") != stats["etag"] or not prev.get("overview"):
+            print(f"{a.layer}: the file changed since the last overview (ETag {prev.get('etag')} -> "
+                  f"{stats['etag']}); rebuild it with tools/overview.py and pass --overview",
+                  file=sys.stderr)
+            return 1
+        stats["overview"] = prev["overview"]
     STATS.mkdir(parents=True, exist_ok=True)
     (STATS / f"{a.layer}.json").write_text(json.dumps(stats, indent=1) + "\n")
     print(f"{a.layer}: {stats['row_count']} rows, {stats['size']} bytes, etag {stats['etag']}", file=sys.stderr)

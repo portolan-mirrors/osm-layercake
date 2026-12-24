@@ -29,6 +29,7 @@ FIXTURE = """COPY (
     id,
     tags['lock']      AS lock,
     tags['lock_name'] AS lock,
+    tags['lock_ref']  AS lock,
     tags['rapids:name'] AS 'rapids:name',
     split_multi(tags['name']) AS name,
     } AS bbox,
@@ -36,8 +37,17 @@ FIXTURE = """COPY (
   FROM raw
 ) TO 'x';"""
 got = [a for a, _ in parse_sql(FIXTURE)]
-if got != ["type", "id", "lock", "lock_1", "rapids:name", "name", "bbox", "geometry"]:
+if got != ["type", "id", "lock", "lock_1", "lock_2", "rapids:name", "name", "bbox", "geometry"]:
     errors.append(f"parse_sql fixture: {got}")
+
+# DuckDB renames repeated aliases in order, so each renamed column must be
+# described from its own expression: lock_1 is lock_name, lock_2 is lock_ref.
+SCHEMA = [(a, "VARCHAR") for a in got]
+described, _ = describe("waterways", FIXTURE, SCHEMA)
+by_name = {c["name"]: c["description"] for c in described}
+for col, tag in (("lock", "`lock`"), ("lock_1", "`lock_name`"), ("lock_2", "`lock_ref`")):
+    if tag not in by_name.get(col, ""):
+        errors.append(f"fixture {col}: description does not name {tag}: {by_name.get(col)!r}")
 
 CFG = json.loads((ROOT / "tools" / "layers.json").read_text())["layers"]
 for layer in CFG:

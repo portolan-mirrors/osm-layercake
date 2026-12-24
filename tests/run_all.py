@@ -22,6 +22,9 @@ TESTS = [
     "test_styles.py",
     "test_items_parquet.py",
     "test_columns.py",
+    "test_measure.py",
+    "test_overview.py",
+    "test_thumbnail.py",
     "test_sync.py",
     "test_queries.py",
 ]
