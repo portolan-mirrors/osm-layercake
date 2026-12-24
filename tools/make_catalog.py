@@ -649,12 +649,13 @@ upstream rebuild.
 ## How this catalog stays current
 
 Layercake overwrites each file in place when it rebuilds; it keeps no archive and states no schedule. A
-GitHub Actions workflow in the [source repository]({REPO}) sends a HEAD request for each file every day. When an
-ETag changes, it re-measures that layer (sha256 of the full file, footer, schema, extents), rebuilds its overview
-tiles, regenerates its STAC and README, publishes them here and commits them to git. A day with no rebuild
-publishes nothing. So the metadata lags a rebuild until the next successful sync: usually under a day, longer
-if the file is replaced again mid-measurement (that layer waits for the next run) or a run fails (which
-opens an issue in the repository). A query against the URL always reads
+GitHub Actions workflow in the [source repository]({REPO}) sends a HEAD request for each file every day, and
+checks the newest commit of the Layercake SQL. When an ETag changes, it re-measures that layer (sha256 of the
+full file, footer, schema, extents), rebuilds its overview tiles, regenerates its STAC and README, publishes
+them here and commits them to git. A new SQL commit regenerates the column descriptions the same way. A day
+when neither changed publishes nothing. So the metadata lags a rebuild until the next successful sync:
+usually under a day, longer if the file is replaced again mid-measurement (that layer waits for the next run)
+or a run fails (which opens, or comments on, one `sync-failure` issue in the repository). A query against the URL always reads
 the newest file: between a rebuild and the next sync, a collection's size and checksum describe the previous
 file. A query run today and the same query next month can return different rows. To pin a result, download
 the file and record its checksum.
