@@ -45,8 +45,17 @@ jobs:
       actions: write
     outputs:
       changed: ${{ steps.probe.outputs.changed }}
+      sha: ${{ steps.head.outputs.sha }}
     steps:
+      # main as it is now, not as it was when the run was queued: a sync that
+      # waited on the concurrency group behind another must build on its commit.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+
+      - name: Record the commit this run builds on
+        id: head
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
@@ -59,7 +68,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python -m pip install --quiet duckdb==2.0.1
-          python3 tools/sync.py --probe-only --force-layers "$FORCE_LAYERS"
+          python3 tools/sync.py --probe-only --force-layers "$FORCE_LAYERS" | tee -a "$GITHUB_STEP_SUMMARY"
 
       # GitHub disables a schedule after 60 days with no repository activity.
       # Re-enabling the workflow through the API keeps it alive without a commit.
@@ -69,9 +78,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow enable sync.yml --repo "${{ github.repository }}"
 
+  # Publishing runs only from main, and a dry run stops after the probe.
   rebuild:
     needs: probe
-    if: needs.probe.outputs.changed == 'probe'
+    if: needs.probe.outputs.changed == 'probe' && github.ref == 'refs/heads/main' && inputs.dry_run != true
     runs-on: ubuntu-latest
     timeout-minutes: 340
     permissions:
@@ -81,6 +91,8 @@ jobs:
       changed: ${{ steps.sync.outputs.changed }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.probe.outputs.sha }}
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
@@ -120,13 +132,23 @@ jobs:
         env:
           OSM_DUCKDB_MEMORY: 10GB
           FORCE_LAYERS: ${{ inputs.force_layers }}
-          DRY_RUN: ${{ inputs.dry_run }}
           GH_TOKEN: ${{ github.token }}
           CI_LIGHT: "1"
         run: |
-          args=(--force-layers "$FORCE_LAYERS" --staging "$RUNNER_TEMP/publish")
-          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
-          python3 tools/sync.py "${args[@]}"
+          python3 tools/sync.py --force-layers "$FORCE_LAYERS" --staging "$RUNNER_TEMP/publish"
+
+      # If main moved while this run built, its metadata is based on a stale
+      # tree: stop before anything is published. The next run starts over.
+      - name: Check main has not moved
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          SHA: ${{ needs.probe.outputs.sha }}
+        run: |
+          now=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$now" != "$SHA" ]; then
+            echo "main moved from $SHA to $now during the build; not publishing" >&2
+            exit 1
+          fi
 
       # The checked-in config publishes through data.source.coop with the
       # maintainer's Source Cooperative login. CI writes the same objects
@@ -169,13 +191,15 @@ jobs:
             tools/upstream-sql/
 
   commit:
-    needs: rebuild
+    needs: [probe, rebuild]
     if: needs.rebuild.outputs.changed == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.probe.outputs.sha }}
 
       - name: Clear the generated tree
         run: rm -rf catalog tools/stats tools/upstream-sql
@@ -191,7 +215,10 @@ jobs:
           git add -A catalog tools/stats tools/upstream-sql
           git diff --cached --quiet && exit 0
           git commit -m "chore(sync): update from Layercake (run ${{ github.run_id }})"
-          git push
+          # The build was checked against main just before publishing. A push
+          # that still races a human commit rebases onto it; a conflict on a
+          # generated file fails the run and the report job opens an issue.
+          git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
 
   # After the commit, so a failed check here leaves git matching the bucket.
   verify:

@@ -20,12 +20,19 @@ requests and one GitHub API call; most days it finds nothing and the run ends.
              changed layers' thumbnails when chiitiler is running, and run the
              gates (tests/run_all.py).
 
+A HEAD that fails after its retries fails the run, so an outage is reported
+rather than read as "unchanged". A tool failure other than the file moving
+fails the run too. A failed run restores tools/stats, tools/upstream-sql and
+catalog/, so the next probe still sees the layer as due.
+
 Outputs, for the workflow (GITHUB_OUTPUT):
 
     changed      probe | true | false   (probe: --probe-only found work)
     layers       comma-separated layers rebuilt
     changed_dir  the staging tree to upload: rebuilt overview.pmtiles and
                  every items.parquet
+
+--dry-run and --probe-only print what is due and build nothing.
 
     python3 tools/sync.py --probe-only
     python3 tools/sync.py [--force-layers a,b] [--dry-run] [--staging DIR]
@@ -35,8 +42,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 import urllib.request
 from pathlib import Path
 
@@ -67,15 +76,17 @@ def upstream_commit() -> str:
         return json.load(r)["sha"]
 
 
-def probe(force: set[str]) -> tuple[list[str], str | None]:
-    changed = []
+def probe(force: set[str]) -> tuple[list[str], str | None, list[str]]:
+    """(layers due, new upstream SQL commit or None, layers that could not be probed)."""
+    changed, failed = [], []
     for layer in LAYERS:
         stats = ROOT / "tools" / "stats" / f"{layer}.json"
         old = json.loads(stats.read_text())["etag"] if stats.exists() else None
         try:
             now = measure.head(f"{measure.BASE}/{layer}.parquet")["etag"]
-        except Exception as exc:  # noqa: BLE001 - a failed probe skips the layer
-            print(f"{layer}: probe failed ({exc}); skipped", file=sys.stderr)
+        except Exception as exc:  # noqa: BLE001 - reported, and fails the run
+            print(f"{layer}: probe failed after retries ({exc})", file=sys.stderr)
+            failed.append(layer)
             continue
         why = "forced" if layer in force else ("new etag" if now != old else "")
         print(f"{layer}: {old} -> {now} {why}".rstrip(), file=sys.stderr)
@@ -86,44 +97,82 @@ def probe(force: set[str]) -> tuple[list[str], str | None]:
     sql_change = commit if commit != have else None
     if sql_change:
         print(f"upstream SQL: {have[:7]} -> {commit[:7]}", file=sys.stderr)
-    return changed, sql_change
+    return changed, sql_change, failed
+
+
+def fetch_sql(commit: str, name: str) -> str:
+    url = f"https://raw.githubusercontent.com/osmus/layercake/{commit}/sql/{name}.sql"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=measure.UA), timeout=60) as r:
+        return r.read().decode()
 
 
 def refresh_sql(commit: str) -> bool:
-    """Fetch sql/<layer>.sql at commit. True when any layer's SQL changed."""
+    """Fetch every vendored sql/*.sql (the layers and macros.sql) at commit,
+    and only then advance COMMIT. True when any file changed."""
+    texts = {name: fetch_sql(commit, name) for name in [*LAYERS, "macros"]}
     changed = False
-    for layer in LAYERS:
-        url = f"https://raw.githubusercontent.com/osmus/layercake/{commit}/sql/{layer}.sql"
-        with urllib.request.urlopen(urllib.request.Request(url, headers=measure.UA), timeout=60) as r:
-            text = r.read().decode()
-        path = SQL_DIR / f"{layer}.sql"
-        if path.read_text() != text:
+    for name, text in texts.items():
+        path = SQL_DIR / f"{name}.sql"
+        if not path.exists() or path.read_text() != text:
             path.write_text(text)
             changed = True
     (SQL_DIR / "COMMIT").write_text(commit + "\n")
     return changed
 
 
+class RebuildFailed(RuntimeError):
+    """A tool failed for a reason other than the file moving. Fatal."""
+
+
 def rebuild(layer: str, staging: Path, memory: str) -> bool:
-    etag0 = measure.head(f"{measure.BASE}/{layer}.parquet")["etag"]
-    summary = staging / f"{layer}.overview.json"
-    with summary.open("w") as fh:
-        r = subprocess.run([PY, str(ROOT / "tools" / "overview.py"), layer,
-                            f"{measure.BASE}/{layer}.parquet", str(staging), "--memory", memory], stdout=fh)
-    if r.returncode:
-        print(f"{layer}: overview failed; skipped", file=sys.stderr)
-        return False
-    try:
-        stats = measure.measure(layer, None)
-    except measure.Moved as exc:
-        print(f"{layer}: {exc}; skipped, the next run retries", file=sys.stderr)
-        return False
-    if stats["etag"] != etag0:
-        print(f"{layer}: ETag moved during the overview build; skipped", file=sys.stderr)
-        return False
-    stats["overview"] = json.loads(summary.read_text())
+    """Rebuild one layer's overview and measurements. False when the file moved
+    mid-run (the next run retries); RebuildFailed when a tool failed.
+
+    The overview is built in a scratch directory and promoted into staging only
+    after the measurement confirms the same ETag, so a dropped layer leaves no
+    archive behind for make_catalog.py or the upload to pick up."""
+    url = f"{measure.BASE}/{layer}.parquet"
+    etag0 = measure.head(url)["etag"]
+    with tempfile.TemporaryDirectory(dir=staging, prefix=f".build-{layer}-") as tmp:
+        summary = Path(tmp) / "overview.json"
+        with summary.open("w") as fh:
+            r = subprocess.run([PY, str(ROOT / "tools" / "overview.py"), layer, url, tmp,
+                                "--memory", memory], stdout=fh)
+        if r.returncode:
+            # A moved file can break a read mid-scan; anything else is a bug.
+            if measure.head(url)["etag"] != etag0:
+                print(f"{layer}: ETag moved during the overview build; skipped", file=sys.stderr)
+                return False
+            raise RebuildFailed(f"{layer}: tools/overview.py exited {r.returncode}")
+        try:
+            stats = measure.measure(layer)
+        except measure.Moved as exc:
+            print(f"{layer}: {exc}; skipped, the next run retries", file=sys.stderr)
+            return False
+        if stats["etag"] != etag0:
+            print(f"{layer}: ETag moved during the overview build; skipped", file=sys.stderr)
+            return False
+        stats["overview"] = json.loads(summary.read_text())
+        (staging / layer).mkdir(parents=True, exist_ok=True)
+        os.replace(Path(tmp) / layer / "overview.pmtiles", staging / layer / "overview.pmtiles")
     (ROOT / "tools" / "stats" / f"{layer}.json").write_text(json.dumps(stats, indent=1) + "\n")
     return True
+
+
+# What a run rewrites in the checkout. Restored when the run fails, so a failed
+# gate leaves the old ETags in tools/stats and the next probe retries.
+TRACKED = [ROOT / "catalog", ROOT / "tools" / "stats", SQL_DIR]
+
+
+def snapshot(dest: Path) -> None:
+    for d in TRACKED:
+        shutil.copytree(d, dest / d.relative_to(ROOT))
+
+
+def restore(src: Path) -> None:
+    for d in TRACKED:
+        shutil.rmtree(d)
+        shutil.copytree(src / d.relative_to(ROOT), d)
 
 
 def main() -> int:
@@ -139,26 +188,46 @@ def main() -> int:
     if unknown := force - set(LAYERS):
         raise SystemExit(f"unknown layers: {sorted(unknown)}")
 
-    changed, sql_commit = probe(force)
-    if a.probe_only:
-        output(changed="probe" if changed or sql_commit else "false", layers=",".join(changed))
-        return 0
-    if a.dry_run:
+    changed, sql_commit, failed = probe(force)
+    if a.probe_only or a.dry_run:
         print(f"due: {changed or 'nothing'}; upstream SQL change: {sql_commit or 'none'}")
-        output(changed="false", layers=",".join(changed))
+        output(changed="probe" if changed or sql_commit else "false", layers=",".join(changed))
+    if failed:
+        # Freshness cannot be established; fail so the workflow reports it.
+        print(f"could not probe {', '.join(failed)}; failing the run", file=sys.stderr)
+        return 1
+    if a.probe_only or a.dry_run:
         return 0
     if not changed and not sql_commit:
         output(changed="false", layers="")
         return 0
 
     a.staging.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as backup:
+        snapshot(Path(backup))
+        try:
+            done = run(changed, sql_commit, a)
+        except BaseException:
+            restore(Path(backup))
+            for f in a.staging.glob("*/overview.pmtiles"):
+                f.unlink()
+            print("the run failed; tools/stats, tools/upstream-sql and catalog/ are restored",
+                  file=sys.stderr)
+            raise
+    if done is None:
+        output(changed="false", layers="")
+        return 1
+    output(changed="true", layers=",".join(done), changed_dir=str(a.staging))
+    return 0
+
+
+def run(changed: list[str], sql_commit: str | None, a) -> list[str] | None:
     if sql_commit:
         refresh_sql(sql_commit)
     done = [layer for layer in changed if rebuild(layer, a.staging, a.memory)]
     if not done and not sql_commit:
-        print("every due layer was skipped; nothing to publish", file=sys.stderr)
-        output(changed="false", layers="")
-        return 1
+        print("every due layer moved mid-run; nothing to publish, the next run retries", file=sys.stderr)
+        return None
 
     subprocess.run([PY, str(ROOT / "tools" / "make_catalog.py"), "--data-dir", str(a.staging)], check=True)
     if done:
@@ -168,12 +237,11 @@ def main() -> int:
             print("thumbnail render failed or was skipped; the previous images stay", file=sys.stderr)
         # The thumbnails' sizes and checksums go into collection.json.
         subprocess.run([PY, str(ROOT / "tools" / "make_catalog.py"), "--data-dir", str(a.staging)], check=True)
+    # Unchanged layers' overviews are not in staging; tests/test_links.py
+    # looks for them in data_dir, and CI sets CI_LIGHT because it has neither.
     env = {**os.environ, "OSM_DATA_DIR": str(a.staging)}
     subprocess.run([PY, str(ROOT / "tests" / "run_all.py")], check=True, env=env)
-    for f in a.staging.glob("*.overview.json"):
-        f.unlink()
-    output(changed="true", layers=",".join(done), changed_dir=str(a.staging))
-    return 0
+    return done
 
 
 if __name__ == "__main__":
