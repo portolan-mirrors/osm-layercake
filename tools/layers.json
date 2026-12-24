@@ -1,0 +1,121 @@
+{
+  "_comment": "Hand-written layer configuration. 'summary' is quoted from the layer's page on https://layercake.openstreetmap.us/layers/. 'selection' restates the WHERE clause of sql/<layer>.sql in https://github.com/osmus/layercake. 'overview' configures tools/overview.py: 'class' is a SQL expression whose most common value per grid cell is stored as 'top', 'share' is a boolean SQL expression whose fraction per cell is stored as 'share'. 'classes' lists the values the class style colours, checked against the data by tests/test_styles.py.",
+  "layers": {
+    "addresses": {
+      "title": "Addresses",
+      "summary": "Address information for buildings, businesses, and other facilities",
+      "selection": "Every OSM node or area that carries `addr:housenumber` or `addr:housename`. An area is reduced to one point inside it with `ST_PointOnSurface`, so the layer is all points.",
+      "key_tag": "addr:housenumber",
+      "overview": {
+        "share": "\"addr:postcode\" IS NOT NULL",
+        "share_title": "Share of addresses with a postcode",
+        "share_description": "The fraction of the cell's addresses that carry `addr:postcode`. A completeness reading: where mappers import addresses from an official register the postcode usually comes with them, and where they map by hand it often does not."
+      },
+      "palette": "#7a3b8f"
+    },
+    "boundaries": {
+      "title": "Boundaries",
+      "summary": "Administrative boundaries and subdivisions",
+      "selection": "Every OSM area (closed way or multipolygon relation) whose `boundary` tag is `administrative`, `aboriginal_lands`, `maritime`, `disputed` or `place`.",
+      "key_tag": "boundary",
+      "default_style": "class",
+      "overview": {
+        "class": "CASE WHEN boundary = 'administrative' AND admin_level IN ('2','3','4','5','6','7','8','9','10') THEN 'admin_level ' || admin_level WHEN boundary = 'administrative' THEN 'admin_level other' ELSE boundary END",
+        "class_title": "Most common boundary kind",
+        "class_description": "The boundary kind most common among the boundaries whose bounding-box centre falls in the cell: an `admin_level` for `boundary=administrative`, otherwise the `boundary` value. `admin_level` numbers mean different tiers in each country; see the OSM wiki's [admin_level table](https://wiki.openstreetmap.org/wiki/Tag:boundary%3Dadministrative#admin_level).",
+        "classes": ["admin_level 8", "admin_level 10", "admin_level 9", "admin_level 6", "admin_level 7", "admin_level 4", "place", "aboriginal_lands"]
+      },
+      "palette": "#8f3b3b"
+    },
+    "buildings": {
+      "title": "Buildings",
+      "summary": "Permanent, human-made structures with a roof",
+      "selection": "Every OSM area whose `building` tag is set to any value. `building:part` areas without `building` are not included.",
+      "key_tag": "building",
+      "overview": {
+        "share": "building <> 'yes'",
+        "share_title": "Share of buildings with a specific type",
+        "share_description": "The fraction of the cell's buildings whose `building` tag names a type (`house`, `apartments`, `industrial` and so on) instead of the generic `building=yes`. Traced and imported footprints are mostly `yes`; a high share marks places where mappers surveyed what the buildings are."
+      },
+      "palette": "#b5562b"
+    },
+    "highways": {
+      "title": "Highways",
+      "summary": "Roads, sidewalks, trails, and any other land route that people can travel along",
+      "selection": "Every OSM element with a `highway` tag: nodes (crossings, stops, signals), open ways that are not `area=yes`, and areas that are multipolygon relations or `area=yes` ways (pedestrian squares, for example).",
+      "key_tag": "highway",
+      "overview": {
+        "class": "highway",
+        "class_title": "Most common highway class",
+        "class_description": "The `highway` value most common among the cell's features. A count of features, not of length: a dense grid of short footway segments outnumbers one long trunk road.",
+        "classes": ["footway", "residential", "service", "track", "unclassified", "path", "crossing", "tertiary"]
+      },
+      "palette": "#3b5b8f"
+    },
+    "parks": {
+      "title": "Parks",
+      "summary": "Parks and protected areas, from small urban parks to large wilderness preserves",
+      "selection": "Every OSM node or area tagged `boundary=national_park`, `boundary=protected_area`, `leisure=park` or `leisure=nature_reserve`.",
+      "key_tag": "leisure",
+      "overview": {
+        "class": "CASE WHEN boundary IN ('national_park','protected_area') THEN boundary WHEN leisure IN ('park','nature_reserve') THEN leisure ELSE 'other' END",
+        "class_title": "Most common park kind",
+        "class_description": "Which of the four selecting tags is most common in the cell. `boundary` wins over `leisure` when a feature carries both.",
+        "classes": ["park", "protected_area", "nature_reserve", "national_park"]
+      },
+      "palette": "#2f7a3b"
+    },
+    "pois": {
+      "title": "Points of interest",
+      "summary": "Points of interest: businesses, tourist attractions, and other places people go",
+      "selection": "Every OSM node or area that carries at least one of twelve top-level tags: `amenity`, `attraction`, `club`, `craft`, `education`, `healthcare`, `historic` (excluding `historic=yes` and `historic=no`), `leisure`, `office`, `playground`, `shop` or `tourism`.",
+      "key_tag": "amenity",
+      "overview": {
+        "class": "CASE WHEN amenity IS NOT NULL THEN 'amenity' WHEN shop IS NOT NULL THEN 'shop' WHEN tourism IS NOT NULL THEN 'tourism' WHEN leisure IS NOT NULL THEN 'leisure' WHEN historic IS NOT NULL THEN 'historic' WHEN office IS NOT NULL THEN 'office' WHEN craft IS NOT NULL THEN 'craft' WHEN healthcare IS NOT NULL THEN 'healthcare' ELSE 'other' END",
+        "class_title": "Most common POI key",
+        "class_description": "Which top-level key is most common among the cell's POIs. A POI with several keys counts once, under the first of amenity, shop, tourism, leisure, historic, office, craft, healthcare; `other` covers attraction, club, education and playground.",
+        "classes": ["amenity", "leisure", "shop", "tourism", "historic", "office"]
+      },
+      "palette": "#a3427a"
+    },
+    "settlements": {
+      "title": "Settlements",
+      "summary": "Populated places: cities, towns, neighborhoods, villages, etc",
+      "selection": "Every named OSM node whose `place` tag is `city`, `town`, `village`, `hamlet`, `isolated_dwelling`, `farm`, `allotments`, `borough`, `suburb`, `quarter`, `neighbourhood` or `city_block`. Place areas without a place node are not included.",
+      "key_tag": "place",
+      "overview": {
+        "class": "place",
+        "class_title": "Most common place type",
+        "class_description": "The `place` value most common among the cell's settlement nodes.",
+        "classes": ["hamlet", "village", "isolated_dwelling", "neighbourhood", "farm", "quarter", "suburb", "town"]
+      },
+      "palette": "#8f6f1f"
+    },
+    "waterways": {
+      "title": "Waterways",
+      "summary": "Rivers, streams, canals, ditches, fairways, and other linear watercourses",
+      "selection": "Every OSM way whose `waterway` tag is `river`, `stream`, `canal`, `ditch`, `drain`, `flowline`, `fairway` or `link`. Riverbank areas are not included.",
+      "key_tag": "waterway",
+      "overview": {
+        "class": "waterway",
+        "class_title": "Most common waterway type",
+        "class_description": "The `waterway` value most common among the cell's ways. A count of ways, not of length.",
+        "classes": ["stream", "ditch", "river", "drain", "canal"]
+      },
+      "palette": "#1f6f8f"
+    },
+    "wetlands": {
+      "title": "Wetlands",
+      "summary": "Areas of land that are permanently or seasonally saturated with water.",
+      "selection": "Every OSM node or area tagged `natural=wetland`.",
+      "key_tag": "wetland",
+      "overview": {
+        "class": "coalesce(wetland, 'not specified')",
+        "class_title": "Most common wetland type",
+        "class_description": "The `wetland` value most common among the cell's wetlands; `not specified` where the feature has `natural=wetland` and no `wetland` tag.",
+        "classes": ["not specified", "bog", "swamp", "marsh", "wet_meadow", "reedbed", "mangrove", "tidalflat", "saltmarsh"]
+      },
+      "palette": "#3b8f7a"
+    }
+  }
+}
