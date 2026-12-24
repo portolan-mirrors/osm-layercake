@@ -113,7 +113,8 @@ def sha256_url(url: str, size: int, etag: str, chunk: int = 64 << 20, workers: i
 
 def footer(url: str) -> dict:
     con = duckdb.connect()
-    con.execute("INSTALL httpfs; LOAD httpfs")
+    if "://" in url:
+        con.execute("INSTALL httpfs; LOAD httpfs")
     rows, groups = con.execute(
         f"SELECT sum(num_rows)::BIGINT, sum(num_row_groups)::BIGINT FROM parquet_file_metadata('{url}')").fetchone()[0:2]
     schema = [(r[0], r[1]) for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{url}')").fetchall()]
@@ -166,17 +167,22 @@ def main() -> int:
     ap.add_argument("layer")
     ap.add_argument("--overview", type=Path, help="summary JSON printed by tools/overview.py")
     a = ap.parse_args()
+    old = STATS / f"{a.layer}.json"
+    prev = json.loads(old.read_text()) if old.exists() else {}
+    if not a.overview:
+        # Checked before the full-file hash, which reads the whole file.
+        now = head(f"{BASE}/{a.layer}.parquet")["etag"]
+        if prev.get("etag") != now or not prev.get("overview"):
+            print(f"{a.layer}: the file changed since the last overview (ETag {prev.get('etag')} -> "
+                  f"{now}); rebuild it with tools/overview.py and pass --overview", file=sys.stderr)
+            return 1
     stats = measure(a.layer)
     if a.overview:
         stats["overview"] = json.loads(a.overview.read_text())
+    elif prev.get("etag") != stats["etag"]:
+        print(f"{a.layer}: the file was replaced during the measurement; nothing written", file=sys.stderr)
+        return 1
     else:
-        old = STATS / f"{a.layer}.json"
-        prev = json.loads(old.read_text()) if old.exists() else {}
-        if prev.get("etag") != stats["etag"] or not prev.get("overview"):
-            print(f"{a.layer}: the file changed since the last overview (ETag {prev.get('etag')} -> "
-                  f"{stats['etag']}); rebuild it with tools/overview.py and pass --overview",
-                  file=sys.stderr)
-            return 1
         stats["overview"] = prev["overview"]
     STATS.mkdir(parents=True, exist_ok=True)
     (STATS / f"{a.layer}.json").write_text(json.dumps(stats, indent=1) + "\n")

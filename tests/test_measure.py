@@ -23,13 +23,14 @@ sys.path.insert(0, str(ROOT / "tools"))
 import measure  # noqa: E402
 
 errors: list[str] = []
-DATA = bytes(random.Random(7).randrange(256) for _ in range(10_007))
+DATA = random.Random(7).randbytes(10_007)
 ETAG = "abc-3"
 
 
 def fake_range(url, start, end, etag):
-    # Out-of-order completion: later ranges often finish first.
-    time.sleep(random.random() / 200)
+    # Out-of-order completion: the first range of every window finishes last,
+    # so hashing in completion order would give a different digest.
+    time.sleep(0.02 if start % (97 * 3) == 0 else random.random() / 500)
     if etag != ETAG:
         raise measure.Moved("412")
     return DATA[start:end + 1]
@@ -125,6 +126,42 @@ with tempfile.TemporaryDirectory() as tmp:
     meta = real_footer(str(p))
     if meta["row_groups"] != 10 or meta["row_count"] != 100000:
         errors.append(f"footer() read {meta['row_groups']} row groups and {meta['row_count']} rows, want 10 and 100000")
+
+# 7. main(): without --overview the previous overview is kept only when the
+#    ETag is unchanged, and nothing is written (or hashed) otherwise.
+m3 = importlib.reload(measure)
+with tempfile.TemporaryDirectory() as tmp:
+    m3.STATS = Path(tmp)
+    prev = {"etag": ETAG, "overview": {"pmtiles_checksum": "old"}}
+    (Path(tmp) / "parks.json").write_text(json.dumps(prev))
+    hashed = []
+    m3.measure = lambda layer: hashed.append(layer) or {"etag": m3.head("x")["etag"], "row_count": 1, "size": 1}
+    real_argv = sys.argv
+
+    def main_with(etag, args=()):
+        m3.head = lambda url: {"etag": etag, "last_modified": "x", "size": 1}
+        sys.argv = ["measure.py", "parks", *args]
+        try:
+            return m3.main()
+        finally:
+            sys.argv = real_argv
+
+    if main_with(ETAG) != 0 or json.loads((Path(tmp) / "parks.json").read_text())["overview"] != prev["overview"]:
+        errors.append("main() did not keep the overview for an unchanged ETag")
+    hashed.clear()
+    before = (Path(tmp) / "parks.json").read_text()
+    if main_with("new-1") == 0:
+        errors.append("main() accepted a changed ETag without --overview")
+    if hashed or (Path(tmp) / "parks.json").read_text() != before:
+        errors.append("main() hashed or wrote stats for a changed ETag without --overview")
+    (Path(tmp) / "parks.json").write_text(json.dumps({"etag": ETAG}))
+    if main_with(ETAG) == 0:
+        errors.append("main() accepted a stats file with no overview")
+    ov = Path(tmp) / "ov.json"
+    ov.write_text(json.dumps({"pmtiles_checksum": "new"}))
+    if main_with("new-1", ["--overview", str(ov)]) != 0 or \
+            json.loads((Path(tmp) / "parks.json").read_text())["overview"] != {"pmtiles_checksum": "new"}:
+        errors.append("main() did not take the overview passed with --overview")
 
 for e in errors:
     print(f"error  {e}")
