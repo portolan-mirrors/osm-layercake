@@ -25,12 +25,9 @@ Geometry types in the file: Point.
 | Measured by this catalog | 2026-12-24T23:08:32Z |
 | sha256 multihash | `122012bd9879ef41443312db7626e9f9a8b0b37176fe4d176a5b93a04bf7727fa8a1` |
 
-The file is a **moving snapshot**. OpenStreetMap US rebuilds Layercake from a newer planet file and
-overwrites `settlements.parquet` at the same URL, with no archive of earlier builds. A query run today and the
-same query next month can return different rows. This catalog's sync checks the file's ETag every day and,
-after a rebuild, re-measures everything in the table above and rewrites this page; between a rebuild and the
-next sync the size and checksum here describe the previous file. To pin a result, download the file and
-record its checksum. The publisher states no rebuild schedule.
+The file is a **moving snapshot**: Layercake overwrites `settlements.parquet` at the same URL when it rebuilds,
+and this table is re-measured within a day. To pin a result, download the file and record its checksum. The
+[catalog README](../README.md#how-this-catalog-stays-current) explains the cycle.
 
 ## Quick start
 
@@ -102,19 +99,11 @@ GeoParquet.
 
 ## License and attribution
 
-The data is © OpenStreetMap contributors and available under the
-[Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) ([OSM copyright page](https://www.openstreetmap.org/copyright)). Layercake's README says its extracts
-are subject to the same license. In short:
-
-- **Attribute.** Credit "© OpenStreetMap contributors" wherever you use the data or show a map made from it.
-- **Share alike.** If you publicly use an adapted database (for example a filtered or joined copy of this
-  layer), you must offer that database under the ODbL.
-- **Keep open.** If you distribute the database with technical restrictions, also offer a copy without them.
-- A *produced work* such as a map image or a chart may be under any licence, but it must still carry the
-  attribution and say that it was made from an ODbL database; see the OSM Foundation's
-  [produced work guideline](https://osmfoundation.org/wiki/Licence/Community_Guidelines/Produced_Work_-_Guideline).
-
-The overview tiles are a derived database and are published here under the ODbL as well.
+© OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) ([OSM copyright page](https://www.openstreetmap.org/copyright)). Credit
+"© OpenStreetMap contributors" wherever you use this layer or show a map made from it, and offer any adapted
+database you publish from it (a filtered or joined copy, for example) under the ODbL. The overview tiles are
+a derived database under the same licence. The [catalog README](../README.md#license) covers the remaining
+terms.
 
 ## Provenance
 

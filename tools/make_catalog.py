@@ -506,12 +506,9 @@ Geometry types in the file: {gtypes}.
 | Measured by this catalog | {s['measured']} |
 | sha256 multihash | `{s['checksum']}` |
 
-The file is a **moving snapshot**. OpenStreetMap US rebuilds Layercake from a newer planet file and
-overwrites `{layer}.parquet` at the same URL, with no archive of earlier builds. A query run today and the
-same query next month can return different rows. This catalog's sync checks the file's ETag every day and,
-after a rebuild, re-measures everything in the table above and rewrites this page; between a rebuild and the
-next sync the size and checksum here describe the previous file. To pin a result, download the file and
-record its checksum. The publisher states no rebuild schedule.
+The file is a **moving snapshot**: Layercake overwrites `{layer}.parquet` at the same URL when it rebuilds,
+and this table is re-measured within a day. To pin a result, download the file and record its checksum. The
+[catalog README](../README.md#how-this-catalog-stays-current) explains the cycle.
 
 ## Quick start
 
@@ -560,19 +557,11 @@ GeoParquet.
 {c.get('limitations_md', '')}
 ## License and attribution
 
-The data is © OpenStreetMap contributors and available under the
-[Open Database License 1.0]({ODBL}) ([OSM copyright page]({COPYRIGHT})). Layercake's README says its extracts
-are subject to the same license. In short:
-
-- **Attribute.** Credit "© OpenStreetMap contributors" wherever you use the data or show a map made from it.
-- **Share alike.** If you publicly use an adapted database (for example a filtered or joined copy of this
-  layer), you must offer that database under the ODbL.
-- **Keep open.** If you distribute the database with technical restrictions, also offer a copy without them.
-- A *produced work* such as a map image or a chart may be under any licence, but it must still carry the
-  attribution and say that it was made from an ODbL database; see the OSM Foundation's
-  [produced work guideline](https://osmfoundation.org/wiki/Licence/Community_Guidelines/Produced_Work_-_Guideline).
-
-The overview tiles are a derived database and are published here under the ODbL as well.
+© OpenStreetMap contributors, [ODbL 1.0]({ODBL}) ([OSM copyright page]({COPYRIGHT})). Credit
+"© OpenStreetMap contributors" wherever you use this layer or show a map made from it, and offer any adapted
+database you publish from it (a filtered or joined copy, for example) under the ODbL. The overview tiles are
+a derived database under the same licence. The [catalog README](../README.md#license) covers the remaining
+terms.
 
 ## Provenance
 
@@ -663,13 +652,25 @@ GitHub Actions workflow in the [source repository]({REPO}) sends a HEAD request 
 ETag changes, it re-measures that layer (sha256 of the full file, footer, schema, extents), rebuilds its overview
 tiles, regenerates its STAC and README, publishes them here and commits them to git. A day with no rebuild
 publishes nothing. So the metadata can lag a rebuild by up to a day, and a query against the URL always reads
-the newest file.
+the newest file: between a rebuild and the next sync, a collection's size and checksum describe the previous
+file. A query run today and the same query next month can return different rows. To pin a result, download
+the file and record its checksum.
 
 ## License
 
-ODbL 1.0, © OpenStreetMap contributors. Credit "© OpenStreetMap contributors"; an adapted database you
-publish must be offered under the ODbL. Each collection README has the details. The STAC metadata and the
-overview tiles of this catalog are published under the same licence.
+The data is © OpenStreetMap contributors and available under the
+[Open Database License 1.0]({ODBL}) ([OSM copyright page]({COPYRIGHT})). Layercake's README says its extracts
+are subject to the same license. In short:
+
+- **Attribute.** Credit "© OpenStreetMap contributors" wherever you use the data or show a map made from it.
+- **Share alike.** If you publicly use an adapted database (for example a filtered or joined copy of a
+  layer), you must offer that database under the ODbL.
+- **Keep open.** If you distribute the database with technical restrictions, also offer a copy without them.
+- A *produced work* such as a map image or a chart may be under any licence, but it must still carry the
+  attribution and say that it was made from an ODbL database; see the OSM Foundation's
+  [produced work guideline](https://osmfoundation.org/wiki/Licence/Community_Guidelines/Produced_Work_-_Guideline).
+
+The STAC metadata and the overview tiles of this catalog are published under the same licence.
 
 ## Related
 

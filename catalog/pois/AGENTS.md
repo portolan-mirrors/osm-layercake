@@ -20,25 +20,28 @@ needs `ST_PointOnSurface(geometry)`.
   `diets['vegan']` is the value of `diet:vegan`.
 - `opening_hours` is the raw OSM syntax
   ([Key:opening_hours](https://wiki.openstreetmap.org/wiki/Key:opening_hours)), not parsed.
-- `brand:wikidata` and `operator:wikidata` link chains and operators to Wikidata, which is the reliable
-  way to find every outlet of one brand.
+- `brand:wikidata` and `operator:wikidata` link chains and operators to Wikidata. A filter on the ID
+  avoids spelling variants of the name, but it finds only the outlets that mappers gave the ID: some
+  outlets carry `brand` and no `brand:wikidata`. The recipe below adds those by name.
 
 ## Recipe: hospitals in a country
 
 The cross-layer query, a point-in-polygon join with [boundaries](../boundaries/AGENTS.md), is in the
 [catalog agent guide](../AGENTS.md#advanced-recipe-hospitals-in-one-country).
 
-## Recipe: one brand's outlets, by Wikidata id
+## Recipe: one brand's outlets, by Wikidata id and by name
 
 ```sql
-SELECT shop, count(*) AS outlets
+SELECT "brand:wikidata" IS NOT NULL AS has_wikidata_id, count(*) AS outlets
 FROM read_parquet('https://data.openstreetmap.us/layercake/pois.parquet')
-WHERE "brand:wikidata" = 'Q151954'
+WHERE ("brand:wikidata" = 'Q151954' OR ("brand:wikidata" IS NULL AND lower(brand) = 'lidl'))
   AND bbox.xmin BETWEEN -5.5 AND 10.0 AND bbox.ymin BETWEEN 41.0 AND 51.5
 GROUP BY 1 ORDER BY 2 DESC;
 ```
 
-Mappers tag Lidl with `brand:wikidata=Q151954`. The query counts its outlets in a box around France, which also takes in parts of the neighbouring countries.
+Mappers tag Lidl with `brand:wikidata=Q151954`. The query counts its outlets in a box around France, which
+also takes in parts of the neighbouring countries: those with the ID, and those tagged `brand=Lidl` (any
+case) without one. An outlet with neither tag, or with a misspelt brand, is still missed.
 
 ## Recipe: vegan options in one city
 

@@ -37,13 +37,25 @@ GitHub Actions workflow in the [source repository](https://github.com/portolan-m
 ETag changes, it re-measures that layer (sha256 of the full file, footer, schema, extents), rebuilds its overview
 tiles, regenerates its STAC and README, publishes them here and commits them to git. A day with no rebuild
 publishes nothing. So the metadata can lag a rebuild by up to a day, and a query against the URL always reads
-the newest file.
+the newest file: between a rebuild and the next sync, a collection's size and checksum describe the previous
+file. A query run today and the same query next month can return different rows. To pin a result, download
+the file and record its checksum.
 
 ## License
 
-ODbL 1.0, © OpenStreetMap contributors. Credit "© OpenStreetMap contributors"; an adapted database you
-publish must be offered under the ODbL. Each collection README has the details. The STAC metadata and the
-overview tiles of this catalog are published under the same licence.
+The data is © OpenStreetMap contributors and available under the
+[Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) ([OSM copyright page](https://www.openstreetmap.org/copyright)). Layercake's README says its extracts
+are subject to the same license. In short:
+
+- **Attribute.** Credit "© OpenStreetMap contributors" wherever you use the data or show a map made from it.
+- **Share alike.** If you publicly use an adapted database (for example a filtered or joined copy of a
+  layer), you must offer that database under the ODbL.
+- **Keep open.** If you distribute the database with technical restrictions, also offer a copy without them.
+- A *produced work* such as a map image or a chart may be under any licence, but it must still carry the
+  attribution and say that it was made from an ODbL database; see the OSM Foundation's
+  [produced work guideline](https://osmfoundation.org/wiki/Licence/Community_Guidelines/Produced_Work_-_Guideline).
+
+The STAC metadata and the overview tiles of this catalog are published under the same licence.
 
 ## Related
 

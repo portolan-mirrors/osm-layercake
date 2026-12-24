@@ -13,8 +13,9 @@ An OSM area whose `boundary` is `administrative`, `aboriginal_lands`, `maritime`
   (`admin_level = '2'`), and sort it with `TRY_CAST(admin_level AS INTEGER)`. Level 2 is a country; what
   the other levels mean differs by country, per the OSM wiki's
   [admin_level table](https://wiki.openstreetmap.org/wiki/Tag:boundary%3Dadministrative#admin_level).
-- `ISO3166-1:alpha2`, `ISO3166-1:alpha3` and `ISO3166-2` carry ISO codes where mappers added them. They
-  are the most reliable way to pick a country or a first-level subdivision. Quote the column names: they
+- `ISO3166-1:alpha2`, `ISO3166-1:alpha3` and `ISO3166-2` carry ISO codes where mappers added them. Unlike
+  names, they do not vary by language, so they pick a country or a first-level subdivision without
+  guessing at spellings; a boundary that lacks the tag is not found this way. Quote the column names: they
   contain `:` and `-`.
 - `name` is a list (values split on `;`). `name[1]` is the first name, often in the local script;
   `names['en']` holds `name:en` as a list.
