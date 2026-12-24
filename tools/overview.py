@@ -84,27 +84,32 @@ def aggregate(con: duckdb.DuckDBPyConnection, ov: dict, src: str) -> None:
                least(floor((bbox.ymin + bbox.ymax) / 2 * {FINE}), {90 * FINE - 1})::INTEGER AS gy,
                {cls} AS cls,
                count(*)::BIGINT AS n,
-               sum(year(timestamp) + (dayofyear(timestamp) - 1) / 365.25)::DOUBLE AS yrsum
+               -- Exact integer quarter-days (1461 per Julian year), so the sums
+               -- do not depend on aggregation order; divided only at the end.
+               sum(year(timestamp)::BIGINT * 1461 + 4 * (dayofyear(timestamp) - 1))::HUGEINT AS yrsum
         FROM read_parquet('{src}')
         WHERE bbox IS NOT NULL AND bbox.xmin IS NOT NULL
         GROUP BY ALL
     """)
 
 
-def band_rows(con, per_deg: float):
+def band_rows(con, per_deg: float, batch: int = 100_000):
+    """Yield one band's cells in (y, x) order, fetched in bounded batches."""
     f = int(FINE / per_deg)
-    return con.execute(f"""
+    cur = con.execute(f"""
         WITH c AS (
             SELECT floor(gx / {f})::INTEGER AS x, floor(gy / {f})::INTEGER AS y, cls,
-                   sum(n)::BIGINT AS n, sum(yrsum) AS yrsum
+                   sum(n)::BIGINT AS n, sum(yrsum)::HUGEINT AS yrsum
             FROM fine GROUP BY ALL
         )
-        SELECT x, y, sum(n)::BIGINT AS n, sum(yrsum) / sum(n) AS yr,
+        SELECT x, y, sum(n)::BIGINT AS n, (sum(yrsum)::DOUBLE / 1461) / sum(n) AS yr,
                first(cls ORDER BY n DESC, cls) AS top, max(n)::DOUBLE / sum(n) AS top_share,
                coalesce(sum(n) FILTER (WHERE cls = 'yes'), 0)::DOUBLE / sum(n) AS share
         FROM c GROUP BY x, y
         ORDER BY y, x
-    """).fetchall()
+    """)
+    while rows := cur.fetchmany(batch):
+        yield from rows
 
 
 def band_features(con, per_deg: float, zmin: int, zmax: int, is_share: bool):
@@ -147,7 +152,7 @@ def main() -> int:
         con.execute("INSTALL httpfs; LOAD httpfs")
         aggregate(con, ov, a.src)
         total = con.execute("SELECT sum(n) FROM fine").fetchone()[0]
-        classes = dict(con.execute("SELECT cls, sum(n)::BIGINT FROM fine GROUP BY 1 ORDER BY 2 DESC").fetchall())
+        classes = dict(con.execute("SELECT cls, sum(n)::BIGINT FROM fine GROUP BY 1 ORDER BY 2 DESC, 1").fetchall())
 
         geojsonl = Path(tmp) / "cells.geojsonl"
         summary = {"layer": a.layer, "features_gridded": int(total), "class_totals": classes, "bands": []}

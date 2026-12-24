@@ -75,9 +75,15 @@ with tempfile.TemporaryDirectory() as tmp:
             errors.append(f"band {per_deg}: mean year {c['yr']}, want 2020.2")
         if abs(c["d"] - 5 / overview.cell_area_km2(0, per_deg)) > 0.01 * c["d"]:
             errors.append(f"band {per_deg}: density {c['d']} is not n per km2")
+    # The right fine cell holds one each of a, b and other (zzz pooled): a
+    # three-way tie, which goes to the first name.
     r = cell(32, 0.032, 0.010)
-    if r and r["top"] not in ("a", "b", "other"):
-        errors.append(f"unlisted class not pooled as other: {r['top']}")
+    if not r or r["top"] != "a" or r["top_share"] != 0.333:
+        errors.append(f"three-way tie not broken alphabetically: {r}")
+    # Cells come out ordered by latitude, then longitude.
+    keys = [(f["geometry"]["coordinates"][0][0][1], f["geometry"]["coordinates"][0][0][0]) for f in got[32]]
+    if keys != sorted(keys):
+        errors.append(f"fine cells are not in (y, x) order: {keys}")
     lone = cell(32, -10.0, -10.0)
     # 2023-12-20 is day 354: 2023 + 353/365.25 = 2023.966, rounded down to
     # 2023.9 so it stays below a 2024 style break.
