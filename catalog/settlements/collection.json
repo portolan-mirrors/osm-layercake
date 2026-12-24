@@ -93,7 +93,7 @@
       ]
     }
   },
-  "updated": "2026-12-24T22:53:42Z",
+  "updated": "2026-12-24T23:08:32Z",
   "layercake:source_updated": "2026-12-13T15:26:17Z",
   "layercake:etag": "d8ac7cf2007a9b197bb8d4ffbeb69011-42",
   "table:row_count": 5096129,
@@ -203,7 +203,7 @@
       "title": "Item mirror (stac-geoparquet)",
       "description": "The collection's one item as stac-geoparquet, regenerated with it on each sync.",
       "file:size": 23608,
-      "file:checksum": "1220ea49502fd843c168ded31b6b7824800a23c81f3d0808dcca649ee72a043446b3"
+      "file:checksum": "1220bbb41e974e9b1ce2300518f9c1763206058c53595f7f01a37bbc3a40637720ad"
     },
     "overview": {
       "href": "./overview.pmtiles",
@@ -216,8 +216,8 @@
       "pmtiles:layers": [
         "overview"
       ],
-      "file:size": 45051016,
-      "file:checksum": "1220f05bd8e92b24a4364946e8f97c5f9afa94483931ee70942476b365c539abfd21"
+      "file:size": 45051027,
+      "file:checksum": "1220ff49c33038b5f3bd0ac5cad2749385732045ff3e67d607e1d69ce43dbec1804a"
     },
     "style-density": {
       "href": "./styles/density.json",

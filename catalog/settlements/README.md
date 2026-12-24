@@ -22,7 +22,7 @@ Geometry types in the file: Point.
 | Newest edit in the file | 2026-12-03T12:58:20Z |
 | Oldest last-edit in the file | 2006-06-16T20:33:29Z |
 | File written by Layercake (Last-Modified) | 2026-12-13T15:26:17Z |
-| Measured by this catalog | 2026-12-24T22:53:42Z |
+| Measured by this catalog | 2026-12-24T23:08:32Z |
 | sha256 multihash | `122012bd9879ef41443312db7626e9f9a8b0b37176fe4d176a5b93a04bf7727fa8a1` |
 
 The file is a **moving snapshot**. OpenStreetMap US rebuilds Layercake from a newer planet file and

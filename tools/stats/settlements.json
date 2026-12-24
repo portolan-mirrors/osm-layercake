@@ -11,7 +11,7 @@
   "size": 5247,
   "checksum": "1220f71c70d37f86946017bf7f8edf45f400f24c2ee4aed16b05113834f38fd3bdec"
  },
- "measured": "2026-12-24T22:53:42Z",
+ "measured": "2026-12-24T23:08:32Z",
  "row_count": 5096129,
  "row_groups": 42,
  "schema": [
@@ -230,7 +230,7 @@
    "other": 7373,
    "town": 74651
   },
-  "pmtiles_bytes": 45051016,
-  "pmtiles_checksum": "1220f05bd8e92b24a4364946e8f97c5f9afa94483931ee70942476b365c539abfd21"
+  "pmtiles_bytes": 45051027,
+  "pmtiles_checksum": "1220ff49c33038b5f3bd0ac5cad2749385732045ff3e67d607e1d69ce43dbec1804a"
  }
 }
