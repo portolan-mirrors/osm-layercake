@@ -18,7 +18,6 @@
       "summary": "Administrative boundaries and subdivisions",
       "selection": "Every OSM area (closed way or multipolygon relation) whose `boundary` tag is `administrative`, `aboriginal_lands`, `maritime`, `disputed` or `place`.",
       "key_tag": "boundary",
-      "default_style": "class",
       "overview": {
         "class": "CASE WHEN boundary = 'administrative' AND admin_level IN ('2','3','4','5','6','7','8','9','10') THEN 'admin_level ' || admin_level WHEN boundary = 'administrative' THEN 'admin_level other' ELSE boundary END",
         "class_title": "Most common boundary kind",

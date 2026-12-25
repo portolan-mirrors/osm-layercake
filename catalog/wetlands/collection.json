@@ -239,7 +239,7 @@
       "title": "Wetlands per square kilometre",
       "description": "Features per km² in each grid cell, in 6 classes cut near the 20th, 40th, 60th, 80th and 95th percentiles of the coarsest (2°) grid, so cells read darker as you zoom in to the finer grids. A feature counts in the cell that holds the centre of its bounding box. Density reflects mapping effort as much as the world: see the known limitations.",
       "file:size": 949,
-      "file:checksum": "12201d01dd1c8a099e38f24042eb0a251566d2a60b2bbf983279894641f6c2c4f090"
+      "file:checksum": "122097b3334c23543cbec1b06dea60e6c441dae6ca4f9bbb9c7f4116519b97369a3a"
     },
     "style-edit-recency": {
       "href": "./styles/edit-recency.json",
@@ -271,8 +271,8 @@
       ],
       "title": "Thumbnail of the default style",
       "description": "The default style, wetlands per square kilometre, rendered over a light basemap, framed at 3:2 on the inhabited world.",
-      "file:size": 373305,
-      "file:checksum": "122060c1d87ed1f8bf1703c69789874b9215e7112ccae481359a74408e22b021f5cd"
+      "file:size": 366826,
+      "file:checksum": "12209dd58e0b9d58b21f9aa78e725c5756329e8df67c2656037eaa8177acd51a8973"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/wetlands.description.json",

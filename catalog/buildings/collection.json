@@ -284,7 +284,7 @@
       "title": "Buildings per square kilometre",
       "description": "Features per km² in each grid cell, in 6 classes cut near the 20th, 40th, 60th, 80th and 95th percentiles of the coarsest (2°) grid, so cells read darker as you zoom in to the finer grids. A feature counts in the cell that holds the centre of its bounding box. Density reflects mapping effort as much as the world: see the known limitations.",
       "file:size": 943,
-      "file:checksum": "12201470dc9f05ab18d1ddebc58c22012cabf453e7b586411e5e6995da908953b5ce"
+      "file:checksum": "122097b8ceb4a218eae97ac3289fc5c769f93abb816eb2db5c400b793e66e94a0b97"
     },
     "style-edit-recency": {
       "href": "./styles/edit-recency.json",
@@ -316,8 +316,8 @@
       ],
       "title": "Thumbnail of the default style",
       "description": "The default style, buildings per square kilometre, rendered over a light basemap, framed at 3:2 on the inhabited world.",
-      "file:size": 393573,
-      "file:checksum": "1220042b490cb8717b1dff637a06bddf4b690938b9666f85a20c26607bdbf8f63ac7"
+      "file:size": 376268,
+      "file:checksum": "1220c29acd75b8080b9fd827731018b7ec96a32f3220d58b931840cc7f3528db8190"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/buildings.description.json",

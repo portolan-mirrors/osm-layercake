@@ -273,12 +273,13 @@
       "href": "./styles/density.json",
       "type": "application/vnd.mapbox.style+json",
       "roles": [
-        "style"
+        "style",
+        "default"
       ],
       "title": "Boundaries per square kilometre",
       "description": "Features per km² in each grid cell, in 6 classes cut near the 20th, 40th, 60th, 80th and 95th percentiles of the coarsest (2°) grid, so cells read darker as you zoom in to the finer grids. A feature counts in the cell that holds the centre of its bounding box. Density reflects mapping effort as much as the world: see the known limitations.",
       "file:size": 954,
-      "file:checksum": "122020cc4f5b8e86be6c7aee13cd068b86f1604a9a3c09188be6d315d9036ab112dc"
+      "file:checksum": "122021ba32d1e9b8047f1c9fd25b011087bac182c3f1fbd3e21ddc5f2563ce914abb"
     },
     "style-edit-recency": {
       "href": "./styles/edit-recency.json",
@@ -295,8 +296,7 @@
       "href": "./styles/dominant-kind.json",
       "type": "application/vnd.mapbox.style+json",
       "roles": [
-        "style",
-        "default"
+        "style"
       ],
       "title": "Most common boundary kind",
       "description": "The boundary kind most common among the boundaries whose bounding-box centre falls in the cell: an `admin_level` for `boundary=administrative`, otherwise the `boundary` value. `admin_level` numbers mean different tiers in each country; see the OSM wiki's [admin_level table](https://wiki.openstreetmap.org/wiki/Tag:boundary%3Dadministrative#admin_level). Values outside the legend are pooled as `other` before the most common is chosen.",
@@ -310,9 +310,9 @@
         "thumbnail"
       ],
       "title": "Thumbnail of the default style",
-      "description": "The default style, most common boundary kind, rendered over a light basemap, framed at 3:2 on the inhabited world.",
-      "file:size": 387919,
-      "file:checksum": "1220645f76c9e2ebc5aefc9b7a5f862342611003816eef315be1236f9b9364dc296e"
+      "description": "The default style, boundaries per square kilometre, rendered over a light basemap, framed at 3:2 on the inhabited world.",
+      "file:size": 387575,
+      "file:checksum": "122061a962d1b6faf629b5fc086ac4de95b0bbe885485dee1de94443e8748bf83e95"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/boundaries.description.json",

@@ -146,13 +146,20 @@ def mix(hex_a: str, hex_b: str, t: float) -> str:
     return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(a, b))
 
 
+# Where the lightest class starts between near-white and the base colour. At
+# 0 the sparsest cells were near-white, which vanished on the light grey
+# basemap and left most of the world's mapped cells unseen.
+RAMP_FLOOR = 0.3
+
+
 def ramp(base: str, k: int = 6) -> list[str]:
-    """k colours from near-white to a darker shade of base."""
+    """k colours from a pale tint of base to a darker shade of it."""
     dark = mix(base, "#000000", 0.35)
     out = []
     for i in range(k):
         t = i / (k - 1)
-        out.append(mix("#f4f1ea", base, t * 1.0) if t <= 0.8 else mix(base, dark, (t - 0.8) / 0.2))
+        out.append(mix("#f4f1ea", base, RAMP_FLOOR + (1 - RAMP_FLOOR) * t / 0.8) if t <= 0.8
+                   else mix(base, dark, (t - 0.8) / 0.2))
     return out
 
 

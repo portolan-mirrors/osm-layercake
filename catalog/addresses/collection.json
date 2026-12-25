@@ -319,7 +319,7 @@
       "title": "Addresses per square kilometre",
       "description": "Features per km² in each grid cell, in 6 classes cut near the 20th, 40th, 60th, 80th and 95th percentiles of the coarsest (2°) grid, so cells read darker as you zoom in to the finer grids. A feature counts in the cell that holds the centre of its bounding box. Density reflects mapping effort as much as the world: see the known limitations.",
       "file:size": 946,
-      "file:checksum": "1220464a4e286ac446192e133cdd50090e69d7d74eed1ed8092f5d474b0306ef5050"
+      "file:checksum": "1220fa0836d9f8bfc623da84293f9771c7467af44166b6c6011c85f5dc81febc9f34"
     },
     "style-edit-recency": {
       "href": "./styles/edit-recency.json",
@@ -351,8 +351,8 @@
       ],
       "title": "Thumbnail of the default style",
       "description": "The default style, addresses per square kilometre, rendered over a light basemap, framed at 3:2 on the inhabited world.",
-      "file:size": 363212,
-      "file:checksum": "1220be60af42d36b9681786d48a144384696a6cfb72ed48354342f4f479a6cd87907"
+      "file:size": 364647,
+      "file:checksum": "1220803469750778ad358df8f3a57cba6e9a5e09cceef0a1b24a3ae14dce5f29195e"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/addresses.description.json",

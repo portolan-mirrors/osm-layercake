@@ -484,7 +484,7 @@
       "title": "Points of interest per square kilometre",
       "description": "Features per km² in each grid cell, in 6 classes cut near the 20th, 40th, 60th, 80th and 95th percentiles of the coarsest (2°) grid, so cells read darker as you zoom in to the finer grids. A feature counts in the cell that holds the centre of its bounding box. Density reflects mapping effort as much as the world: see the known limitations.",
       "file:size": 950,
-      "file:checksum": "12203dced2d14b8c3779af06b16c72bcca188be9b5088b6302e3eb8506d365cbc396"
+      "file:checksum": "12200be6b18656a003e399f01475eb0cc6cb178eab15f9d0513de35406a16f5aee7e"
     },
     "style-edit-recency": {
       "href": "./styles/edit-recency.json",
@@ -516,8 +516,8 @@
       ],
       "title": "Thumbnail of the default style",
       "description": "The default style, points of interest per square kilometre, rendered over a light basemap, framed at 3:2 on the inhabited world.",
-      "file:size": 390974,
-      "file:checksum": "1220125e4cac1f1d1745725d4902c6540c24c49845a688623c0cba48ac5f7e55d444"
+      "file:size": 389787,
+      "file:checksum": "1220df009d93ac8ab4d6e9d3dcf31d1f7038f10f328af15a7e1d56502cd8e75962ee"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/pois.description.json",

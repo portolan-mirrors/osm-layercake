@@ -229,7 +229,7 @@
       "title": "Settlements per square kilometre",
       "description": "Features per km² in each grid cell, in 6 classes cut near the 20th, 40th, 60th, 80th and 95th percentiles of the coarsest (2°) grid, so cells read darker as you zoom in to the finer grids. A feature counts in the cell that holds the centre of its bounding box. Density reflects mapping effort as much as the world: see the known limitations.",
       "file:size": 952,
-      "file:checksum": "1220cf10ca8d87b69f2b1d06f3e405f37a35aef458dbd57163c7c39489b432764367"
+      "file:checksum": "1220a64fd54c7fceab45151815b3eb9137ac80afe1e3539dbcbf80b56d0ba5816464"
     },
     "style-edit-recency": {
       "href": "./styles/edit-recency.json",
@@ -261,8 +261,8 @@
       ],
       "title": "Thumbnail of the default style",
       "description": "The default style, settlements per square kilometre, rendered over a light basemap, framed at 3:2 on the inhabited world.",
-      "file:size": 382304,
-      "file:checksum": "1220a1437627f6ac2f5e0c11072ff0055cae78dadde138e9717f97fbc8b8d2169b38"
+      "file:size": 375851,
+      "file:checksum": "1220e2908f2f056213db1a25060aa7b5e04ca162ab3186660e4fa6f55a0c1557a706"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/settlements.description.json",

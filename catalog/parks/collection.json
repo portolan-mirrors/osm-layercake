@@ -294,7 +294,7 @@
       "title": "Parks per square kilometre",
       "description": "Features per km² in each grid cell, in 6 classes cut near the 20th, 40th, 60th, 80th and 95th percentiles of the coarsest (2°) grid, so cells read darker as you zoom in to the finer grids. A feature counts in the cell that holds the centre of its bounding box. Density reflects mapping effort as much as the world: see the known limitations.",
       "file:size": 943,
-      "file:checksum": "1220e1aae979ee16253b43795032baa0c0f8d7a1d9f8b065db9a606a5ae0e795fbde"
+      "file:checksum": "1220a4efdca2781b132d87a03cbf7b54ed92f3cf3b155aa8d180a4b2f6293b4d7f37"
     },
     "style-edit-recency": {
       "href": "./styles/edit-recency.json",
@@ -326,8 +326,8 @@
       ],
       "title": "Thumbnail of the default style",
       "description": "The default style, parks per square kilometre, rendered over a light basemap, framed at 3:2 on the inhabited world.",
-      "file:size": 376123,
-      "file:checksum": "1220acd85cdc2827e710cb47062e767c2ac4b2eea1bbaef1252cff5779a403ea7c04"
+      "file:size": 374058,
+      "file:checksum": "1220021fa301489be7a16bad5280805a68cb0c92922b6da9db1cab6f104020bf67e6"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/parks.description.json",

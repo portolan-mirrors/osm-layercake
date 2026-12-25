@@ -319,7 +319,7 @@
       "title": "Waterways per square kilometre",
       "description": "Features per km² in each grid cell, in 6 classes cut near the 20th, 40th, 60th, 80th and 95th percentiles of the coarsest (2°) grid, so cells read darker as you zoom in to the finer grids. A feature counts in the cell that holds the centre of its bounding box. Density reflects mapping effort as much as the world: see the known limitations.",
       "file:size": 945,
-      "file:checksum": "1220efc636783afd891e43d636708f19bebacbebb1db6b31926c598af384e85e9e71"
+      "file:checksum": "122064dbf0754fe53ec6347d6f4463ff4fd84328a0d469f4d04673a94b2f9320efc5"
     },
     "style-edit-recency": {
       "href": "./styles/edit-recency.json",
@@ -351,8 +351,8 @@
       ],
       "title": "Thumbnail of the default style",
       "description": "The default style, waterways per square kilometre, rendered over a light basemap, framed at 3:2 on the inhabited world.",
-      "file:size": 373617,
-      "file:checksum": "122077431c3ba4a2f6c6d6f614167e983875e2831496f1c4454494ab4b64e2cba6c2"
+      "file:size": 366211,
+      "file:checksum": "1220ec04d8579a42c0aa4b791709a37a8f80ff60599f5ecce90788e8ef482a996f5c"
     },
     "metadata": {
       "href": "https://data.openstreetmap.us/layercake/waterways.description.json",
